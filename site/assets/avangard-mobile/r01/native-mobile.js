@@ -4,6 +4,41 @@
   if (!document.documentElement.classList.contains('av-modx-ready')) return;
   const content = document.getElementById('content-wrap');
   if (!content) return;
+  const assets = new URL('.',document.currentScript.src);
+
+  function prepareFormFields() {
+    for (const paragraph of content.querySelectorAll('.feedback > p')) {
+      if (!paragraph.textContent.trim() && !paragraph.querySelector('img, video, iframe')) {
+        paragraph.classList.add('av-native-empty-copy');
+      }
+    }
+    const examples = {
+      fbName: ['Александр','given-name'],
+      calcLeadName: ['Александр','given-name'],
+      lfScheduleName: ['Александр','given-name'],
+      fbCompany: ['ООО «Пример»','organization'],
+      fbEmail: ['name@example.by','email'],
+      fbPhone: ['+375 (29) 123-45-67','tel'],
+      fbText: ['Например, хочу узнать условия лизинга автомобиля'],
+    };
+    const names = [];
+    for (const [id,[placeholder,autocomplete]] of Object.entries(examples)) {
+      const field = content.querySelector('#' + id);
+      if (!field) continue;
+      field.placeholder = placeholder;
+      if (autocomplete) field.autocomplete = autocomplete;
+      if (autocomplete === 'given-name') names.push(field);
+    }
+    if (!names.length) return;
+    import(new URL('name-suggestions.js?v=56',assets).href).then(({bindNameSuggestions}) => {
+      for (const field of names) {
+        field.parentElement.classList.add('page-name-field');
+        bindNameSuggestions(field);
+      }
+    }).catch(() => {
+      // The original fields remain usable if the suggestion list fails to load.
+    });
+  }
 
   function compactCalculator() {
     const section = content.querySelector('#leasing-fl-page #calculator-section:has(#leasing-types)');
@@ -95,6 +130,24 @@
     const printPosition = document.createComment('News print position');
     print?.before(printPosition);
 
+    const coverSources = {
+      'cupon-bonds-avangard.by.jpg':'bonds',
+      '748bb155fbf4c436ea78.jpg':'bonds',
+      'cupon-tokens-avangard.by.jpg':'tokens',
+      '39bf68b3a825e77a1d0d.jpg':'tokens',
+    };
+    const covers = [...article.querySelectorAll('img[src]')].flatMap(original => {
+      const source = new URL(original.src).pathname.split('/').at(-1);
+      const variant = Object.hasOwn(coverSources,source) ? coverSources[source] : '';
+      if (!variant) return [];
+      const next = document.createElement('img');
+      next.src = new URL('images/editorial/' + variant + '.svg',assets).href;
+      next.className = 'av-editorial-cover';
+      next.alt = '';
+      next.width = 1000;
+      next.height = 500;
+      return [[original,next]];
+    });
     const tables = [...article.querySelectorAll('table.table-with-arrows')].filter(table => {
       const header = newsTableHeader(table);
       return header || (table.tHead?.rows.length && table.rows[0].cells.length >= 5);
@@ -153,6 +206,7 @@
     const mobile = matchMedia('(max-width: 767px)');
     function update() {
       if (mobile.matches) {
+        for (const [original,next] of covers) original.replaceWith(next);
         heading.before(back);
         if (date) {
           date.classList.add('av-news-date');
@@ -169,6 +223,7 @@
           panel.append(table);
         }
       } else {
+        for (const [original,next] of covers) next.replaceWith(original);
         back.remove();
         contents.remove();
         sourceToc?.container.classList.remove('av-news-desktop-contents');
@@ -269,6 +324,7 @@
     });
   });
   compactCalculator();
+  prepareFormFields();
   updateTables();
   prepareNews();
   observer.observe(content, {childList:true, subtree:true, characterData:true});

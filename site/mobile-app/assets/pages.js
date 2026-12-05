@@ -101,15 +101,80 @@
   }
 
   const models = document.querySelector('[data-model-controls]');
-  if (models) {
+  const list = document.querySelector('.page-model-cards');
+  if (models && list) {
+    const status = document.querySelector('.page-model-count');
+    const pagination = document.querySelector('.page-model-pagination');
+    const cards = [...list.querySelectorAll('.page-model-card')];
+    const title = card => card.querySelector('h2').textContent.trim();
+    const order = new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
+    const pageSize = 12;
+
+    function renderModels(copyControls) {
+      const params = new URLSearchParams(location.search);
+      if (copyControls) {
+        models.reset();
+        for (const field of models.elements) {
+          if (!field.name) continue;
+          if (field.type === 'checkbox') {
+            field.checked = params.getAll(field.name).includes(field.value);
+          } else if (params.has(field.name)) {
+            field.value = params.get(field.name);
+          }
+        }
+        if (models.querySelector('input[type=checkbox]:checked')) models.querySelector('details').open = true;
+      }
+      const query = (params.get('search') || '').trim().toLocaleLowerCase('ru');
+      const facets = ['body','power','family'].map(name => [name,params.getAll(name + '[]')]);
+      const matching = cards.filter(card => {
+        if (query && !title(card).toLocaleLowerCase('ru').includes(query)) return false;
+        return facets.every(([name,values]) => {
+          if (!values.length) return true;
+          const value = card.getAttribute('data-model-' + name);
+          if (name === 'family') return values.includes(value);
+          const cardValues = value.split(' ');
+          return values.some(item => cardValues.includes(item))
+            || (name === 'power' && params.has('includeUnknown') && cardValues.includes('unknown'));
+        });
+      });
+      const sort = params.get('sort');
+      if (sort === 'az' || sort === 'za') {
+        matching.sort((a,b) => order.compare(title(a),title(b)) * (sort === 'za' ? -1 : 1));
+      }
+      const pages = Math.ceil(matching.length / pageSize);
+      const page = Math.max(1, Math.min(pages, Number.parseInt(params.get('page'),10) || 1));
+      const visible = new Set(matching.slice((page-1)*pageSize,page*pageSize));
+      for (const card of cards) card.hidden = !visible.has(card);
+      list.prepend(...visible);
+      status.textContent = matching.length ? `Найдено моделей: ${matching.length}` : 'Модели по этим условиям не найдены.';
+      pagination.replaceChildren();
+      for (let index=1; index<=pages && pages>1; index++) {
+        const current = index === page;
+        const link = document.createElement(current ? 'span' : 'a');
+        link.textContent = index;
+        if (current) link.setAttribute('aria-current','page');
+        else {
+          const target = new URL(location.href);
+          target.searchParams.set('page',index);
+          link.href = target.href;
+          link.setAttribute('aria-label','Страница ' + index);
+        }
+        pagination.append(link);
+      }
+      pagination.hidden = pages<2;
+    }
     models.addEventListener('submit', event => {
       event.preventDefault();
-      const target = new URL(models.action, location.href);
+      const target = new URL(location.href);
+      target.search = '';
       for (const [key, value] of new FormData(models)) {
         if (value.trim()) target.searchParams.append(key, value.trim());
       }
-      location.assign(target.href);
+      history.pushState(null,'',target);
+      renderModels(false);
     });
+    window.addEventListener('popstate',() => renderModels(true));
+    renderModels(true);
   }
 
   const query = new URLSearchParams(location.hash.slice(1));
@@ -118,6 +183,17 @@
   if (catalogReturn && crumb && catalogReturn.startsWith('/home/')) {
     const target = new URL(catalogReturn.slice(1), document.baseURI);
     if (target.origin === location.origin && target.pathname === crumb.pathname) crumb.href = target.href;
+  }
+
+  // Gallery pages use a shared base URL. Keep fragment links on the current document
+  // even when the address includes a preview version or calculator parameters.
+  if (location.search) {
+    for (const link of document.querySelectorAll('a[href*="#"]')) {
+      const target = new URL(link.href);
+      if (target.origin !== location.origin || target.pathname !== location.pathname || target.search || !target.hash) continue;
+      target.search = location.search;
+      link.href = target.href;
+    }
   }
 
   const siteIndex = document.querySelector('[data-page="sitemap"] .route-content');

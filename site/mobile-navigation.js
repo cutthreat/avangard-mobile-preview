@@ -86,6 +86,49 @@
     link.href = original.href;
     return link;
   }
+  function serviceLink(original,label,glyph,caption) {
+    const link = linkFrom(original,'av-service-link');
+    const copy = el('span','av-service-copy');
+    copy.append(el('strong','',label));
+    if (caption) copy.append(el('small','',caption));
+    link.append(icon(glyph),copy,icon('next'));
+    return link;
+  }
+  function homeNews(news) {
+    const section = el('section','av-home-section av-home-news');
+    const heading = el('div','av-section-heading');
+    heading.append(el('h2','','Новости'));
+    const archive = news.querySelector('.allnews');
+    if (archive) {
+      const allNews = linkFrom(archive,'av-section-link');
+      allNews.textContent = 'Все новости';
+      heading.append(allNews);
+    }
+    const list = el('ul','av-news-list');
+    const dateFormat = new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+    for (const original of news.querySelectorAll(':scope > a:not(.allnews)')) {
+      const sourceDate = original.previousElementSibling?.textContent.trim();
+      const parts = sourceDate?.match(/^(\d{2})\/(\d{2})\/(\d{2}|\d{4})$/);
+      const link = linkFrom(original,'av-news-link');
+      if (parts) {
+        const [,day,month,year] = parts;
+        const isoYear = year.length === 2 ? '20' + year : year;
+        const isoDate = [isoYear,month,day].join('-');
+        const calendarDate = new Date(isoDate);
+        if (!Number.isNaN(calendarDate.getTime())) {
+          const date = el('time','',dateFormat.format(calendarDate).replace(/\s*г\.$/,''));
+          date.dateTime = isoDate;
+          link.append(date);
+        }
+      }
+      link.append(el('span','',original.textContent.trim().replace(/"([^"]+)"/g,'«$1»')));
+      const item = el('li','');
+      item.append(link);
+      list.append(item);
+    }
+    section.append(heading,list);
+    return section;
+  }
   function offerTerms(text) {
     const terms = el('span','av-offer-terms');
     const amount = text.match(/^(.*?)(\d[\d.,\u00a0 ]*?)\s+BYN(?=\s|$)(.*)$/u);
@@ -500,9 +543,10 @@
   function nativeHomepage() {
     const config = document.getElementById('av-mobile-home-config');
     const main = document.getElementById('mainContainer');
+    const originalLayout = main?.querySelector(':scope > .row');
     const originalOffer = main?.querySelector('.spec-first-deal');
     const heading = config?.dataset.heading;
-    if (!catalog || !heading || !originalOffer || !shortcuts[0]) return;
+    if (!catalog || !heading || !originalLayout || !originalOffer || !shortcuts[0]) return;
     const studioCategories = {
       car:'car', truck:'truck', commercial_car:'van', special_vehicle:'special', technique:'construction',
       real_estate:'buildings', real_commercial_estate:'commercial-estate', industrial_equipment:'factory',
@@ -514,21 +558,23 @@
       '/home/lessees/deals/':'all-inclusive',
       '/home/lessees/pos/':'terminal',
     };
-    const photoUpdates = [...catalog.querySelectorAll('a[href]'),...main.querySelectorAll('.spec a[href]')].flatMap(link => {
-      const category = link.pathname.match(/^\/home\/lessees\/leasing_objects\/([^/]+)\/$/)?.[1];
-      const image = link.querySelector('img');
-      const studio = Object.hasOwn(studioCategories,category) ? studioCategories[category] : studioOffers[link.pathname];
-      if (!image || !studio) return [];
-      const sources = Array.from(image.closest('picture')?.querySelectorAll('source[srcset]') ?? []);
-      return [{
-        image, sources, studio, offer: category ? null : link,
-        attributes: [
-          ...['src','srcset','sizes'].map(name => [image, name, image.getAttribute(name)]),
-          ...sources.map(source => [source, 'srcset', source.getAttribute('srcset')]),
-        ],
-      }];
+    const home = el('main','av-mobile-home');
+    home.id = 'av-mobile-content';
+    home.tabIndex = -1;
+    function updateSkipLink() {
+      const skipLink = document.getElementById('avgl-content-skip');
+      if (!skipLink) return;
+      const url = new URL(location.href);
+      url.hash = mobile.matches ? home.id : 'content-wrap';
+      skipLink.href = url.href;
+    }
+    // The existing shortcut may be created at DOM ready and updates its own href on focus.
+    document.addEventListener('DOMContentLoaded',updateSkipLink,{once:true});
+    document.addEventListener('focusin',event => {
+      if (event.target.id === 'avgl-content-skip') updateSkipLink();
     });
-    const intro = el('section','av-mobile-home av-home-intro');
+    const intro = el('section','av-home-intro');
+    home.append(intro);
     const originalTitle = main.querySelector('#content-wrap h1');
     const mobileTitle = el('h1','',heading);
     intro.append(mobileTitle);
@@ -556,79 +602,135 @@
       promo.append(media,copy);
       intro.append(promo);
     }
-    const vehicle = catalog.querySelector('a[href$="/leasing_objects/car/"]');
-    const housing = catalog.querySelector('a[href$="/leasing_objects/zhilaya-nedvizhimost/"]');
-    if (vehicle?.querySelector('img') && housing?.querySelector('img') && shortcuts[2]) {
-      const cards = el('section','av-home-section av-home-products');
-      const featured = el('div','av-featured-products');
-      for (const [original, image, title, studio] of [
-        [shortcuts[2],housing.querySelector('img'),'Квартира или дом','home'],
-        [vehicle,vehicle.querySelector('img'),'Легковые автомобили','car'],
-      ]) {
-        const card = linkFrom(original,'av-featured-product');
-        const photo = image.cloneNode(false);
-        for (const attr of ['id','style','width','height']) photo.removeAttribute(attr);
-        photo.alt = '';
-        photo.loading = 'lazy';
-        studioPhoto(photo, studio);
+    function imageLink(original, image, title, studio, featured = false) {
+      const link = linkFrom(original, featured ? 'av-featured-product' : 'av-offer-link');
+      const photo = image.cloneNode(false);
+      for (const attr of ['id','style','width','height']) photo.removeAttribute(attr);
+      photo.alt = '';
+      photo.loading = 'lazy';
+      if (studio) studioPhoto(photo, studio);
+      photo.sizes = featured ? '(max-width: 767px) 46vw, 0px' : '(max-width: 767px) 104px, 0px';
+      const label = el('span','',title);
+      const next = icon('next');
+      if (featured) {
         const caption = el('span','av-featured-caption');
-        caption.append(el('span','',title),icon('next'));
-        card.append(photo,caption);
-        featured.append(card);
+        caption.append(label,next);
+        link.append(photo,caption);
+      } else {
+        link.append(photo,label,next);
       }
-      cards.append(el('h2','','Предметы лизинга'),featured);
-      intro.append(cards);
+      return link;
+    }
+
+    const products = el('section','av-home-section av-home-products');
+    const featured = el('div','av-featured-products');
+    const categories = disclosure('av-catalog-more','Все категории лизинга');
+    const categoryList = el('ul','av-offers-list');
+    for (const link of catalog.querySelectorAll('a[href]')) {
+      const photo = link.querySelector('img');
+      const label = link.textContent.trim() || photo?.alt;
+      if (!photo || !label) continue;
+      const category = link.pathname.split('/').filter(Boolean).at(-1);
+      const studio = Object.hasOwn(studioCategories,category) ? studioCategories[category] : undefined;
+      const item = el('li','');
+      item.append(imageLink(link,photo,label,studio));
+      categoryList.append(item);
+      if (category === 'car') {
+        featured.append(imageLink(link,photo,'Легковые автомобили',studio,true));
+      } else if (category === 'zhilaya-nedvizhimost' && shortcuts[2]) {
+        featured.prepend(imageLink(shortcuts[2],photo,'Квартира или дом',studio,true));
+      }
+    }
+    categories.append(categoryList,serviceLink(shortcuts[1],'Открыть каталог','catalog'));
+    products.append(el('h2','','Предметы лизинга'),featured,categories);
+    home.append(products);
+
+    const services = el('section','av-home-section av-home-services');
+    const serviceLinks = el('div','av-service-links');
+    const calculate = serviceLink(calculatorLink,'Рассчитать платёж','calculator','Мультивалютный калькулятор');
+    calculate.hash = 'calculator-section';
+    serviceLinks.append(
+      calculate,
+      serviceLink(shortcuts[4],'Документы для лизинга','document'),
+    );
+    if (shortcuts[5]) serviceLinks.append(serviceLink(shortcuts[5],'Кредитный отчёт онлайн','report'));
+    const important = disclosure('av-warnings-more','Условия и справка');
+    for (const link of main.querySelectorAll('.warning > div:not(.warning2) a[href]')) {
+      if (shortcuts.some(shortcut => shortcut?.href === link.href) || link.href === calculatorLink.href) continue;
+      important.append(serviceLink(link,link.textContent.trim(),'document'));
+    }
+    services.append(el('h2','','Расчёт и документы'),serviceLinks);
+    if (important.childElementCount > 1) services.append(important);
+    home.append(services);
+
+    const investorLinks = [
+      [nativeLink('/home/investors/bonds/'),'Облигации','investor'],
+      [nativeLink('/home/investors/avangard_financials/'),'Финансовая информация','report'],
+    ];
+    const investors = el('section','av-home-section av-home-investors');
+    const investorHeader = el('div','av-section-heading');
+    const allInvestments = linkFrom(shortcuts[3],'av-section-link');
+    allInvestments.textContent = 'Весь раздел';
+    investorHeader.append(el('h2','','Инвесторам'),allInvestments);
+    const investorList = el('div','av-service-links');
+    for (const [link,label,glyph] of investorLinks) {
+      if (link) investorList.append(serviceLink(link,label,glyph));
+    }
+    investors.append(investorHeader,investorList);
+    home.append(investors);
+
+    const offers = el('section','av-home-section av-home-offers');
+    const offerList = el('ul','av-offers-list');
+    const offerLabels = {
+      '/home/lessees/deals/':'Лизинг «Всё включено»',
+      '/home/lessees/pos/':'POS-терминалы в лизинг',
+    };
+    for (const link of main.querySelectorAll('.spec > a[href]')) {
+      const photo = link.querySelector('img');
+      const label = offerLabels[link.pathname] || link.textContent.trim() || link.title || photo?.alt;
+      if (link === originalOffer || !photo || !label) continue;
+      const item = el('li','');
+      item.append(imageLink(link,photo,label,studioOffers[link.pathname]));
+      offerList.append(item);
+    }
+    if (offerList.childElementCount) {
+      offers.append(el('h2','','Спецпредложения'),offerList);
+      home.append(offers);
     }
     const guide = disclosure('av-native-home-guide','О компании и лизинге');
     const titleMarker = document.createComment('Original homepage heading');
     const article = main.querySelector('#content-wrap .center_c');
     const articleMarker = document.createComment('Original homepage article');
     const news = main.querySelector('.news');
-    const newsMarker = document.createComment('Original homepage news');
-    const newsSection = el('section','av-home-section av-native-home-news');
-    const attached = [];
-    if (news) {
-      news.before(newsMarker);
-      intro.append(newsSection);
-      attached.push([news, newsSection, newsMarker]);
-    }
-    if (article) {
-      article.before(articleMarker);
-      intro.append(guide);
-      attached.push([article, guide, articleMarker]);
-    }
+    if (news) home.append(homeNews(news));
+    const faq = nativeLink('/home/aboutleasing/faq/') || main.querySelector('.question a[href]');
+    article?.before(articleMarker);
+    if (faq) guide.append(serviceLink(faq,'Вопросы и ответы о лизинге','document'));
+    if (article || faq) home.append(guide);
     originalTitle?.before(titleMarker);
     return () => {
-      if (mobile.matches && !intro.isConnected) {
-        main.prepend(intro);
-        for (const {image, sources, studio, offer} of photoUpdates) {
-          for (const source of sources) source.removeAttribute('srcset');
-          studioPhoto(image, studio);
-          offer?.classList.add('av-offer-link');
-        }
-        for (const [node, target] of attached) target.append(node);
+      if (mobile.matches && !home.isConnected) {
+        main.prepend(home);
+        originalLayout.classList.add('av-native-home-source');
+        updateSkipLink();
+        if (article) guide.append(article);
         // Keep the editorial title as a heading within the retained article.
         if (originalTitle) {
           const articleTitle = el('h2','av-native-home-article-title');
           articleTitle.append(...originalTitle.childNodes);
           originalTitle.replaceWith(articleTitle);
         }
-      } else if (!mobile.matches && intro.isConnected) {
-        for (const {offer, attributes} of photoUpdates) {
-          offer?.classList.remove('av-offer-link');
-          for (const [element, name, value] of attributes) {
-            if (value === null) element.removeAttribute(name);
-            else element.setAttribute(name, value);
-          }
-        }
-        for (const [node, , marker] of attached) marker.after(node);
+      } else if (!mobile.matches && home.isConnected) {
+        originalLayout.classList.remove('av-native-home-source');
+        updateSkipLink();
+        if (article) articleMarker.after(article);
         const articleTitle = article?.querySelector('.av-native-home-article-title');
         if (articleTitle && originalTitle) {
           originalTitle.append(...articleTitle.childNodes);
           articleTitle.remove();
           titleMarker.after(originalTitle);
         }
-        intro.remove();
+        home.remove();
       }
     };
   }
@@ -687,14 +789,6 @@
   allProducts.append(categoryList,catalogIndex);
   products.append(el('h2','','Предметы лизинга'),featured,allProducts);
 
-  function serviceLink(original,label,glyph,caption) {
-    const link = linkFrom(original,'av-service-link');
-    const copy = el('span','av-service-copy');
-    copy.append(el('strong','',label));
-    if (caption) copy.append(el('small','',caption));
-    link.append(icon(glyph),copy,icon('next'));
-    return link;
-  }
   const services = el('section','av-home-section av-home-services');
   const clientLinks = el('div','av-service-links');
   clientLinks.append(
@@ -717,26 +811,7 @@
   );
   investors.append(investorTitle,investorLinks);
 
-  const newsSection = el('section','av-home-section av-home-news');
-  const newsHeading = el('div','av-section-heading');
-  const allNews = linkFrom(news.querySelector('.allnews'),'av-section-link');
-  allNews.textContent = 'Все новости';
-  newsHeading.append(el('h2','','Новости'),allNews);
-  const newsList = el('ul','av-news-list');
-  const dateFormat = new Intl.DateTimeFormat('ru',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  for (const original of news.querySelectorAll(':scope > a:not(.allnews)')) {
-    const [day,month,year] = original.previousElementSibling.textContent.trim().split('/');
-    const isoDate = '20' + year + '-' + month + '-' + day;
-    const date = el('time','',dateFormat.format(new Date(isoDate)).replace(/\s*г\.$/,''));
-    date.dateTime = isoDate;
-    const link = linkFrom(original,'av-news-link');
-    const title = original.textContent.trim().replace(/"([^"]+)"/g,'«$1»');
-    link.append(date,el('span','',title));
-    const item = el('li','');
-    item.append(link);
-    newsList.append(item);
-  }
-  newsSection.append(newsHeading,newsList);
+  const newsSection = homeNews(news);
 
   const offersSection = el('section','av-home-section av-home-offers');
   const offersList = el('ul','av-offers-list');

@@ -5,6 +5,8 @@ const searchAliases = {
   '/home/aboutleasing/important_info/required_documents/': ['документы для лизинга'],
   '/home/company/contacts/': ['телефон', 'адрес', 'позвонить', 'почта'],
   '/home/fizlitsa/zhilaya-nedvizhimost/': ['лизинг квартиры', 'квартира в лизинг', 'жильё', 'дом в лизинг'],
+  '/home/lizing-dlya-chastnyh-lits-i-biznesa/legkovye-avtomobili-v-lizing/avtomobili-byd-v-lizing/':
+    ['byd', 'автомобили byd', 'каталог byd', 'модели byd'],
 };
 let cachedPages;
 
@@ -35,6 +37,15 @@ function rank(page, query) {
   if (page.terms.some(term => term.startsWith(query))) return 2;
   if (page.terms.some(term => term.includes(query))) return 1;
   return 0;
+}
+
+export async function findPages(value) {
+  const query = normalize(value);
+  if (!query) return [];
+  const pages = await loadPages();
+  const words = query.split(' ');
+  return pages.filter(page => words.every(word => page.searchable.includes(word)))
+    .sort((a,b) => rank(b,query) - rank(a,query));
 }
 
 export function bindSiteSearch(root, {showPaths = true} = {}) {
@@ -77,12 +88,10 @@ export function bindSiteSearch(root, {showPaths = true} = {}) {
     status.textContent = query && !indexReady ? 'Загружаем список страниц…' : '';
     if (!query) return;
     try {
-      const pages = await loadPages();
+      const pages = await findPages(query);
       indexReady = true;
       if (current !== request) return;
-      const words = query.split(' ');
-      matching = pages.filter(page => words.every(word => page.searchable.includes(word)))
-        .sort((a,b) => rank(b,query) - rank(a,query));
+      matching = pages;
       showMore();
     } catch {
       if (current === request) status.textContent = 'Поиск не загрузился. Попробуйте ещё раз.';

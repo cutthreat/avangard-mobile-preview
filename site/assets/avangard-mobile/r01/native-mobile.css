@@ -1,3 +1,5 @@
+@import url("mobile-type.css?v=56");
+
 @media (max-width: 767px) {
   html.av-modx-ready {
     font-size: 100%;
@@ -12,6 +14,134 @@
     --av-muted: #555;
     --av-rule: #DEDEDE;
     --av-soft: #F6F6F6;
+  }
+
+  .av-modx-ready #content-wrap :is(.feedback, #calculator-section, .lf-schedule-modal) {
+    color: var(--av-ink);
+    font-family: var(--av-font);
+  }
+
+  .av-modx-ready #content-wrap :is(.feedback, #calculator-section, .lf-schedule-modal)
+    :is(input, select, textarea, button) {
+    font-family: var(--av-font);
+  }
+
+  .av-modx-ready #FeedBackForm {
+    max-width: 100%;
+    padding: 0;
+    color: var(--av-ink);
+    font: var(--av-type-body)/1.45 var(--av-font);
+  }
+
+  .av-modx-ready #content-wrap .feedback > h2 {
+    margin-block: 24px 8px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--av-ink);
+    font: 700 var(--av-type-section)/1.27 var(--av-font);
+    text-transform: lowercase;
+  }
+  .av-modx-ready #content-wrap .feedback > h2::first-letter { text-transform: uppercase; }
+  .av-modx-ready #content-wrap .feedback > p {
+    margin: 0 0 14px;
+    padding: 0;
+    color: var(--av-muted);
+    font: var(--av-type-body)/1.45 var(--av-font);
+  }
+  .av-modx-ready #content-wrap .feedback > p.av-native-empty-copy { display: none; }
+
+  .av-modx-ready #FeedBackForm > table,
+  .av-modx-ready #FeedBackForm > table > :is(tbody, thead),
+  .av-modx-ready #FeedBackForm > table > tbody > tr,
+  .av-modx-ready #FeedBackForm > table > tbody > tr > td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .av-modx-ready #FeedBackForm label {
+    color: var(--av-ink);
+    font: 600 var(--av-type-label)/1.4 var(--av-font);
+  }
+  .av-modx-ready #FeedBackForm .page-name-field { display: block; }
+
+  .av-modx-ready :is(#FeedBackForm, .lf-schedule-modal)
+    :is(input:not([type=hidden], [type=checkbox], [type=radio], [type=button], [type=submit]), select, textarea) {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var(--av-control-height);
+    padding: 9px 11px;
+    border: 1px solid var(--av-gray);
+    border-radius: var(--av-control-radius);
+    background: var(--av-surface);
+    color: var(--av-ink);
+    font: var(--av-type-value)/1.35 var(--av-font);
+  }
+
+  .av-modx-ready #FeedBackForm textarea { min-height: 7.5rem; resize: vertical; }
+
+  .av-modx-ready #FeedBackForm :is(input[type=button], button[type=button]),
+  .av-modx-ready #calculator-section :is(.lf-schedule-btn, .lf-lease-type-card, .lf-calc-scenario, .lf-calc-mode-btn),
+  .av-modx-ready .lf-schedule-modal button {
+    min-height: var(--av-control-height);
+    border-radius: var(--av-control-radius);
+    font-family: var(--av-font);
+    box-shadow: none;
+  }
+
+  .av-modx-ready #FeedBackForm :is(input[type=button], button[type=button]) {
+    padding: 8px 12px;
+    border: 1px solid var(--av-gray);
+    background: var(--av-surface);
+    color: var(--av-ink);
+    font: 650 var(--av-type-label)/1.25 var(--av-font);
+  }
+
+  .av-modx-ready #FeedBackForm input[type=submit] {
+    min-height: var(--av-control-height);
+    padding: 9px 13px;
+    border: 0;
+    border-radius: var(--av-control-radius);
+    background: var(--av-red);
+    color: var(--av-surface);
+    font: 700 var(--av-type-body)/1.25 var(--av-font);
+  }
+
+  .av-modx-ready #FeedBackForm :is(input[type=submit], input[type=button]):disabled {
+    background: var(--av-soft);
+    color: var(--av-muted);
+  }
+
+  .av-modx-ready #calculator-section :is(.lf-lease-type-card, .lf-calc-scenario) {
+    background: var(--av-soft);
+    color: var(--av-ink);
+  }
+
+  .av-modx-ready #calculator-section :is(.lf-lease-type-card, .lf-calc-scenario).active {
+    border-color: var(--av-gray);
+    background: var(--av-surface);
+    box-shadow: inset 0 -2px var(--av-yellow);
+  }
+
+  .av-modx-ready #calculator-section :is(.lf-schedule-btn, .lf-calc-mode-btn:not(.active)) {
+    background: var(--av-soft);
+    color: var(--av-ink);
+  }
+
+  .av-modx-ready .lf-schedule-modal :is(.lf-schedule-modal-box, .lf-schedule-pop) {
+    border-radius: var(--av-panel-radius);
+    box-shadow: none;
+  }
+
+  .av-modx-ready :is(.av-native-home-guide .center_c, .av-news-article .center_c) :is(font, span[style]) {
+    background: transparent !important;
+    color: inherit !important;
+    font-family: inherit !important;
+    font-size: inherit !important;
   }
 
   .av-modx-ready .av-contact-feedback { width: 100%; border: 0; text-align: start; }
@@ -90,6 +220,18 @@
     font: inherit;
   }
   .av-modx-ready .av-site-search-pane #ajaxSearch_submit { min-height: 44px; }
+  .av-modx-ready .av-site-search-pane [data-preview-results] { display: grid; gap: 4px; margin-top: 12px; }
+  .av-modx-ready .av-site-search-pane [data-preview-results] a {
+    display: flex;
+    align-items: center;
+    min-height: var(--av-control-height);
+    padding: 8px 10px;
+    border-radius: var(--av-control-radius);
+    background: var(--av-soft);
+    color: var(--av-ink);
+    font: 600 var(--av-type-body)/1.35 var(--av-font);
+    text-decoration: none;
+  }
 
   .av-modx-ready #mainContainer > .av-native-home-source { display: none; }
   .av-modx-ready .av-native-home-guide { margin-top: 24px; }
@@ -320,6 +462,24 @@
     text-decoration: none;
   }
   .av-modx-ready #content-wrap.av-news-archive .mnews p > a:hover { text-decoration: underline; }
+  .av-modx-ready #content-wrap.av-news-archive [hidden] { display: none !important; }
+  .av-modx-ready #content-wrap.av-news-archive .av-preview-archive label {
+    display: grid;
+    gap: 6px;
+    margin-block: 16px;
+    color: var(--av-muted);
+    font: 600 var(--av-type-label)/1.35 var(--av-font);
+  }
+  .av-modx-ready #content-wrap.av-news-archive .av-preview-archive select {
+    width: 100%;
+    min-height: var(--av-control-height);
+    padding: 8px 10px;
+    border: 1px solid var(--av-gray);
+    border-radius: var(--av-control-radius);
+    background: var(--av-surface);
+    color: var(--av-ink);
+    font: 600 var(--av-type-value)/1.35 var(--av-font);
+  }
   .av-modx-ready #content-wrap:is(.av-news-article, .av-news-archive) :is(a, summary):focus-visible {
     outline: 2px solid var(--av-red);
     outline-offset: 2px;
