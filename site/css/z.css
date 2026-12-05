@@ -1,0 +1,58 @@
+.z-table
+{
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+}
+
+.z-table tr td
+{
+    border: 1px solid #999;
+    padding: 5px 10px;
+    text-align: center;
+    vertical-align: middle;
+    min-width: 60px;
+    font-weight: bolder;
+    font-size: 14px;
+}
+
+.z-table tr td.left
+{
+    text-align: left!important;
+}
+
+.z-table tr td .red
+{
+    color: red;
+}
+
+.z-table tr td i
+{
+    color: red;
+}
+
+.z-table tr td span
+{
+    font-weight: normal!important;
+}
+
+@media all and (max-width: 600px)
+{
+    .z-table tr td
+    {
+        padding: 3px;
+        min-width: 40px;
+        font-size: 12px;
+    }
+}
+
+@media all and (max-width: 400px)
+{
+    .z-table tr td
+    {
+        border: 1px solid #999;
+        padding: 1px;
+        min-width: 30px;
+        font-size: 11px;
+    }
+}

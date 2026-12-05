@@ -1,0 +1,87 @@
+#content-wrap .avgl-investor-tabs > :is(#content-1, #content-2) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#content-wrap .avgl-investor-tabs > input[type="radio"]:focus-visible + label {
+    outline-offset: -3px;
+}
+
+#content-wrap .avgl-investor-table {
+    width: 100%;
+    max-width: 100%;
+}
+
+#content-wrap .avgl-investor-table :is(th, td) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* The token headers were styled as ordinary data cells. */
+#content-wrap .avgl-investor-table .avgl-investor-column-cell {
+    padding: 8px;
+    border: 1px solid #999;
+    text-align: center;
+    vertical-align: top;
+}
+
+#content-wrap .avgl-investor-table .avgl-investor-column-cell.left {
+    text-align: left;
+}
+
+#content-wrap .avgl-investor-table .avgl-bond-value-label {
+    display: none;
+}
+
+/* Preserve the hidden greeting's dimensions for the next overlap check. */
+html.avgl-investor-greeting-overlap .b24-widget-button-wrapper > .b24-widget-button-popup {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+@media screen {
+    #content-wrap .avgl-investor-table:not(.avgl-investor-cards) .avgl-investor-columns > th {
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+
+    #content-wrap .avgl-investor-table.avgl-investor-cards .avgl-investor-columns {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    #content-wrap .avgl-investor-table.avgl-investor-cards .avgl-investor-columns th {
+        white-space: nowrap;
+    }
+
+    #content-wrap .avgl-investor-table.avgl-investor-cards .avgl-bond-value-label {
+        display: block;
+        margin-bottom: .15em;
+        font-weight: 600;
+    }
+
+    #content-wrap .avgl-investor-table.avgl-investor-cards .avgl-bond-value-label::before {
+        content: attr(data-label);
+    }
+
+    #content-wrap .avgl-investor-table.avgl-investor-cards tbody tr:not(.avgl-investor-columns) {
+        display: block;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: .5rem;
+        margin-bottom: .75rem;
+    }
+
+    #content-wrap .avgl-investor-table.avgl-investor-cards tbody tr:not(.avgl-investor-columns) > td {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+        padding: .5rem .65rem;
+        text-align: left !important;
+    }
+}

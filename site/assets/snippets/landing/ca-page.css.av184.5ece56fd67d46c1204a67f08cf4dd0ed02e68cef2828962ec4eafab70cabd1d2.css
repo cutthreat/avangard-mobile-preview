@@ -1,0 +1,467 @@
+#leasing-fl-page[data-lf-page="ca"] {
+  --lf-page-name: "ca";
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-panel {
+  margin: 0 0 22px;
+  padding: 18px 20px 20px;
+  border: 1px solid #f1d9b7;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff8f1 100%);
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-title {
+  margin: 0 0 6px;
+  color: #1f3762;
+  font-size: 18px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-copy {
+  margin: 0;
+  max-width: 880px;
+  color: #6b6f7b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  overflow: hidden;
+  min-height: 116px;
+  padding: 15px 16px;
+  text-align: left;
+  border: 1px solid #efd9b7;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: none;
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease, background .2s ease;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card:hover {
+  transform: translateY(-1px);
+  border-color: #f28b63;
+  box-shadow: 0 10px 24px rgba(236, 68, 36, 0.08);
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card.active {
+  border-color: #ef5b34;
+  background: linear-gradient(180deg, #fffdfa 0%, #fff2ea 100%);
+  box-shadow: 0 14px 28px rgba(236, 68, 36, 0.12);
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card[data-category="horeca"] .lf-lease-type-icon,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card[data-category="other-legal"] .lf-lease-type-icon {
+  font-size: 15px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ec4424;
+  background: #fff3ea;
+  border: 1px solid #f4c8a9;
+  font-size: 16px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card.active .lf-lease-type-icon {
+  color: #fff;
+  background: linear-gradient(135deg, #ff7b2c 0%, #ec4424 100%);
+  border-color: transparent;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-name {
+  color: #243a5e;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 700;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-note {
+  color: #6e7380;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-mode-btn,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-schedule-btn,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-btn-primary {
+  border-radius: 999px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-wrap {
+  margin: 0 0 22px;
+  padding: 18px 20px 20px;
+  border: 1px solid #f1d9b7;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff8f1 100%);
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-head {
+  margin-bottom: 14px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-title {
+  color: #1f3762;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario {
+  min-height: 94px;
+  border-radius: 20px;
+  border: 1px solid #efd9b7;
+  background: #fff;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario.active {
+  border-color: #ef5b34;
+  background: linear-gradient(180deg, #fffdfa 0%, #fff2ea 100%);
+  box-shadow: 0 14px 28px rgba(236, 68, 36, 0.12);
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card b,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card-alert b {
+  line-height: 1.08;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-totals,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-totals-standard {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card-alert {
+  min-height: 112px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  text-align: left;
+  background: #ffffff;
+  border: 1px solid #efd9b7;
+  box-shadow: none;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card span,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card-alert span {
+  display: block;
+  margin-bottom: 10px;
+  color: #6f5b3b;
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+#leasing-fl-page[data-lf-page="ca"] .lf-schedule-modal-box {
+  width: min(1240px, calc(100vw - 28px));
+  max-width: min(1240px, calc(100vw - 28px));
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-better-offer-inline {
+  margin-top: 10px;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card b,
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card-alert b {
+  font-size: clamp(18px, 2vw, 20px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #ec4424;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card-alert {
+  background: linear-gradient(180deg, #fffdfb 0%, #fff7f3 100%);
+  border-color: #f2c7be;
+}
+
+#leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #7f6a48;
+}
+
+@media (max-width: 900px) {
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-totals,
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-totals-standard {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-panel {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-wrap {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card {
+    min-height: 92px;
+    padding: 12px;
+    gap: 10px;
+    border-radius: 18px;
+    align-items: flex-start;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-icon {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-name {
+    font-size: 13px;
+    line-height: 1.22;
+    -webkit-line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-note {
+    display: none;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-title {
+    font-size: 18px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario {
+    min-height: 108px;
+    padding: 14px 12px 12px;
+    border-radius: 16px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario-meta {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-mode-switch {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-grid {
+    gap: 10px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card {
+    min-height: 100px;
+    padding: 12px;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-icon {
+    flex-basis: 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 11px;
+    font-size: 14px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-body {
+    gap: 4px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-name {
+    font-size: 12px;
+    line-height: 1.2;
+    -webkit-line-clamp: 3;
+    text-wrap: pretty;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-wrap {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-head {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-title {
+    margin-bottom: 8px;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios-copy {
+    max-width: none;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario {
+    min-height: 112px;
+    padding: 14px 12px 12px;
+    border-radius: 16px;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario-name {
+    font-size: 14px;
+    line-height: 1.22;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-wrap: pretty;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario-meta {
+    margin-top: auto;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+
+@media screen {
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenarios {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 152px), 1fr));
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-name,
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-note,
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario-name {
+    overflow-wrap: anywhere;
+  }
+
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-name,
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-scenario-name {
+    display: block;
+  }
+
+  @container avgl-calculator (max-width: 610px) {
+    #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-card {
+      min-height: 0;
+      padding: 12px;
+      gap: 8px;
+    }
+
+    #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-lease-type-icon {
+      flex-basis: 32px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+@media screen {
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section {
+    container: avgl-calculator / inline-size;
+  }
+
+  @container avgl-calculator (max-width: 500px) {
+    #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-totals,
+    #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-calc-totals-standard {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-currency-wrap,
+    #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-currency-options {
+      flex-wrap: wrap;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    #leasing-fl-page[data-lf-page="ca"] #calculator-section .lf-total-card {
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  body:has(#lfScheduleModal.open[aria-hidden="false"]) .b24-widget-button-wrapper,
+  body:has(#lfScheduleModal.open[aria-hidden="false"]) .b24-widget-button-popup {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #leasing-fl-page #lfScheduleModal .lf-schedule-modal-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

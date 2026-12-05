@@ -1,0 +1,127 @@
+.avgl-search-live[hidden], .avgl-search-option-list[hidden] {
+    display: none;
+}
+
+.avgl-search-live {
+    border-top: 1px solid #e9d8cd;
+    margin-top: 8px;
+}
+
+#topbar-search-panel .avgl-search-option-list {
+    display: block;
+    position: static;
+    float: none;
+    width: 100%;
+    min-width: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: min(32vh, 224px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.avgl-search-option {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 7px 12px;
+    color: #252525;
+    border-bottom: 1px solid #efe4dc;
+    line-height: 1.25;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.avgl-search-option[aria-selected="true"], .avgl-search-option:hover {
+    background: #fff0e1;
+    color: #731f09;
+}
+
+.avgl-search-option small {
+    color: #59524d;
+    font-size: 12px;
+}
+
+.avgl-search-live .avgl-search-status {
+    margin: 0;
+}
+
+.avgl-search-refine {
+    margin: 12px 0 18px;
+    border: 1px solid #e9d8cd;
+    border-radius: 6px;
+    background: #fff;
+    color: #252525;
+    padding: 0 12px;
+}
+
+.avgl-search-refine summary {
+    min-height: 44px;
+    padding-block: 11px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.avgl-search-refine form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.avgl-search-refine label:first-child {
+    grid-column: 1 / -1;
+}
+
+.avgl-search-refine label {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+}
+
+.avgl-search-refine input, .avgl-search-refine select, .avgl-search-refine button {
+    min-height: 44px;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+    border: 1px solid #b9a093;
+    border-radius: 4px;
+    color: #252525;
+    background: #fff;
+}
+
+.avgl-search-refine button {
+    justify-self: start;
+    color: #731f09;
+    background: #fff0e1;
+    font-weight: bold;
+}
+
+.avgl-search-correction a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+}
+
+.avgl-search-refine :focus-visible, .avgl-search-correction a:focus-visible {
+    outline: 2px solid #842e17;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .avgl-search-refine form {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    #ajaxSearch_input {
+        font-size: 16px;
+    }
+}

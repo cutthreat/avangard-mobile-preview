@@ -1,0 +1,2636 @@
+#leasing-fl-page.leasing-fl-page {
+  --lf-bg: #ffffff;
+  --lf-text: #333333;
+  --lf-muted: #555555;
+  --lf-primary: #ec4424;
+  --lf-primary-2: #f47662;
+  --lf-accent: #fcd444;
+  --lf-accent-soft: #fbecc4;
+  --lf-border: #fce382;
+  --lf-shadow: 0 4px 20px rgba(236, 68, 36, 0.08);
+  --lf-control-h: 48px;
+  --lf-control-r: 10px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Open Sans", Arial, sans-serif;
+  color: var(--lf-text);
+  line-height: 1.55;
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+.lf-page-shell {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.lf-page-shell::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+#r_column .lizing-calc,
+#r_column .multi-calc,
+.r_column .lizing-calc,
+.r_column .multi-calc {
+  display: none !important;
+}
+
+#leasing-fl-page * {
+  box-sizing: border-box;
+}
+
+#leasing-fl-page .lf-section {
+  background: var(--lf-bg);
+  border: 1px solid var(--lf-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 0 0 24px;
+  box-shadow: var(--lf-shadow);
+}
+
+#leasing-fl-page .lf-hero {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(252, 236, 196, 0.15) 100%);
+}
+
+#leasing-fl-page .lf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--lf-primary), #f48526);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 11px;
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+#leasing-fl-page .lf-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(252, 204, 52, 0.05), rgba(236, 68, 36, 0.03));
+  border: 0;
+  border-radius: 14px;
+  padding: 0;
+  margin: 16px 0 18px;
+}
+
+#leasing-fl-page .lf-stat {
+  text-align: center;
+  padding: 12px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid var(--lf-accent, #fcd444);
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+}
+
+#leasing-fl-page .lf-stat-val {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+  color: var(--lf-primary);
+  margin-bottom: 6px;
+}
+
+#leasing-fl-page .lf-stat-lbl {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--lf-text);
+  font-weight: 600;
+}
+
+#leasing-fl-page .lf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  min-height: 44px;
+  padding: 10px 18px;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+#leasing-fl-page .lf-btn:hover {
+  transform: translateY(-1px);
+}
+
+#leasing-fl-page .lf-btn-primary {
+  background: linear-gradient(135deg, var(--lf-primary), var(--lf-primary-2));
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(236, 68, 36, 0.22);
+}
+
+#leasing-fl-page .lf-btn-primary:hover {
+  box-shadow: 0 10px 20px rgba(236, 68, 36, 0.28);
+}
+
+#leasing-fl-page .lf-btn-outline {
+  background: #ffffff;
+  color: var(--lf-text);
+  border-color: var(--lf-accent);
+}
+
+#leasing-fl-page .lf-btn-outline:hover {
+  background: #fff7e8;
+}
+
+#leasing-fl-page .lf-h2 {
+  color: #333333;
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 20px;
+  text-align: center;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-weight: 700;
+}
+
+#leasing-fl-page .lf-h3 {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f47662;
+  margin: 18px 0 10px;
+}
+
+#leasing-fl-page .lf-offer-box {
+  position: relative;
+  margin: 0;
+  padding: 20px 20px 20px 26px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px rgba(236, 68, 36, 0.08);
+  border: 1px solid rgba(236, 68, 36, 0.45);
+  border-left: 0;
+}
+
+#leasing-fl-page .lf-offer-box::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #ec4424;
+  border-radius: 12px 0 0 12px;
+}
+
+#leasing-fl-page .lf-offer-box p {
+  margin: 0 0 12px;
+}
+
+#leasing-fl-page .lf-offer-box ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+#leasing-fl-page .lf-offer-box li {
+  margin: 0 0 8px;
+}
+
+#leasing-fl-page .lf-benefits-section {
+  background: linear-gradient(180deg, #fffefb 0%, #fff8ef 100%);
+}
+
+#leasing-fl-page .lf-benefits-intro {
+  max-width: 920px;
+  margin: 0 auto 22px;
+  text-align: center;
+  color: #6b5a42;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#leasing-fl-page .lf-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#leasing-fl-page .lf-benefit-card {
+  position: relative;
+  min-height: 100%;
+  padding: 18px 18px 18px 64px;
+  border: 1px solid #ecd9b7;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(76, 45, 12, 0.05);
+}
+
+#leasing-fl-page .lf-benefit-num {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ec4424, #f47662);
+  color: #ffffff;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(236, 68, 36, 0.2);
+}
+
+#leasing-fl-page .lf-benefit-card h3 {
+  margin: 0 0 8px;
+  color: #2f2416;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+#leasing-fl-page .lf-benefit-card p {
+  margin: 0;
+  color: #675848;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#leasing-fl-page .lf-conditions-wrap {
+  background: transparent;
+  border-radius: 12px;
+  padding: 0;
+}
+
+#leasing-fl-page .lf-conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#leasing-fl-page .lf-cond-item {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+}
+
+#leasing-fl-page .lf-cond-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+#leasing-fl-page .lf-cond-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 0;
+  margin: 0 auto 12px;
+  background-color: transparent;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+#leasing-fl-page .lf-cond-item h3 {
+  color: #ec4424;
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  line-height: 1.25;
+}
+
+#leasing-fl-page .lf-cond-item h3::before,
+#leasing-fl-page .lf-cond-item h3::after {
+  content: none !important;
+  display: none !important;
+}
+
+#leasing-fl-page .lf-cond-item p {
+  margin: 0;
+  color: #555555;
+  font-size: 14px;
+  font-family: "Open Sans", Arial, sans-serif;
+}
+
+#leasing-fl-page .lf-calc-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+#leasing-fl-page .lf-calc-scenarios-wrap {
+  border: 1px solid #efd7aa;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fffaf1 100%);
+  padding: 16px 18px;
+  margin: 0 0 18px;
+  box-shadow: 0 10px 28px rgba(76, 45, 12, 0.05);
+}
+
+#leasing-fl-page .lf-calc-scenarios-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#leasing-fl-page .lf-calc-scenarios-title {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #2a2a2a;
+}
+
+#leasing-fl-page .lf-calc-scenarios-copy {
+  margin: 0;
+  max-width: 580px;
+  color: #715933;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#leasing-fl-page .lf-calc-scenarios {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#leasing-fl-page .lf-calc-scenario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-height: 104px;
+  text-align: left;
+  border: 1px solid #ecd7b4;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 14px 15px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  box-shadow: 0 6px 18px rgba(76, 45, 12, 0.04);
+}
+
+#leasing-fl-page .lf-calc-scenario:hover {
+  transform: translateY(-2px);
+  border-color: #f1b465;
+  box-shadow: 0 12px 24px rgba(236, 68, 36, 0.1);
+}
+
+#leasing-fl-page .lf-calc-scenario.active {
+  border-color: #f05a33;
+  background: linear-gradient(135deg, #fff7f2 0%, #ffffff 100%);
+  box-shadow: 0 14px 26px rgba(236, 68, 36, 0.14);
+}
+
+#leasing-fl-page .lf-calc-scenario-name {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #262626;
+}
+
+#leasing-fl-page .lf-calc-scenario-meta {
+  margin-top: auto;
+  color: #8b6940;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 500;
+  white-space: normal;
+}
+
+#leasing-fl-page .lf-slider-row {
+  margin-bottom: 22px;
+}
+
+#leasing-fl-page .lf-slider-head {
+  display: grid;
+  grid-template-columns: 1fr auto 140px;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+#leasing-fl-page .lf-slider-title {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+#leasing-fl-page .lf-slider-value {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 17px;
+  color: #ec4424;
+  font-weight: 700;
+  background: #fbecc4;
+  border: 1px solid #fcd444;
+  border-radius: 8px;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+#leasing-fl-page .lf-num-input {
+  width: 100%;
+  min-height: 38px;
+  border: 1px solid #e6d8b2;
+  border-radius: 8px;
+  background: #fffdf8;
+  padding: 7px 10px;
+  font-size: 14px;
+}
+
+#leasing-fl-page .lf-slider-track {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+}
+
+#leasing-fl-page .lf-slider-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #fce382;
+  border-radius: 4px;
+}
+
+#leasing-fl-page .lf-slider-fill {
+  position: absolute;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #ec4424, #fca914);
+  border-radius: 4px;
+}
+
+#leasing-fl-page .lf-slider {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  z-index: 2;
+  -webkit-appearance: none;
+  background: transparent;
+  appearance: none;
+}
+
+#leasing-fl-page .lf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec4424, #fca914);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(236, 68, 36, 0.35);
+  cursor: pointer;
+}
+
+#leasing-fl-page .lf-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ec4424, #fca914);
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(236, 68, 36, 0.35);
+  cursor: pointer;
+}
+
+#leasing-fl-page .lf-slider-limits {
+  display: flex;
+  justify-content: space-between;
+  color: #666666;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+#leasing-fl-page .lf-calc-result-box {
+  background: linear-gradient(135deg, #fbecc4, rgba(252, 204, 52, 0.06));
+  border: 1px solid #fcd444;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  height: 100%;
+}
+
+#leasing-fl-page .lf-calc-main-title {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0;
+}
+
+#leasing-fl-page .lf-calc-main-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#leasing-fl-page .lf-schedule-pop {
+  position: relative;
+}
+
+#leasing-fl-page .lf-schedule-btn {
+  border: 1px solid #f0bc79;
+  background: #fffaf1;
+  color: #8a3b1f;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  min-height: 40px;
+  transition: background 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+#leasing-fl-page .lf-schedule-btn:hover {
+  background: #fff3de;
+  box-shadow: 0 8px 18px rgba(236, 68, 36, 0.12);
+  transform: translateY(-1px);
+}
+
+#leasing-fl-page .lf-schedule-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(520px, calc(100vw - 48px));
+  background: #fff;
+  border: 1px solid #f3d8ab;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+  padding: 12px;
+  text-align: left;
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+#leasing-fl-page .lf-schedule-pop:hover .lf-schedule-popover,
+#leasing-fl-page .lf-schedule-pop:focus-within .lf-schedule-popover,
+#leasing-fl-page .lf-schedule-pop.open .lf-schedule-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#leasing-fl-page .lf-schedule-title {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+#leasing-fl-page .lf-schedule-scroll {
+  max-height: 260px;
+  overflow: auto;
+  border: 1px solid #f5e3c6;
+  border-radius: 8px;
+}
+
+#leasing-fl-page .lf-schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+#leasing-fl-page .lf-schedule-table th,
+#leasing-fl-page .lf-schedule-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #f3ead9;
+  white-space: nowrap;
+}
+
+#leasing-fl-page .lf-schedule-table th {
+  position: sticky;
+  top: 0;
+  background: #fff9ef;
+  color: #7a5f39;
+  font-weight: 700;
+  z-index: 1;
+}
+
+#leasing-fl-page .lf-schedule-table td:last-child,
+#leasing-fl-page .lf-schedule-table th:last-child {
+  text-align: right;
+}
+
+#leasing-fl-page .lf-schedule-table td:nth-child(2),
+#leasing-fl-page .lf-schedule-table td:nth-child(3),
+#leasing-fl-page .lf-schedule-table th:nth-child(2),
+#leasing-fl-page .lf-schedule-table th:nth-child(3) {
+  text-align: right;
+}
+
+#leasing-fl-page .lf-schedule-table tr:last-child td {
+  border-bottom: 0;
+}
+
+#leasing-fl-page .lf-schedule-buyout td {
+  font-weight: 700;
+  color: #a12c17;
+  background: #fff6ef;
+}
+
+#leasing-fl-page .lf-schedule-summary {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #5f5f5f;
+}
+
+#leasing-fl-page .lf-calc-main-value {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #ec4424;
+}
+
+#leasing-fl-page .lf-calc-sub {
+  color: #555555;
+  font-size: 14px;
+  margin: 4px 0 14px;
+}
+
+#leasing-fl-page .lf-calc-note {
+  margin-top: 14px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #666666;
+  text-align: center;
+}
+
+#leasing-fl-page .lf-calc-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid #fce382;
+  padding-top: 14px;
+}
+
+#leasing-fl-page .lf-calc-mini-item small {
+  display: block;
+  color: #555555;
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+#leasing-fl-page .lf-calc-mini-item b {
+  color: #ec4424;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 15px;
+}
+
+#leasing-fl-page .lf-calc-totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+#leasing-fl-page .lf-total-card {
+  text-align: center;
+  border: 1px solid #fcd444;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 14px;
+}
+
+#leasing-fl-page .lf-total-card span {
+  display: block;
+  color: #555555;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+#leasing-fl-page .lf-total-card b {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  color: #ec4424;
+  font-size: 20px;
+}
+
+#leasing-fl-page .lf-total-card.lf-total-card-alert {
+  border-color: #ec4424;
+  background: linear-gradient(135deg, rgba(236, 68, 36, 0.08), rgba(236, 68, 36, 0.02));
+}
+
+#leasing-fl-page .lf-total-card.lf-total-card-alert span {
+  color: #a12c17;
+  font-weight: 600;
+}
+
+#leasing-fl-page .lf-total-card.lf-total-card-alert b {
+  color: #c72d0f;
+}
+
+#leasing-fl-page .lf-calc-totals-standard {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#leasing-fl-page .lf-calc-totals-standard .lf-total-card {
+  text-align: left;
+  min-height: 116px;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid #ebd8bb;
+  box-shadow: 0 12px 30px rgba(76, 45, 12, 0.06);
+}
+
+#leasing-fl-page .lf-calc-totals-standard .lf-total-card span {
+  margin-bottom: 14px;
+  color: #7f5c2c;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+#leasing-fl-page .lf-calc-totals-standard .lf-total-card b {
+  font-size: clamp(16px, 1.8vw, 18px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #f15b34;
+}
+
+#leasing-fl-page .lf-calc-totals-standard .lf-total-card.lf-total-card-alert {
+  background: linear-gradient(180deg, #fffdf9 0%, #fff7f1 100%);
+  border-color: #f2c9be;
+}
+
+#leasing-fl-page .lf-total-note {
+  display: block;
+  margin-top: 8px;
+  color: #7d6a52;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+#leasing-fl-page .lf-calc-lead-form {
+  border-top: 1px dashed #efd9aa;
+  margin-top: 12px;
+  padding-top: 14px;
+}
+
+#leasing-fl-page .lf-calc-lead-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#leasing-fl-page .lf-field input,
+#leasing-fl-page .lf-field textarea {
+  width: 100%;
+  border: 1px solid #e5d9b9;
+  border-radius: var(--lf-control-r);
+  padding: 10px 12px;
+  font-size: 14px;
+  color: #333333;
+  background: #fff;
+}
+
+#leasing-fl-page .lf-field input::placeholder,
+#leasing-fl-page .lf-field textarea::placeholder {
+  color: #9b8c72;
+}
+
+#leasing-fl-page .lf-field textarea {
+  min-height: 72px;
+  resize: vertical;
+}
+
+#leasing-fl-page .lf-field input:focus,
+#leasing-fl-page .lf-field textarea:focus {
+  border-color: #f0ad5a;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(236, 68, 36, 0.12);
+}
+
+#leasing-fl-page .lf-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+#leasing-fl-page .lf-consent input[type="checkbox"] {
+  margin: 2px 0 0;
+  flex: 0 0 auto;
+}
+
+#leasing-fl-page .lf-consent a {
+  color: #ec4424;
+  text-decoration: underline;
+}
+
+#leasing-fl-page .lf-consent a:hover {
+  text-decoration: none;
+}
+
+#leasing-fl-page .lf-calc-status {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+#leasing-fl-page .lf-calc-status.ok {
+  color: #1d7f3b;
+}
+
+#leasing-fl-page .lf-calc-status.err {
+  color: #bf2f2f;
+}
+
+#leasing-fl-page .lf-catalog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 0 0 16px;
+}
+
+#leasing-fl-page .lf-tab-btn {
+  padding: 11px 20px;
+  border-radius: 8px;
+  border: 1px solid #fcd444;
+  background: #ffffff;
+  color: #333333;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#leasing-fl-page .lf-tab-btn.active {
+  background: linear-gradient(135deg, #ec4424, #f47662);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+#leasing-fl-page .lf-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#leasing-fl-page .lf-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #fce382;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+#leasing-fl-page .lf-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+#leasing-fl-page .lf-card-image {
+  height: 160px;
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+#leasing-fl-page .lf-card-content {
+  padding: 16px;
+  flex-grow: 1;
+}
+
+#leasing-fl-page .lf-card-content h3 {
+  margin: 0 0 8px;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  color: #ec4424;
+  font-size: 18px;
+}
+
+#leasing-fl-page .lf-card-content p {
+  margin: 0;
+  color: #555555;
+  font-size: 14px;
+}
+
+#leasing-fl-page .lf-faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-faq-item {
+  border: 1px solid #f2d9b8;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+#leasing-fl-page .lf-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 14px;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-weight: 600;
+  color: #3f3f3f;
+}
+
+#leasing-fl-page .lf-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+#leasing-fl-page .lf-faq-a {
+  padding: 0 14px 14px;
+  color: #555555;
+}
+
+#leasing-fl-page .lf-reviews-holder {
+  position: relative;
+  width: 100%;
+}
+
+#leasing-fl-page .lf-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+#leasing-fl-page .lf-review-card {
+  border: 1px solid #eddab8;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff, #fff8ed);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+#leasing-fl-page .lf-review-card-google {
+  background: linear-gradient(135deg, #ffffff, #f7fbff);
+}
+
+#leasing-fl-page .lf-review-trigger {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  padding: 16px 16px 14px;
+  display: grid;
+  gap: 8px;
+}
+
+#leasing-fl-page .lf-review-trigger-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-review-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+#leasing-fl-page .lf-review-card-yandex .lf-review-brand i {
+  color: #ff3434;
+}
+
+#leasing-fl-page .lf-review-card-google .lf-review-brand i {
+  color: #4285f4;
+}
+
+#leasing-fl-page .lf-review-open-label {
+  border: 1px solid #f2d6ae;
+  border-radius: 999px;
+  padding: 5px 12px;
+  color: #ec4424;
+  font-size: 12px;
+  font-weight: 700;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+
+#leasing-fl-page .lf-review-card.open .lf-review-open-label {
+  background: #ec4424;
+  color: #fff;
+  border-color: #ec4424;
+}
+
+#leasing-fl-page .lf-review-score-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-review-score {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 42px;
+  line-height: 1;
+  font-weight: 700;
+  color: #101828;
+}
+
+#leasing-fl-page .lf-review-stars {
+  color: #f4b400;
+  letter-spacing: 1px;
+  font-size: 22px;
+  line-height: 1;
+}
+
+#leasing-fl-page .lf-review-count {
+  color: #667085;
+  font-size: 14px;
+}
+
+#leasing-fl-page .lf-review-panel {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.2s ease;
+  padding: 0 16px;
+}
+
+#leasing-fl-page .lf-review-card.open .lf-review-panel {
+  max-height: 780px;
+  opacity: 1;
+  padding: 0 16px 16px;
+}
+
+#leasing-fl-page .lf-review-frame-wrap {
+  border: 1px solid #ead8b7;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #fff;
+}
+
+#leasing-fl-page .lf-review-frame-wrap iframe {
+  width: 100%;
+  min-height: 460px;
+  border: 0;
+  display: block;
+}
+
+#leasing-fl-page .lf-review-panel-actions {
+  margin-top: 10px;
+}
+
+#leasing-fl-page .lf-review-panel-actions .lf-btn {
+  width: 100%;
+}
+
+#leasing-fl-page .lf-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+#leasing-fl-page .lf-contact-box {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  border: 1px solid #fcd444;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#leasing-fl-page .lf-contact-box h3 {
+  margin: 0 0 14px;
+  text-align: center;
+  color: #ec4424;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 20px;
+}
+
+#leasing-fl-page .lf-contact-lead {
+  border-top: 1px dashed #efd9aa;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#leasing-fl-page .lf-contact-lead-title {
+  margin: 0 0 12px;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 26px;
+  line-height: 1.2;
+  text-align: center;
+  color: #101828;
+  font-weight: 700;
+}
+
+#leasing-fl-page .lf-contact-lead-form {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+#leasing-fl-page .lf-contact-lead-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+
+#leasing-fl-page .lf-contact-lead-grid textarea {
+  min-height: 84px;
+}
+
+#leasing-fl-page .lf-contact-lead .lf-btn {
+  min-height: var(--lf-control-h);
+  border-radius: var(--lf-control-r);
+}
+
+#leasing-fl-page .lf-contact-box-info {
+  justify-content: stretch;
+}
+
+#leasing-fl-page .lf-contact-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+
+#leasing-fl-page .lf-contact-box-info .lf-contact-item {
+  flex: 1;
+}
+
+#leasing-fl-page .lf-b24-inline {
+  min-height: 240px;
+}
+
+#leasing-fl-page .lf-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: #fbecc4;
+  border-radius: 8px;
+  margin: 0;
+}
+
+#leasing-fl-page .lf-contact-icon {
+  width: 50px;
+  height: 50px;
+  flex: 0 0 50px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ec4424, #f47662);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 60%;
+  box-shadow: 0 4px 12px rgba(236, 68, 36, 0.3);
+}
+
+#leasing-fl-page .lf-contact-info-title {
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+#leasing-fl-page .lf-contact-info a {
+  display: block;
+  text-decoration: none;
+  color: #ec4424;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-weight: 700;
+  margin-bottom: 3px;
+  word-break: break-word;
+}
+
+#leasing-fl-page .lf-map-links {
+  display: flex;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-map-btn {
+  flex: 1;
+  min-width: 150px;
+  text-align: center;
+  white-space: nowrap;
+  text-decoration: none;
+  color: #333333;
+  border: 1px solid #fccc34;
+  background: #ffffff;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 12px;
+  transition: all 0.18s ease;
+}
+
+#leasing-fl-page .lf-map-btn:hover {
+  background: #fff7e8;
+}
+
+#leasing-fl-page .lf-cta {
+  background: linear-gradient(135deg, #ffffff, #fbecc4);
+  color: #1a1a1a;
+  border: 1px solid #fcd444;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 30px;
+  margin: 40px 0;
+  text-align: center;
+}
+
+#leasing-fl-page .lf-cta h2 {
+  margin: 0 0 15px;
+  color: #ec4424;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+#leasing-fl-page .lf-cta p {
+  margin: 0 0 25px;
+  color: #333333;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+#leasing-fl-page .lf-cta .lf-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 15px;
+  justify-content: center;
+  align-items: start;
+}
+
+#leasing-fl-page .lf-cta .lf-actions > div {
+  min-width: 0;
+  max-width: none;
+}
+
+#leasing-fl-page .lf-cta .lf-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 15px 30px;
+  font-size: 16px;
+  border-radius: 8px;
+}
+
+#leasing-fl-page .lf-cta .lf-btn-primary {
+  box-shadow: 0 4px 15px rgba(236, 68, 36, 0.2);
+}
+
+#leasing-fl-page .lf-cta .lf-btn-outline {
+  color: #ec4424;
+  border-color: #ec4424;
+  background: #ffffff;
+}
+
+#leasing-fl-page .lf-cta-form {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-cta-form .lf-field input {
+  min-height: var(--lf-control-h);
+  height: var(--lf-control-h);
+  border-radius: var(--lf-control-r);
+  background: #ffffff;
+}
+
+#leasing-fl-page .lf-cta-contacts {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-cta-contact-btn {
+  min-height: var(--lf-control-h) !important;
+  height: var(--lf-control-h);
+  padding: 10px 12px !important;
+  border-radius: var(--lf-control-r) !important;
+}
+
+#leasing-fl-page .lf-cta-phone {
+  font-size: 16px;
+}
+
+#leasing-fl-page .lf-contact-lead-form .lf-field input,
+#leasing-fl-page .lf-contact-lead-form .lf-btn,
+#leasing-fl-page .lf-cta-form .lf-btn {
+  min-height: var(--lf-control-h);
+  height: var(--lf-control-h);
+  border-radius: var(--lf-control-r);
+}
+
+#leasing-fl-page .lf-contact-lead-form .lf-field textarea {
+  border-radius: var(--lf-control-r);
+}
+
+#leasing-fl-page a,
+#leasing-fl-page button,
+#leasing-fl-page input,
+#leasing-fl-page textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#leasing-fl-page .lf-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 20, 29, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 14px;
+}
+
+#leasing-fl-page .lf-modal.open {
+  display: flex;
+}
+
+#leasing-fl-page .lf-modal-box {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #f1dfc2;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  padding: 20px;
+  text-align: center;
+}
+
+#leasing-fl-page .lf-modal-ico {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  background: linear-gradient(135deg, #1f9a4a, #59bf7a);
+  position: relative;
+}
+
+#leasing-fl-page .lf-modal-ico::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 14px;
+  width: 16px;
+  height: 26px;
+  border-right: 4px solid #fff;
+  border-bottom: 4px solid #fff;
+  transform: rotate(40deg);
+}
+
+#leasing-fl-page .lf-modal-box h3 {
+  margin: 0 0 6px;
+  color: #1a1a1a;
+  font-size: 22px;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+}
+
+#leasing-fl-page .lf-modal-box p {
+  margin: 0 0 14px;
+  color: #4f5968;
+}
+
+#leasing-fl-page .lf-modal-box button {
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ec4424, #f47662);
+  color: #fff;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-weight: 600;
+  min-height: 40px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 1199px) {
+  #leasing-fl-page .lf-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 991px) {
+  #leasing-fl-page .lf-conditions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #leasing-fl-page .lf-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-calc-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #leasing-fl-page .lf-calc-lead-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-cta .lf-actions {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-review-frame-wrap iframe {
+    min-height: 360px;
+  }
+
+  #leasing-fl-page .lf-slider-head {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-schedule-popover {
+    right: 0;
+    width: min(520px, calc(100vw - 64px));
+  }
+}
+
+@media (max-width: 767px) {
+  #leasing-fl-page.leasing-fl-page {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  #leasing-fl-page .lf-section {
+    padding: 16px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+  }
+
+  #leasing-fl-page .lf-stats,
+  #leasing-fl-page .lf-calc-mini-grid,
+  #leasing-fl-page .lf-calc-totals,
+  #leasing-fl-page .lf-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-wrap {
+    padding: 16px 14px 14px;
+    border-radius: 18px;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-head {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-title {
+    font-size: 16px;
+    margin-bottom: 0;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-copy {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  #leasing-fl-page .lf-calc-scenario {
+    min-height: 108px;
+    border-radius: 16px;
+    padding: 12px 12px;
+  }
+
+  #leasing-fl-page .lf-calc-scenario-name {
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  #leasing-fl-page .lf-calc-scenario-meta {
+    margin-top: 6px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  #leasing-fl-page .lf-conditions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #leasing-fl-page .lf-benefits-intro {
+    text-align: left;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+
+  #leasing-fl-page .lf-benefit-card {
+    padding: 16px 14px 16px 56px;
+    border-radius: 16px;
+  }
+
+  #leasing-fl-page .lf-benefit-num {
+    left: 14px;
+    top: 16px;
+    width: 28px;
+    height: 28px;
+  }
+
+  #leasing-fl-page .lf-benefit-card h3 {
+    font-size: 15px;
+  }
+
+  #leasing-fl-page .lf-benefit-card p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  #leasing-fl-page .lf-cond-item {
+    min-height: 188px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  #leasing-fl-page .lf-cond-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 10px;
+  }
+
+  #leasing-fl-page .lf-cond-item h3 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    line-height: 1.22;
+    text-transform: none;
+    letter-spacing: 0.2px;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    hyphens: auto;
+  }
+
+  #leasing-fl-page .lf-cond-item p {
+    font-size: 12px;
+    line-height: 1.35;
+    margin-top: auto;
+  }
+
+  #leasing-fl-page .lf-btn {
+    width: 100%;
+  }
+
+  #leasing-fl-page .lf-map-links {
+    flex-direction: column;
+  }
+
+  #leasing-fl-page .lf-contact-lead-title {
+    font-size: 22px;
+  }
+
+  #leasing-fl-page .lf-h2 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    text-wrap: balance;
+  }
+
+  #leasing-fl-page .lf-field input,
+  #leasing-fl-page .lf-field textarea,
+  #leasing-fl-page .lf-map-btn {
+    font-size: 16px;
+  }
+
+  #leasing-fl-page .lf-calc-main-head {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #leasing-fl-page .lf-schedule-btn {
+    width: 100%;
+  }
+
+  #leasing-fl-page .lf-schedule-pop {
+    width: 100%;
+  }
+
+  #leasing-fl-page .lf-schedule-popover {
+    left: 0;
+    right: auto;
+    width: 100%;
+  }
+
+  #leasing-fl-page .lf-schedule-summary {
+    line-height: 1.45;
+  }
+}
+
+/* Hotfix 2026-04-04: first_deal modal and mobile layout aligned with leaseback */
+#leasing-fl-page .lf-schedule-summary-inline,
+#leasing-fl-page .lf-schedule-summary-part {
+  display: inline;
+}
+
+#leasing-fl-page .lf-schedule-summary-sep {
+  display: inline;
+  color: #c59a61;
+}
+
+#leasing-fl-page .lf-schedule-modal-box {
+  width: min(1180px, calc(100vw - 48px)) !important;
+  max-height: min(92vh, 920px) !important;
+  border-radius: 24px !important;
+}
+
+#leasing-fl-page .lf-schedule-modal-head {
+  padding: 20px 24px !important;
+}
+
+#leasing-fl-page .lf-schedule-modal-body {
+  padding: 18px 24px 0 !important;
+}
+
+#leasing-fl-page .lf-schedule-modal-body .lf-schedule-title {
+  margin-bottom: 14px !important;
+  font-size: 26px !important;
+  line-height: 1.2 !important;
+  color: #2d2418 !important;
+}
+
+#leasing-fl-page .lf-schedule-modal .lf-schedule-scroll {
+  border-radius: 14px !important;
+}
+
+#leasing-fl-page .lf-schedule-share {
+  padding: 0 24px 24px !important;
+}
+
+#leasing-fl-page .lf-schedule-share-toggle {
+  min-height: 56px !important;
+  border-radius: 16px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 767px) {
+  #leasing-fl-page .lf-section {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-copy {
+    max-width: 100%;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  #leasing-fl-page .lf-calc-scenario-name {
+    font-size: 13px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+
+  #leasing-fl-page .lf-calc-scenario-meta {
+    font-size: 11px;
+    margin-top: auto;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #leasing-fl-page .lf-calc-scenario {
+    min-height: 108px !important;
+    padding: 14px 14px 12px !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal {
+    padding: 0 !important;
+    align-items: stretch !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-box {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-head {
+    padding: 12px 12px calc(12px + env(safe-area-inset-top)) !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+    padding: 12px 12px 0 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-scroll {
+    overflow: visible !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table thead,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tbody,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tr,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table th,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table thead {
+    display: none !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tbody {
+    display: grid !important;
+    gap: 10px !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tr {
+    background: #fffdf8 !important;
+    border: 1px solid #eadfc8 !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td {
+    position: static !important;
+    padding: 10px 12px !important;
+    white-space: normal !important;
+    text-align: left !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid #f2e6d2 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td::before {
+    content: attr(data-label) !important;
+    display: block !important;
+    margin-bottom: 4px !important;
+    color: #7a5f39 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-share {
+    position: sticky !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 12 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-top: 1px solid #e6c68f !important;
+    border-radius: 14px 14px 0 0 !important;
+    background: linear-gradient(180deg, #fffaf1 0%, #fff5e5 100%) !important;
+    box-shadow: 0 -8px 20px rgba(82, 44, 10, 0.16) !important;
+  }
+
+  #leasing-fl-page .lf-schedule-share-toggle {
+    min-height: 52px !important;
+    padding: 12px 14px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-share-content {
+    max-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 10px !important;
+    transition: max-height 0.24s ease !important;
+  }
+
+  #leasing-fl-page .lf-schedule-share.is-open .lf-schedule-share-content {
+    max-height: min(46dvh, 360px) !important;
+    overflow: auto !important;
+    padding: 2px 10px calc(10px + env(safe-area-inset-bottom)) !important;
+  }
+
+  #leasing-fl-page .lf-schedule-share-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  #leasing-fl-page .lf-camera-btn {
+    display: inline-flex;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+  }
+
+  #leasing-fl-page.leasing-fl-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #000 !important;
+  }
+
+  #leasing-fl-page .lf-section,
+  #leasing-fl-page .lf-contact-box,
+  #leasing-fl-page .lf-card,
+  #leasing-fl-page .lf-cond-item {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  #leasing-fl-page .lf-btn,
+  #leasing-fl-page .b24-form-click-btn,
+  #leasing-fl-page .lf-modal,
+  #leasing-fl-page .lf-no-print {
+    display: none !important;
+  }
+
+  #leasing-fl-page .lf-review-panel {
+    max-height: none !important;
+    opacity: 1 !important;
+    padding: 0 16px 16px !important;
+  }
+
+  #leasing-fl-page .lf-review-frame-wrap iframe {
+    min-height: 420px;
+  }
+}
+
+#leasing-fl-page .lf-quick-links {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#leasing-fl-page .lf-quick-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #f3d8ab;
+  background: #fff;
+  color: #7a5f39;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#leasing-fl-page .lf-quick-links a:hover {
+  background: #fff7ea;
+  border-color: #f0bc79;
+}
+
+#leasing-fl-page .lf-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#leasing-fl-page .lf-step-item {
+  border: 1px solid #f2d9b8;
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px;
+  text-align: center;
+}
+
+#leasing-fl-page .lf-step-item h3 {
+  margin: 8px 0;
+  color: #ec4424;
+  font-size: 15px;
+}
+
+#leasing-fl-page .lf-step-item p {
+  margin: 0;
+  font-size: 13px;
+  color: #555;
+}
+
+#leasing-fl-page .lf-step-icon {
+  width: 56px;
+  height: 56px;
+}
+
+#leasing-fl-page .lf-faq-form {
+  display: grid;
+  gap: 10px;
+}
+
+#leasing-fl-page .lf-faq-ask-summary {
+  background: linear-gradient(135deg, #ec4424, #f47662);
+  color: #fff !important;
+  border-radius: 10px;
+}
+
+#leasing-fl-page .lf-faq-item-ask {
+  border: 0;
+  background: transparent;
+}
+
+#leasing-fl-page .lf-faq-ask-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+#leasing-fl-page .lf-faq-item-ask .lf-faq-a {
+  padding: 10px 0 0;
+}
+
+#leasing-fl-page .lf-faq-item-ask .lf-faq-form {
+  padding: 0 0 4px;
+}
+
+#leasing-fl-page .lf-better-offer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 4px 0 10px;
+  color: #555;
+  font-size: 13px;
+}
+
+#leasing-fl-page .lf-better-offer-toggle {
+  position: relative;
+  align-items: center;
+  gap: 0;
+  margin: 6px 0 12px;
+}
+
+#leasing-fl-page .lf-better-offer-toggle input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#leasing-fl-page .lf-better-offer-toggle span {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 1px solid rgba(236, 68, 36, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffefd 0%, #fff8f3 100%);
+  color: #3f2f23;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+#leasing-fl-page .lf-better-offer-toggle span:hover {
+  transform: translateY(-1px);
+  border-color: rgba(236, 68, 36, 0.34);
+}
+
+#leasing-fl-page .lf-better-offer-toggle span i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(236, 68, 36, 0.1);
+  color: var(--lf-primary);
+  font-size: 11px;
+}
+
+#leasing-fl-page .lf-better-offer-toggle.is-active span {
+  border-color: rgba(236, 68, 36, 0.5);
+  background: linear-gradient(180deg, #fffaf6 0%, #fff3ea 100%);
+  color: #2e241b;
+}
+
+#leasing-fl-page .lf-file-field {
+  margin-bottom: 10px;
+}
+
+#leasing-fl-page .lf-file-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+#leasing-fl-page .lf-file-hint {
+  display: block;
+  margin-top: 4px;
+  color: #777;
+  font-size: 12px;
+}
+
+#leasing-fl-page .lf-camera-input {
+  display: none !important;
+}
+
+#leasing-fl-page .lf-camera-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(236, 68, 36, 0.22);
+  background: #fff6ee;
+  color: #8a3b1f;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 991px) {
+  #leasing-fl-page .lf-camera-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  #leasing-fl-page .lf-better-offer-toggle span {
+    min-height: 44px;
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+}
+
+#leasing-fl-page .lf-field select {
+  width: 100%;
+  border: 1px solid #e5d9b9;
+  border-radius: var(--lf-control-r);
+  padding: 10px 12px;
+  min-height: var(--lf-control-h);
+  background: #fff;
+}
+
+#leasing-fl-page .lf-schedule-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(15, 20, 29, 0.56);
+}
+
+#leasing-fl-page .lf-schedule-modal.open {
+  display: flex;
+}
+
+#leasing-fl-page .lf-schedule-modal-box {
+  width: min(1180px, calc(100vw - 20px));
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #fffefb 0%, #fff8ef 100%);
+  border-radius: 22px;
+  border: 1px solid #ead9ba;
+  box-shadow: 0 28px 64px rgba(33, 20, 3, 0.24);
+  display: flex;
+  flex-direction: column;
+}
+
+#leasing-fl-page .lf-schedule-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 22px;
+  margin-bottom: 0;
+  border-bottom: 1px solid #eee2cd;
+  background: rgba(255, 252, 248, 0.98);
+  backdrop-filter: blur(4px);
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+}
+
+#leasing-fl-page .lf-schedule-modal-title {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #2d251a;
+}
+
+#leasing-fl-page .lf-schedule-modal-close {
+  border: 1px solid #f0bc79;
+  background: #fff;
+  color: #8a3b1f;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#leasing-fl-page .lf-schedule-modal-close:hover {
+  background: #fff4e7;
+  border-color: #e39c56;
+  color: #7f361b;
+  box-shadow: 0 6px 16px rgba(227, 156, 86, 0.18);
+}
+
+#leasing-fl-page .lf-schedule-modal-body {
+  padding: 20px 22px 20px;
+  margin-bottom: 0;
+  overflow: auto;
+}
+
+#leasing-fl-page .lf-schedule-title {
+  margin-bottom: 12px;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: #5a4a34;
+}
+
+#leasing-fl-page .lf-schedule-scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: min(58vh, 560px);
+  border: 1px solid #eadfc8;
+  border-radius: 16px;
+  background: #fffdf9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 8px 16px rgba(121, 77, 19, 0.04);
+}
+
+#leasing-fl-page .lf-schedule-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#leasing-fl-page .lf-schedule-table thead th {
+  padding: 11px 12px;
+  color: #5a482f;
+  background: linear-gradient(180deg, #fff7e0 0%, #f4e2b7 100%);
+  border-bottom: 1px solid #e7d3aa;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  text-align: left;
+  font-size: 14px;
+  font-weight: 700;
+  position: static;
+  top: auto;
+}
+
+#leasing-fl-page .lf-schedule-table tbody td {
+  padding: 10px 12px;
+  color: #463d30;
+  border-right: 1px solid #f0e4d1;
+  border-bottom: 1px solid #f0e4d1;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+#leasing-fl-page .lf-schedule-table tbody tr:nth-child(odd):not(.lf-schedule-buyout) td {
+  background: #fffefb;
+}
+
+#leasing-fl-page .lf-schedule-table tbody tr:nth-child(even):not(.lf-schedule-buyout) td {
+  background: #fffaf1;
+}
+
+#leasing-fl-page .lf-schedule-table tbody tr.lf-schedule-buyout td {
+  background: #fff5e2;
+  font-weight: 600;
+}
+
+#leasing-fl-page .lf-schedule-table tbody tr:hover td {
+  background: #fff6e8;
+}
+
+#leasing-fl-page .lf-schedule-table td:nth-child(1) {
+  width: 18%;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+#leasing-fl-page .lf-schedule-table td:nth-child(n+2),
+#leasing-fl-page .lf-schedule-table th:nth-child(n+2) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#leasing-fl-page .lf-schedule-summary {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid #eadfc8;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #6c5b42;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#leasing-fl-page .lf-schedule-buyout td:last-child {
+  font-weight: 700;
+  color: #513d1f;
+}
+
+#leasing-fl-page .lf-schedule-table td[data-label="Описание"] {
+  text-align: left;
+}
+
+#leasing-fl-page .lf-schedule-table td[data-label="Платеж"] {
+  white-space: nowrap;
+}
+
+#leasing-fl-page .lf-schedule-modal-body .lf-schedule-title + .lf-schedule-scroll {
+  margin-top: 0;
+}
+
+#leasing-fl-page .lf-schedule-share {
+  border-top: 1px dashed #efd9aa;
+  padding-top: 12px;
+}
+
+#leasing-fl-page .lf-schedule-share-title {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #ec4424;
+}
+
+#leasing-fl-page .lf-schedule-share-toggle {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid #ecd5a9;
+  border-radius: 16px;
+  background: #fff7ea;
+  color: #8a3b1f;
+  font-family: "Montserrat", "Open Sans", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+#leasing-fl-page .lf-schedule-share-toggle::after {
+  content: "+";
+  flex: 0 0 auto;
+  font-size: 22px;
+  line-height: 1;
+}
+
+#leasing-fl-page .lf-schedule-share.is-open .lf-schedule-share-toggle::after {
+  content: "−";
+}
+
+#leasing-fl-page .lf-schedule-share-content {
+  display: none;
+  padding-top: 12px;
+}
+
+#leasing-fl-page .lf-schedule-share.is-open .lf-schedule-share-content {
+  display: block;
+}
+
+#leasing-fl-page .lf-schedule-share-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 991px) {
+  #leasing-fl-page .lf-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #leasing-fl-page .lf-schedule-share-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  #leasing-fl-page .lf-schedule-modal {
+    padding: 0;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-box {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-head {
+    padding: 12px 12px calc(12px + env(safe-area-inset-top));
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-title {
+    font-size: 17px;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-body {
+    padding: 10px 10px 0;
+    overflow: auto;
+  }
+
+  #leasing-fl-page .lf-schedule-title {
+    font-size: 15px;
+  }
+
+  #leasing-fl-page .lf-schedule-share-toggle {
+    min-height: 46px;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  #leasing-fl-page .lf-schedule-table {
+    min-width: 600px;
+  }
+
+  #leasing-fl-page .lf-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #leasing-fl-page .lf-quick-links a {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 0;
+  }
+
+  #leasing-fl-page .lf-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #leasing-fl-page .lf-conditions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #leasing-fl-page .lf-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 2026-04-05 final hotfix: first_deal mobile scenarios and modal */
+@media (max-width: 767px) {
+  #leasing-fl-page .lf-calc-scenarios-wrap {
+    padding: 16px;
+    border-radius: 20px;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-head {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-title {
+    margin-bottom: 8px;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios-copy {
+    max-width: none;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  #leasing-fl-page .lf-calc-scenarios {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  #leasing-fl-page .lf-calc-scenario {
+    min-height: 112px !important;
+    padding: 14px 12px 12px !important;
+    border-radius: 16px !important;
+  }
+
+  #leasing-fl-page .lf-calc-scenario-name {
+    font-size: 13px;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-wrap: balance;
+  }
+
+  #leasing-fl-page .lf-calc-scenario-meta {
+    margin-top: auto;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  #leasing-fl-page .lf-schedule-modal {
+    padding: 0 !important;
+    align-items: stretch !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-box {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    border-radius: 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-head {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    padding: 12px 12px calc(12px + env(safe-area-inset-top)) !important;
+    border-top-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    background: rgba(255, 252, 248, 0.98) !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-title {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal-body {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+    padding: 10px 10px 0 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-scroll {
+    overflow: visible !important;
+    max-height: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table thead,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tbody,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tr,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table th,
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table thead {
+    display: none !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tbody {
+    display: grid !important;
+    gap: 10px !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table tr {
+    overflow: hidden !important;
+    border: 1px solid #eadfc8 !important;
+    border-radius: 16px !important;
+    background: #fffdf8 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td {
+    padding: 10px 12px !important;
+    border-right: 0 !important;
+    border-bottom: 1px solid #f2e6d2 !important;
+    text-align: left !important;
+    white-space: normal !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  #leasing-fl-page .lf-schedule-modal .lf-schedule-table td::before {
+    content: attr(data-label) !important;
+    display: block !important;
+    margin-bottom: 4px !important;
+    color: #7a5f39 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+  }
+}
