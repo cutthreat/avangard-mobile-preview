@@ -4,7 +4,8 @@
   const mobile = matchMedia('(max-width: 767px)');
   const script = document.currentScript;
   const assetBase = new URL('.', script.src);
-  const appPath = path => path.startsWith(new URL(document.baseURI).pathname) ? '/' + path.slice(new URL(document.baseURI).pathname.length) : path;
+  const previewRoot = new URL(document.baseURI).pathname;
+  const appPath = path => path?.startsWith(previewRoot) ? '/' + path.slice(previewRoot.length) : path;
   const native = script.hasAttribute('data-av-modx-mobile');
   const source = document.querySelector('header.al-header');
   const originalMenu = source?.querySelector('#navbar-main');
@@ -158,7 +159,7 @@
   menuList.id ||= 'av-menu-items';
   const menuItems = [...menuList.querySelectorAll(':scope > .top-mob')].map(row => {
     const link = row.querySelector(':scope > .top-mob-head > a');
-    const group = link?.pathname.match(/^(?:\/mobile)?\/home\/([^/]+)(?:\/|$)/)?.[1];
+    const group = appPath(link?.pathname)?.match(/^(?:\/mobile)?\/home\/([^/]+)(?:\/|$)/)?.[1];
     return {row,group};
   });
   const audiences = [
