@@ -1,0 +1,153 @@
+.table-cell-label, .schedule-cell-label { display: none; }
+
+@media (max-width: 767px) {
+  .table-frame, .page-table-scroll.table-frame {
+    max-width: 100%;
+    overflow: visible;
+    border: 0;
+    margin-block: 10px;
+  }
+
+  .table-frame > table, .route-content .table-frame > table.page-table {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 0;
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+
+  .table-frame table colgroup col:nth-child(n) { width: auto; }
+  .table-frame table :is(th,td):nth-child(n) {
+    min-width: 0;
+    max-width: none;
+    white-space: normal;
+    position: static;
+    box-shadow: none;
+    padding-inline: 7px;
+  }
+  .table-frame :is(img,svg,iframe) { max-width: 100%; height: auto; }
+  .page-scroll-hint, .table-help { display: none !important; }
+
+  .table-frame .table-records { display: block; position: relative; }
+  .table-records > caption {
+    display: block;
+    width: 100%;
+    margin-block: 0 8px;
+    color: var(--av-muted);
+    font-size: .8125rem;
+    font-weight: 650;
+    line-height: 1.4;
+    text-align: start;
+  }
+  .table-records > :is(thead,tbody,tfoot) { display: grid; gap: 8px; }
+  .table-records > colgroup { display: none; }
+  .table-records tr {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 6px;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--av-soft);
+  }
+
+  .table-records .table-column-headings {
+    position: absolute;
+    inset-inline-start: 0;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-frame .table-records :is(th,td):nth-child(n) {
+    padding: 2px 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+    font-size: .875rem;
+    line-height: 1.35;
+  }
+
+  .table-frame .table-records .table-full-row > *,
+  .table-frame .table-records[data-column-labels] tr > * { grid-column: 1/-1; }
+  .table-frame .table-records .table-full-row,
+  .table-frame .table-records .table-record-title { font-weight: 700; }
+  .table-frame .table-records .table-record-title { font-size: .9375rem; }
+  .table-frame .table-records .table-record-name { padding-top: 0; font-weight: 650; }
+  .table-frame .table-records .table-record-name a { padding-block: 0; }
+  .bond-table.table-records td:nth-child(n+3).table-cell-labelled {
+    grid-template-columns: minmax(0,1.25fr) minmax(0,.85fr);
+  }
+  .table-records .table-record-title .table-cell-label { font: inherit; color: inherit; }
+  .table-frame .table-records .table-cell-labelled {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,.95fr);
+    gap: 8px;
+    align-items: start;
+  }
+  .table-frame .table-records .table-record-title.table-cell-labelled {
+    display: flex;
+    justify-content: flex-start;
+    gap: 4px;
+  }
+  .table-records .table-cell-label {
+    display: block;
+    color: var(--av-muted);
+    font-size: .8125rem;
+  }
+  .table-records .table-cell-value { min-width: 0; }
+  .bond-table.table-records td:nth-child(n+3) .table-cell-value { text-align: end; }
+  .table-records .table-cell-value > :first-child { margin-block-start: 0; }
+  .table-records .table-cell-value > :last-child { margin-block-end: 0; }
+
+  .page-lease-schedule {
+    container: payment-schedule / inline-size;
+    max-height: min(20rem,56vh);
+    overscroll-behavior: auto;
+  }
+  .page-lease-schedule table { table-layout: fixed; font-size: .75rem; }
+  .page-lease-schedule :is(td,th) { padding-inline: 3px; overflow-wrap: anywhere; white-space: normal; }
+  .page-lease-schedule col { width: 27%; }
+  .page-lease-schedule .schedule-period { width: 13.75%; }
+  .page-lease-schedule .schedule-balance { width: 32.25%; }
+  .page-lease-schedule thead th:first-child { white-space: nowrap; }
+
+  @container payment-schedule (max-width: 17rem) {
+    .page-lease-schedule table { display: block; position: relative; }
+    .page-lease-schedule colgroup { display: none; }
+    .page-lease-schedule thead {
+      position: absolute;
+      inset-inline-start: 0;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .page-lease-schedule :is(tbody,tfoot) { display: block; }
+    .page-lease-schedule tr {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 6px 10px;
+      padding: 9px;
+    }
+    .page-lease-schedule :is(td,th) { padding: 0; text-align: start; font-size: .8125rem; }
+    .page-lease-schedule th,
+    .page-lease-schedule td:nth-child(2) { font-weight: 700; }
+    .page-lease-schedule .schedule-cell-label {
+      display: block;
+      color: var(--av-muted);
+      font-size: .75rem;
+      font-weight: 500;
+    }
+    .page-lease-schedule th .schedule-cell-label {
+      display: inline;
+      margin-inline-end: 4px;
+      color: inherit;
+      font: inherit;
+    }
+  }
+}

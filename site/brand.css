@@ -1,0 +1,14 @@
+/* Авангард Лизинг, брендбук, стр. 11. Белый фон и нейтральные серые отделяют контент от цветовых акцентов. */
+:root {
+  --av-yellow: #EDC226;
+  --av-red: #C63C29;
+  --av-ink: #000000;
+  --av-light-yellow: #FFF389;
+  --av-yellow-tint: #FDFAEB; /* 9% фирменного жёлтого на белом. */
+  --av-gray: #9C9C9C;
+  --av-gray-tint: #EBEBEB; /* 20% фирменного серого на белом. */
+  --av-surface: #FFFFFF;
+  --av-muted: #555555;
+  --av-rule: #DEDEDE;
+  --av-soft: #F6F6F6;
+}

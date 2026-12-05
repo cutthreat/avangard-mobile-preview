@@ -1,0 +1,8 @@
+.review-selector { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: .75rem; }
+.review-selector select {
+  height: 40px; max-width: min(300px,68vw); padding: 5px 9px;
+  border: 1px solid var(--av-rule); border-radius: 8px; background: white;
+  color: var(--av-ink); font: 600 .78rem/1.2 Montserrat,system-ui,sans-serif;
+}
+.review-open { min-height: 36px; display: inline-flex; align-items: center; font-size: .75rem; text-underline-offset: .19em; }
+.device { height: min(850px,max(570px,calc(100dvh - 202px))); }
