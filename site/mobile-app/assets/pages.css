@@ -334,8 +334,67 @@
   background: white; border-color: var(--av-rule); box-shadow: inset 0 -2px var(--av-yellow);
 }
 [data-page=documents] .page-tabs { grid-auto-flow: row; grid-template-columns: repeat(2,minmax(0,1fr)); }
-[data-page=documents] .page-copy > :is(h2,h3) { margin-top: .9em; }
-[data-page=documents] .page-copy > :first-child { margin-top: 0; }
+.page-doc-package {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+  min-width: 0;
+}
+.page-doc-section h3, .page-doc-credit h3 {
+  margin: 0 0 8px;
+  font: 700 .96rem/1.32 Montserrat,sans-serif;
+}
+.page-doc-downloads { display: grid; gap: 6px; }
+.route-content .page-doc-downloads .route-action-row {
+  min-height: 50px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--av-soft);
+}
+.page-doc-downloads .route-action-row > .route-icon {
+  width: 19px;
+  height: 19px;
+  color: var(--av-red);
+}
+.route-content .page-doc-downloads .route-action-row:hover { background: var(--av-gray-tint); }
+.route-content :is(ul,ol).page-doc-list { margin: 0; padding: 0 0 0 1.35rem; }
+.route-content ul.page-doc-list { list-style: disc outside; }
+.route-content ol.page-doc-list { list-style: decimal outside; }
+.route-content .page-doc-list > li {
+  padding-inline-start: 4px;
+  font: .875rem/1.52 Montserrat,sans-serif;
+  overflow-wrap: anywhere;
+}
+.page-doc-list > li + li { margin-top: 10px; }
+.page-doc-list > li::marker { color: var(--av-muted); }
+.page-doc-list > li > strong { display: block; margin-bottom: 2px; }
+.page-doc-list li .page-doc-downloads { margin-top: 8px; }
+.page-doc-list li div:not([class]) { margin-top: 4px; }
+.route-content .page-doc-list li a:not(.route-action-row) {
+  color: var(--av-red);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.page-doc-credit {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--av-soft);
+}
+.page-doc-credit p, .page-doc-package .page-doc-note { color: var(--av-muted); }
+.page-doc-credit .page-doc-downloads { margin-top: 10px; }
+.route-content .page-doc-credit .route-action-row { background: white; }
+.page-doc-package .route-details {
+  margin: 0;
+  padding-inline: 12px;
+  border-radius: 9px;
+  background: var(--av-soft);
+}
+.page-doc-package .route-details .route-copy { padding-bottom: 12px; }
+.page-doc-package .route-details .page-doc-note { margin-top: 10px; }
+.page-doc-package .route-details + .route-details { margin-top: -10px; }
+.page-doc-help { padding: 12px; border-radius: 10px; background: var(--av-soft); }
+.page-doc-help .route-action-row + .route-action-row { margin-top: 2px; }
 .page-search {
   display: flex; align-items: center; gap: 7px; min-height: 46px;
   padding: 0 10px; margin-top: 15px; border: 1px solid var(--av-gray);
