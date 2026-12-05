@@ -12,13 +12,23 @@ document.addEventListener('submit',event=>{
   note.textContent='Заявки на демонстрационной версии не отправляются.';
 },true);
 let searchRequest=0;
+document.addEventListener('input',event=>{
+  const field=event.target;
+  if(field.id!=='ajaxSearch_input' || field.value.trim()) return;
+  searchRequest++;
+  field.form?.parentElement.querySelector('[data-preview-results]')?.remove();
+});
 async function showResults(form){
   const query=form.querySelector('input[name=search]')?.value.trim().toLocaleLowerCase('ru');
   if(!query) return;
   const current=++searchRequest;
   let pane=form.parentElement.querySelector('[data-preview-results]');
-  if(!pane){pane=document.createElement('div');pane.dataset.previewResults='';pane.setAttribute('aria-live','polite');form.after(pane);}
-  pane.textContent='Ищем по сайту…';
+  if(!pane){pane=document.createElement('div');pane.dataset.previewResults='';form.after(pane);}
+  const status=document.createElement('p');
+  status.className='av-site-search-status';
+  status.setAttribute('role','status');
+  status.textContent='Ищем по сайту…';
+  pane.replaceChildren(status);
   let result;
   try {
     const {findPages}=await import(new URL('mobile-app/assets/site-search.js?v=56',document.baseURI).href);
@@ -28,7 +38,26 @@ async function showResults(form){
     result=previewPages.filter(row=>words.every(word=>row.title.toLocaleLowerCase('ru').includes(word)));
   }
   if(current!==searchRequest) return;
-  pane.replaceChildren();
-  for(const row of result.slice(0,20)){const a=document.createElement('a');a.href=new URL(row.path||'./',document.baseURI);a.textContent=row.title;pane.append(a);}
-  if(!result.length) pane.textContent='В макетах ничего не найдено.';
+  if(!result.length){status.textContent='Страницы не найдены';return;}
+  const list=document.createElement('ul');
+  list.className='av-site-search-results';
+  const more=document.createElement('button');
+  more.type='button';
+  more.className='av-site-search-more';
+  more.textContent='Показать ещё';
+  pane.append(list,more);
+  function appendResults(){
+    for(const row of result.slice(list.children.length,list.children.length+20)){
+      const item=document.createElement('li');
+      const link=document.createElement('a');
+      link.href=new URL(row.path||'./',document.baseURI);
+      link.textContent=row.title;
+      item.append(link);
+      list.append(item);
+    }
+    more.hidden=list.children.length>=result.length;
+    status.textContent='Показано '+list.children.length+' из '+result.length;
+  }
+  more.addEventListener('click',appendResults);
+  appendResults();
 }

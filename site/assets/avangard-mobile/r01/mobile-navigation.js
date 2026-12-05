@@ -156,7 +156,7 @@
   const top = el('div','av-phone-top');
   const brand = linkFrom(brandSource,'av-wordmark');
   if (native) brand.href = document.baseURI;
-  if (appPath(brand.pathname).startsWith('/mobile/')) brand.href = '/mobile/home/';
+  else brand.href = location.pathname.startsWith('/mobile/') ? new URL('mobile/home/',assetBase).href : assetBase.href;
   brand.setAttribute('aria-label',brandImage.alt || 'Авангард Лизинг');
   const logo = brandImage.cloneNode(false);
   logo.removeAttribute('style');
@@ -247,7 +247,23 @@
   const nativeSearch = native ? document.getElementById('ajaxSearch_form') : null;
   const nativeSearchPanel = nativeSearch?.closest('#topbar-search-panel');
   const nativeSearchInput = nativeSearch?.querySelector('input[name="search"]');
+  const nativeSearchRow = nativeSearchInput?.closest('fieldset');
+  const nativeSearchEntry = nativeSearchInput?.closest('label');
+  const nativeSearchSubmit = nativeSearch?.querySelector('input[type="submit"]');
+  const nativeSearchAction = nativeSearchSubmit?.closest('label');
+  const nativeSearchIcon = icon('search');
   const searchRemote = Boolean(nativeSearchPanel && nativeSearchInput);
+  if (searchRemote && nativeSearchRow && nativeSearchAction) {
+    nativeSearchRow.classList.add('av-site-search-field');
+    nativeSearchEntry?.classList.add('av-native-search-entry');
+    nativeSearchAction.classList.add('av-site-search-run','av-native-search-action');
+    nativeSearch.setAttribute('role','search');
+  }
+  const nativeSearchAttributes = searchRemote ? [
+    [nativeSearchInput,'placeholder'],
+    [nativeSearchInput,'enterkeyhint'],
+    [nativeSearchSubmit,'aria-label'],
+  ].filter(([node]) => node).map(([node,name]) => [node,name,node.getAttribute(name)]) : [];
   const searchMarker = document.createComment('Original site search placement');
   if (searchRemote) nativeSearchPanel.before(searchMarker);
   if (native && !searchRemote) searchButton.remove();
@@ -302,6 +318,12 @@
     sheetContent.scrollTop = 0;
     if (searchRemote) {
       siteSearch.replaceChildren(nativeSearchPanel);
+      if (nativeSearchRow && nativeSearchAction) {
+        nativeSearchAction.append(nativeSearchIcon);
+        nativeSearchSubmit.setAttribute('aria-label','Найти');
+      }
+      nativeSearchInput.placeholder = searchField.placeholder;
+      nativeSearchInput.enterKeyHint = 'search';
       nativeSearchInput.focus({preventScroll:true});
       return;
     }
@@ -315,8 +337,18 @@
       });
   }
 
+  function restoreNativeSearch() {
+    if (!searchRemote || !siteSearch.contains(nativeSearchPanel)) return;
+    nativeSearchIcon.remove();
+    for (const [node,name,value] of nativeSearchAttributes) {
+      if (value === null) node.removeAttribute(name);
+      else node.setAttribute(name,value);
+    }
+    searchMarker.after(nativeSearchPanel);
+  }
+
   function backToMenu() {
-    if (searchRemote) searchMarker.after(nativeSearchPanel);
+    restoreNativeSearch();
     setSearchMode(false);
     sheetContent.scrollTop = menuScroll;
     searchButton.focus({preventScroll:true});
@@ -417,7 +449,7 @@
   function closeSheet() {
     if (!sheet.open) return;
     sheet.close();
-    if (searchRemote && siteSearch.contains(nativeSearchPanel)) searchMarker.after(nativeSearchPanel);
+    restoreNativeSearch();
     if (sheet.contains(tree)) {
       resetTree();
       setMenuFilter(0);
