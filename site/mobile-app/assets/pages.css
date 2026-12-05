@@ -746,7 +746,7 @@
 }
 .page-calc-amount {
   display: grid;
-  grid-template-columns: minmax(0,1fr) 64px;
+  grid-template-columns: minmax(0,1fr) 5rem;
   background: white;
   border-radius: 8px;
 }
@@ -846,6 +846,18 @@
 @media (max-width: 767px) {
   [data-calculator=general]#calculator-section { gap: 12px; scroll-margin-top: 0; }
   [data-calculator=general] .page-field-grid { gap: 6px 8px; }
+  [data-calculator=mini] .page-field-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  [data-calculator=mini] .page-field-grid > .page-field { gap: 4px; }
+  [data-calculator=mini] .page-field-grid > .page-field:has(> #page-buyout) { grid-column: auto; }
+  .route-content .page-calc-parameters .page-field :is(select#page-currency,select#page-term) {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-inline-end: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: right 7px center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+  }
 }
 @media (max-width: 767px) and (max-height: 640px) {
   [data-page=first-deal] .route-crumb { margin-bottom: 2px; }
