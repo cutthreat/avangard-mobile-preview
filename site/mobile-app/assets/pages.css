@@ -954,9 +954,11 @@
 @media (max-width: 767px) {
   [data-calculator=general]#calculator-section { gap: 12px; scroll-margin-top: 0; }
   [data-calculator=general] .page-field-grid { gap: 6px 8px; }
-  [data-calculator=mini] .page-field-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  [data-calculator=mini] .page-field-grid > .page-field { gap: 4px; }
-  [data-calculator=mini] .page-field-grid > .page-field:has(> #page-buyout) { grid-column: auto; }
+  [data-calculator=mini] .page-field-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  [data-calculator=mini] .page-field-grid > .page-field { grid-column: span 3; gap: 4px; }
+  [data-calculator=mini] .page-field-grid > .page-field:has(.page-calc-amount) { grid-column: span 4; }
+  [data-calculator=mini] .page-field-grid > .page-field:has(> #page-advance) { grid-column: span 2; }
+  [data-calculator=mini] .page-calc-amount { grid-template-columns: minmax(0,1fr) 3.5rem; }
   .route-content .page-calc-parameters .page-field :is(select#page-currency,select#page-term) {
     -webkit-appearance: none;
     appearance: none;
