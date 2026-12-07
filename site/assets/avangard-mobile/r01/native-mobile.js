@@ -15,6 +15,9 @@
     const examples = {
       fbName: ['Александр','given-name'],
       calcLeadName: ['Александр','given-name'],
+      calcLeadPhone: ['+375 (29) 123-45-67','tel'],
+      calcLeadEmail: ['name@example.by','email'],
+      calcLeadComment: ['Например, хочу уточнить условия выкупа'],
       lfScheduleName: ['Александр','given-name'],
       fbCompany: ['ООО «Пример»','organization'],
       fbEmail: ['name@example.by','email'],
@@ -51,6 +54,11 @@
     const scenarios = section.querySelector('#lfCalcScenarioWrap');
     const vat = section.querySelector('#lfVatLegalNote');
     if (!price || !term || !currency || !parameters || !type || !scenarios || !vat) return;
+    const resultsMedia = matchMedia('(min-width: 320px) and (max-width: 430px)');
+    const adaptResults = compactCalculatorResults(section, resultsMedia);
+    adaptResults();
+    resultsMedia.addEventListener('change', adaptResults);
+
 
     const extra = document.createElement('details');
     extra.className = 'av-calc-extra';
@@ -99,6 +107,66 @@
       requestAnimationFrame(() => requestAnimationFrame(() => section.scrollIntoView({block:'start'})));
     }
     mobile.addEventListener('change', update);
+  }
+
+  function restoreAttribute(node, name, value) {
+    if (value === null) node.removeAttribute(name);
+    else node.setAttribute(name, value);
+  }
+
+  function compactCalculatorResults(section, mobile) {
+    const modes = section.querySelector('.lf-calc-mode-switch');
+    const results = section.querySelector('.lf-calc-results-grid');
+    const totals = section.querySelector('.lf-calc-totals');
+    const form = section.querySelector('#calcLeadForm');
+    if (!modes || !results || !totals || !form) return () => {};
+
+    const panel = document.createElement('section');
+    panel.className = 'av-ca-results';
+    const heading = document.createElement('h3');
+    heading.id = 'av-ca-results-title';
+    heading.textContent = 'Предварительный расчёт';
+    panel.setAttribute('aria-labelledby',heading.id);
+    const formHeading = document.createElement('h3');
+    formHeading.className = 'av-ca-form-title';
+    formHeading.textContent = 'Заявка по расчёту';
+
+    const positions = [modes,results,totals].map(node => {
+      const marker = document.createComment('Original calculator results position');
+      node.before(marker);
+      return {node, marker};
+    });
+    const modeRole = modes.getAttribute('role');
+    const labels = [
+      [modes.querySelector('[data-payment-mode="annuity"]'),'Равные платежи'],
+      [modes.querySelector('[data-payment-mode="diff"]'),'Убывающие платежи'],
+      ...[...results.querySelectorAll('.lf-schedule-btn')].map(button => [button,'График платежей']),
+    ].filter(([node]) => node).map(([node,label]) => ({node,label,original:node.textContent}));
+    const cards = [...results.querySelectorAll('.lf-calc-result-card')].map(node => ({
+      node, attributes: ['role','tabindex','aria-pressed'].map(name => [name,node.getAttribute(name)]),
+    }));
+
+    return () => {
+      if (mobile.matches && !panel.isConnected) {
+        positions[1].marker.after(panel);
+        panel.append(heading,modes,results,totals);
+        form.prepend(formHeading);
+        modes.setAttribute('role','group');
+        for (const {node,label} of labels) node.textContent = label;
+        for (const {node,attributes} of cards) {
+          for (const [name] of attributes) node.removeAttribute(name);
+        }
+      } else if (!mobile.matches && panel.isConnected) {
+        for (const {node,marker} of positions) marker.after(node);
+        for (const {node,original} of labels) node.textContent = original;
+        for (const {node,attributes} of cards) {
+          for (const [name,value] of attributes) restoreAttribute(node,name,value);
+        }
+        restoreAttribute(modes,'role',modeRole);
+        panel.remove();
+        formHeading.remove();
+      }
+    };
   }
 
   const newsPath = '/home/company/news/';

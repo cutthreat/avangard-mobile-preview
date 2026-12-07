@@ -22,7 +22,7 @@ const currencyPreviews = new Set([
 ]);
 function selectPage(){
   const url=new URL(page.value||'./',root);
-  url.searchParams.set('v',currencyPreviews.has(page.value)?'byn-sign-67':'unified-mobile-20261207');
+  url.searchParams.set('v',page.value==='home/lessees/ca/'?'ca-results-68':currencyPreviews.has(page.value)?'byn-sign-67':'unified-mobile-20261207');
   if(page.value==='home/lessees/ca/')url.hash='calculator-section';
   standalone.href=url; frame.src=url;
 }
