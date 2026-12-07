@@ -915,6 +915,35 @@
 .route-content .page-first-partner p { margin-top: 2px; font-size: .8125rem; color: var(--av-muted); }
 .route-content .page-first-partner .route-button { margin-top: 12px; background: var(--av-surface); }
 .page-first-catalog > .page-first-note { margin-top: 8px; }
+.route-content .page-first-question-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--av-red);
+  font: 650 .875rem/1.3 var(--av-font);
+}
+.route-content .page-first-question-link .route-chevron { color: currentColor; }
+.route-content .page-first-question-link:hover { text-decoration: underline; }
+.page-first-review-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.route-content .page-first-review {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 48px;
+  padding: 8px 9px;
+  border-radius: 9px;
+  background: var(--av-soft);
+  font: 650 .8125rem/1.3 var(--av-font);
+  overflow-wrap: anywhere;
+}
+.route-content .page-first-review .route-chevron { width: 13px; height: 13px; }
+.route-content .page-first-review:hover { background: var(--av-rule); }
 [data-page=first-deal] #contact > .page-first-note { margin-bottom: 12px; }
 [data-page=first-deal] .page-feedback-form { gap: 8px; }
 @media (min-width: 768px) {
