@@ -5,7 +5,7 @@
 header{max-width:1160px;margin:auto;padding:20px 16px 12px}h1{margin:0;font-size:clamp(22px,4vw,31px)}
 p{margin:5px 0 16px;color:#57534e}.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 label{display:flex;align-items:center;gap:8px}select,a{font:inherit}select{max-width:100%;min-height:44px;border:1px solid #c9c3bc;border-radius:8px;background:#fff;padding:6px 9px;color:inherit}a{color:#912b1c;text-underline-offset:.18em}
-iframe{display:block;width:min(100%,390px);height:max(510px,calc(100dvh - 160px));margin:0 auto 14px;border:1px solid #d8d2cb;border-radius:13px;background:#fff;box-shadow:0 10px 28px #180f0920}
+iframe{display:block;width:min(100%,390px);height:max(510px,calc(100dvh - 160px));margin:0 auto 14px;border:0;outline:1px solid #d8d2cb;border-radius:13px;background:#fff;box-shadow:0 10px 28px #180f0920}
 </style></head><body><header><h1>АВАНГАРД ЛИЗИНГ · Мобильные макеты</h1>
 <p>4 215 страниц из карты сайта · Отправка заявок отключена.</p>
 <div class="controls"><label>Страница <select id="page"><option value="">Главная</option><option value="home/fizlitsa/">Физическим лицам</option><optgroup label="Лизинг"><option value="home/lessees/leasing_objects/">Каталог</option><option value="home/lessees/leasing_objects/car/">Легковые авто</option><option value="home/fizlitsa/zhilaya-nedvizhimost/">Лизинг жилья</option><option value="home/lessees/ca/">Калькулятор</option><option value="home/lessees/">Юридическим лицам</option><option value="home/lessees/first_deal/">Первая сделка</option><option value="home/aboutleasing/important_info/required_documents/">Документы</option><option value="home/lessees/lease_standards/">Условия лизинга</option><option value="home/aboutleasing/leasing_products/">Виды лизинга</option></optgroup><optgroup label="Инвесторам"><option value="home/investors/">Инвесторам</option><option value="home/investors/bonds/">Облигации</option><option value="home/investors/avangard_financials/financials_2026/">Отчётность 2026</option></optgroup><optgroup label="Компания"><option value="home/company/contacts/">Контакты</option><option value="home/company/requisits/">Реквизиты</option><option value="home/company/news/">Архив новостей</option><option value="home/company/news/03-12-2026-cupon.html">Купонный доход за ноябрь</option><option value="home/company/news/03-11-2026-cupon.html">Купонный доход за октябрь</option><option value="home/company/news/10_10_2026_tokens/">Новости о токенах</option><option value="home/company/news/dengi-est-stavki-padayut-kuda-biznesu-vlozhit-svobodnye-sredstva-v-2026-godu/">Статья в свободной форме</option><option value="home/company/news/profilaktika-ekstremizma/">Короткое сообщение</option></optgroup></select></label>
@@ -18,7 +18,7 @@ document.querySelector("#all-pages").addEventListener("click",event=>{event.prev
 const root=new URL('site/', location.href);
 function selectPage(){
   const url=new URL(page.value||'./',root);
-  url.searchParams.set('v','unified-mobile-20261207');
+  url.searchParams.set('v',page.value==='home/lessees/'?'mini-columns-66':'unified-mobile-20261207');
   if(page.value==='home/lessees/ca/')url.hash='calculator-section';
   standalone.href=url; frame.src=url;
 }

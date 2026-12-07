@@ -974,6 +974,23 @@
     background-size: 14px;
   }
 }
+@media (min-width: 320px) and (max-width: 430px) {
+  [data-calculator=mini] .page-field-grid > .page-field:has(> #page-term) { grid-column: span 4; }
+  [data-calculator=mini] .page-field-grid > .page-field:has(> #page-buyout) { grid-column: span 2; }
+  [data-calculator=mini] .page-calc-amount { border: 1px solid var(--av-gray); }
+  .route-content [data-calculator=mini] .page-calc-amount :is(#page-price,#page-currency) {
+    height: 44px;
+    min-height: 44px;
+    border: 0;
+    background-color: transparent;
+  }
+  .route-content [data-calculator=mini] .page-calc-amount #page-currency {
+    border-inline-start: 1px solid var(--av-rule);
+  }
+  .route-content [data-calculator=mini] .page-calc-amount :is(#page-price,#page-currency):focus-visible {
+    outline-offset: -2px;
+  }
+}
 @media (max-width: 767px) and (max-height: 640px) {
   [data-page=first-deal] .route-crumb { margin-bottom: 2px; }
   .page-first-hero { margin-top: 4px; }
