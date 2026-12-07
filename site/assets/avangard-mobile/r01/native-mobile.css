@@ -144,6 +144,78 @@
     color: var(--av-ink);
     font: 700 var(--av-type-section)/1.27 var(--av-font);
   }
+  .av-modx-ready #leasing-fl-page #lfScheduleModal .lf-schedule-modal-title {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-transform: none;
+    text-align: start;
+  }
+  .av-modx-ready #leasing-fl-page #lfScheduleModal { overflow-x: clip; }
+  .av-modx-ready #leasing-fl-page #lfScheduleModal :is(.lf-schedule-modal-box,.lf-schedule-modal-body,.lf-schedule-popover,.lf-schedule-scroll) {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: hidden;
+    background: var(--av-surface);
+    color: var(--av-ink);
+  }
+  .av-modx-ready #leasing-fl-page #lfScheduleModal :is(.lf-schedule-modal-head,.lf-schedule-summary,.lf-schedule-scroll) {
+    border-color: var(--av-rule);
+    background: var(--av-surface);
+  }
+  .av-modx-ready #leasing-fl-page #lfScheduleModal .lf-schedule-summary {
+    font: 500 var(--av-type-label)/1.5 var(--av-font);
+    color: var(--av-muted);
+    overflow-wrap: anywhere;
+  }
+  .av-modx-ready #leasing-fl-page #lfScheduleModal .lf-schedule-title {
+    font: 650 var(--av-type-body)/1.35 var(--av-font);
+    color: var(--av-ink);
+  }
+  .av-modx-ready #leasing-fl-page #lfScheduleModal table.av-schedule-table-source {
+    display: none !important;
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-records {
+    display: grid;
+    gap: 6px;
+    padding: 6px;
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-records details {
+    min-width: 0;
+    border-radius: var(--av-control-radius);
+    background: var(--av-soft);
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-records summary {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto 10px;
+    gap: 8px;
+    align-items: center;
+    min-height: 48px;
+    padding: 7px 10px;
+    font: 600 var(--av-type-label)/1.3 var(--av-font);
+    cursor: pointer;
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-records summary::-webkit-details-marker { display: none; }
+  .av-modx-ready #lfScheduleModal .av-schedule-records summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid var(--av-muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-records details[open] summary::after { transform: rotate(225deg); }
+  .av-modx-ready #lfScheduleModal .av-schedule-records small { display: block; color: var(--av-muted); font: 500 .75rem/1.35 var(--av-font); }
+  .av-modx-ready #lfScheduleModal .av-schedule-records dl {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 6px 8px;
+    margin: 0;
+    padding: 2px 10px 10px;
+    font: 500 .75rem/1.35 var(--av-font);
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-records dd { margin: 0; text-align: end; }
   .av-modx-ready #lfScheduleModal #lfScheduleModalClose {
     min-width: var(--av-control-height);
     border: 0;
@@ -225,6 +297,35 @@
     color: var(--av-ink);
     text-decoration: none;
   }
+  .av-modx-ready .av-native-contacts #content-wrap .av-office-card {
+    margin: 0 0 24px;
+    padding: 14px;
+    border-radius: var(--av-panel-radius, 12px);
+    background: var(--av-soft);
+    color: var(--av-ink);
+    font: 500 var(--av-type-body, .9375rem)/1.5 var(--av-font);
+  }
+  .av-modx-ready .av-native-contacts .av-office-card h2 {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: start;
+    text-transform: none;
+    font: 700 var(--av-type-section, 1.1875rem)/1.27 var(--av-font);
+  }
+  .av-modx-ready .av-native-contacts .av-office-line {
+    display: grid;
+    grid-template-columns: 20px minmax(0,1fr);
+    gap: 9px;
+    margin-block: 10px;
+  }
+  .av-modx-ready .av-native-contacts .av-office-card p { margin: 0; padding: 0; font: inherit; text-align: start; }
+  .av-modx-ready .av-native-contacts .av-office-hours { display: grid; }
+  .av-modx-ready .av-native-contacts .av-office-card .av-contact-page-write { margin-block: 4px 0; background: var(--av-surface); }
+  .av-modx-ready .av-native-contacts .av-office-extra { margin-top: 6px; color: var(--av-muted); font-size: var(--av-type-label, .8125rem); }
+  .av-modx-ready .av-native-contacts .av-office-extra summary { min-height: 44px; align-content: center; cursor: pointer; }
   .av-modx-ready .av-native-contacts #content-wrap .contact {
     display: flex;
     flex-direction: column;
@@ -354,7 +455,7 @@
     margin: 0 auto;
     padding: .75rem 0 1.75rem;
     color: var(--av-ink);
-    font: 1rem/1.55 var(--av-font);
+    font: .9375rem/1.55 var(--av-font);
     text-align: start;
   }
   .av-modx-ready #content-wrap:is(.av-news-article, .av-news-archive) > .center_c > h1 {
@@ -363,7 +464,7 @@
     border: 0;
     background: none;
     color: var(--av-ink);
-    font: 700 clamp(1.375rem, 5.9vw, 1.75rem)/1.2 var(--av-font);
+    font: 700 1.375rem/1.2 var(--av-font) !important;
     letter-spacing: -.025em;
     text-align: start;
     text-transform: none;
@@ -421,13 +522,13 @@
     border: 0;
     background: none;
     color: var(--av-ink);
-    font: 700 1.1875rem/1.28 var(--av-font);
+    font: 700 1.1875rem/1.28 var(--av-font) !important;
     text-align: start;
     text-transform: none;
     scroll-margin-block-start: 1rem;
   }
   .av-modx-ready #content-wrap.av-news-article .center_c :is(h3, h4):not(table *, .av-public-info *) {
-    font-size: 1rem;
+    font: 700 1rem/1.3 var(--av-font) !important;
   }
   .av-modx-ready #content-wrap.av-news-article .center_c :is(p, li):not(table *, .av-news-date, .av-public-info *) :is(span, b, strong, em, i) {
     font-size: inherit !important;
@@ -544,7 +645,7 @@
   .av-modx-ready #content-wrap.av-news-archive .mnews p > span {
     padding: 0;
     color: var(--av-muted);
-    font: 500 .75rem/1.35 var(--av-font);
+    font: 500 .8125rem/1.35 var(--av-font);
   }
   .av-modx-ready #content-wrap.av-news-archive .mnews p > a {
     display: flex;
@@ -577,6 +678,45 @@
   .av-modx-ready #content-wrap:is(.av-news-article, .av-news-archive) :is(a, summary):focus-visible {
     outline: 2px solid var(--av-red);
     outline-offset: 2px;
+  }
+
+  /* News typography is role-based and shared by archive, notices, financial releases and long-form articles. */
+  .av-modx-ready #content-wrap.av-news-article .center_c :is(h1, h2, h3, h4):not(table *) {
+    font-family: var(--av-font) !important;
+    letter-spacing: -.015em;
+  }
+  .av-modx-ready #content-wrap.av-news-article .center_c h1:not(table *) {
+    font-size: 1.375rem !important;
+    line-height: 1.2 !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .center_c h2:not(table *) {
+    font-size: 1.1875rem !important;
+    line-height: 1.28 !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .center_c :is(h3, h4):not(table *) {
+    font-size: 1rem !important;
+    line-height: 1.3 !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .center_c :is(p, li):not(table *, .av-news-date) {
+    font-size: .9375rem !important;
+    line-height: 1.55 !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .center_c .av-news-lead {
+    margin: 0 0 1rem;
+    padding: .75rem .875rem !important;
+    border-inline-start: 3px solid var(--av-red);
+    border-radius: 0 .5rem .5rem 0;
+    background: var(--av-soft);
+    color: var(--av-ink) !important;
+    font-weight: 600 !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .center_c .av-news-lead :is(span, b, strong, em, i) {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .center_c :is(p, li):not(table *, .av-news-date) :is(span, b, strong, em, i) {
+    font-size: inherit !important;
+    line-height: inherit !important;
   }
 
   .av-modx-ready #mainContainer > .row { margin-inline: 0; }
@@ -855,4 +995,102 @@
     word-break: normal;
   }
   .av-modx-ready #content-wrap table[data-av-native-records] .avgl-bond-value-label { display: none; }
+  .av-modx-ready #content-wrap.av-news-article table[hidden] {
+    display: none !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-data-caption {
+    margin: 0 0 .75rem;
+    color: var(--av-muted);
+    font: 500 .8125rem/1.45 var(--av-font);
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-data-caption:empty { display: none; }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-list {
+    display: grid;
+    gap: .625rem;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-card {
+    min-width: 0;
+    padding: .75rem;
+    border: 1px solid var(--av-rule);
+    border-radius: .75rem;
+    background: var(--av-surface);
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: .625rem;
+    margin: 0 0 .45rem;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-number {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
+    padding: .15rem .45rem;
+    border-radius: .375rem;
+    background: var(--av-yellow-tint);
+    color: var(--av-ink);
+    font: 700 .75rem/1.2 var(--av-font);
+    white-space: nowrap;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-issue {
+    min-width: 0;
+    color: var(--av-ink);
+    font: 700 .875rem/1.35 var(--av-font);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-paper-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: .625rem;
+    padding: 0 .625rem;
+    border: 1px solid var(--av-rule);
+    border-radius: .5rem;
+    color: var(--av-ink);
+    font: 650 .8125rem/1.2 var(--av-font);
+    text-decoration: none;
+  }
+  .av-modx-ready #content-wrap.av-news-article a.av-news-coupon-issue:focus-visible {
+    outline: 2px solid var(--av-red);
+    outline-offset: 2px;
+    border-radius: .125rem;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-facts {
+    display: grid;
+    gap: .4rem;
+    margin: 0;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(6.5rem, .9fr);
+    align-items: baseline;
+    gap: .5rem;
+    min-width: 0;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dt {
+    margin: 0;
+    color: var(--av-muted);
+    font: 500 .75rem/1.35 var(--av-font);
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--av-ink);
+    font: 650 .8125rem/1.35 var(--av-font);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dd > span {
+    display: block;
+    margin-top: .05rem;
+    color: var(--av-muted);
+    font-size: .75rem;
+    font-weight: 500;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact-secondary dt,
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact-secondary dd {
+    font-size: .75rem;
+  }
 }

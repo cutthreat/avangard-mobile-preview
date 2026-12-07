@@ -414,6 +414,22 @@
 .page-index-more { margin-top: 10px; }
 
 .page-contact-group { display: grid; gap: 4px; margin-top: 13px; }
+.page-requisites-tools { display: grid; justify-items: start; gap: 8px; margin-top: 16px; }
+.route-content [data-copy-requisites] { display: inline-flex; gap: 9px; align-items: center; }
+.page-copy-mark { position: relative; width: 18px; height: 18px; flex: none; }
+.page-copy-mark::before,
+.page-copy-mark::after { content: ""; position: absolute; width: 11px; height: 12px; border: 1.5px solid currentColor; border-radius: 2px; }
+.page-copy-mark::before { top: 1px; left: 1px; border-right: 0; border-bottom: 0; }
+.page-copy-mark::after { bottom: 0; right: 0; }
+.page-copy-status { color: var(--av-muted); font-size: .8125rem; }
+.page-copy-status:empty { display: none; }
+.page-copy-manual { width: 100%; min-height: 9rem; padding: 10px; border: 1px solid var(--av-gray); border-radius: 9px; font: inherit; }
+.page-requisites-data { display: grid; gap: 12px; margin-top: 18px; }
+.page-requisites-card { padding: 12px 14px; border-radius: 12px; background: var(--av-soft); }
+.page-requisites-heading { margin-top: 10px; }
+.route-content .page-requisites-block :is(h2,h3) { margin: 0; }
+.route-content .page-requisites-data p { margin-block: 5px 0; }
+.page-requisites-data .page-requisites-iban { font-weight: 650; overflow-wrap: anywhere; }
 .page-contact {
   display: inline-grid; grid-template-columns: 24px minmax(0,1fr); align-items: center;
   gap: 11px; min-height: 48px; padding: 5px 6px; border-radius: 8px;

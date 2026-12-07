@@ -124,6 +124,8 @@
     const datePattern = /^(?:\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+\d{4}|\d{1,2}[./]\d{1,2}[./]\d{2,4})(?:\s*г\.?)?$/iu;
     const date = firstBlock?.matches('p, time, .news-date, [itemprop="datePublished"]')
       && datePattern.test(firstBlock.textContent.replace(/\s+/g,' ').trim()) ? firstBlock : null;
+    const lead = article.querySelector(':scope > .center_c p:not(:empty)');
+    lead?.classList.add('av-news-lead');
     const position = document.createComment('News date position');
     date?.before(position);
     const print = article.querySelector(':scope > a.iframe');
@@ -156,10 +158,13 @@
       table.before(marker);
       const panel = document.createElement('details');
       panel.className = 'av-news-data';
+      panel.open = true;
       const summary = document.createElement('summary');
       summary.textContent = 'Данные по выпускам';
+      const mobileView = buildCouponMobileView(table) || buildTokenMobileView(table);
       panel.append(summary);
-      return {table, marker, panel};
+      if (mobileView) panel.append(mobileView.caption, mobileView.list);
+      return {table, marker, panel, mobileView: Boolean(mobileView)};
     });
 
     const headings = tables.length ? [] : [...article.querySelectorAll('h2')]
@@ -218,9 +223,14 @@
           sourceToc?.container.classList.add('av-news-desktop-contents');
         }
         if (print) article.append(print);
-        for (const {table, marker, panel} of tables) {
+        for (const {table, marker, panel, mobileView} of tables) {
           marker.after(panel);
-          panel.append(table);
+          if (mobileView) {
+            table.hidden = true;
+            table.setAttribute('aria-hidden', 'true');
+          } else {
+            panel.append(table);
+          }
         }
       } else {
         for (const [original,next] of covers) next.replaceWith(original);
@@ -234,6 +244,8 @@
         }
         for (const {table, marker, panel} of tables) {
           marker.after(table);
+          table.hidden = false;
+          table.removeAttribute('aria-hidden');
           panel.remove();
         }
       }
@@ -247,6 +259,172 @@
     return Array.from(table.rows).find(row => row.cells.length >= 5
       && row.nextElementSibling?.cells.length === row.cells.length
       && Array.from(row.cells).every(cell => cell.colSpan === 1 && cell.querySelector('strong,b'))) ?? null;
+  }
+
+  function buildCouponMobileView(table) {
+    const header = newsTableHeader(table);
+    if (!header || header.cells.length !== 6) return null;
+    const labels = [...header.cells].map(cell => cell.innerText.replace(/\s+/g, ' ').trim());
+    if (!/^№$/u.test(labels[0]) || !/номер выпуска облигации/iu.test(labels[1])
+      || !/текущая стоимость/iu.test(labels[2]) || !/процентный доход/iu.test(labels[4])) return null;
+
+    const captionRow = [...table.rows].find(row => row !== header && row.cells.length === 1
+      && row.cells[0].colSpan >= 5 && row.cells[0].textContent.trim());
+    const caption = document.createElement('p');
+    caption.className = 'av-news-data-caption';
+    caption.textContent = captionRow?.cells[0].innerText.replace(/\s+/g, ' ').trim() || '';
+
+    const list = document.createElement('div');
+    list.className = 'av-news-coupon-list';
+    const date = labels[2].match(/\b\d{2}\.\d{2}\.\d{4}\b/u)?.[0];
+    const period = labels[4].match(/\bза\s+(.+?)\s*$/iu)?.[1];
+    const records = [...table.rows].filter(row => row !== header && row.cells.length === 6
+      && [...row.cells].every(cell => cell.colSpan === 1)
+      && [...row.cells].some(cell => cell.textContent.trim()));
+
+    for (const row of records) {
+      const [numberCell, issueCell, priceCell, priceEquivalentCell, couponCell, couponEquivalentCell] = row.cells;
+      const number = numberCell.innerText.replace(/\s+/g, ' ').trim();
+      const issueName = issueCell.innerText.replace(/\s+/g, ' ').trim();
+      if (!number && !issueName) continue;
+
+      const card = document.createElement('article');
+      card.className = 'av-news-coupon-card';
+      const heading = document.createElement('header');
+      heading.className = 'av-news-coupon-heading';
+      const numberTag = document.createElement('span');
+      numberTag.className = 'av-news-coupon-number';
+      numberTag.textContent = number ? `№ ${number}` : 'Выпуск';
+      heading.append(numberTag);
+
+      const sourceLink = issueCell.querySelector('a[href]') || numberCell.querySelector('a[href]');
+      const issue = document.createElement(sourceLink ? 'a' : 'span');
+      issue.className = 'av-news-coupon-issue';
+      issue.textContent = issueName || sourceLink?.innerText.trim() || `Выпуск ${number}`;
+      if (sourceLink) issue.href = sourceLink.href;
+      heading.append(issue);
+      card.append(heading);
+
+      const facts = document.createElement('dl');
+      facts.className = 'av-news-coupon-facts';
+      addCouponFact(facts, 'Стоимость', date ? `на ${date}` : '', priceCell, 'primary');
+      addCouponFact(facts, 'Купонный доход', period || '', couponCell, 'primary');
+      addCouponFact(facts, 'Стоимость в валюте индексации', '', priceEquivalentCell, 'secondary');
+      addCouponFact(facts, 'Доход в валюте индексации', '', couponEquivalentCell, 'secondary');
+      if (facts.childElementCount) card.append(facts);
+      list.append(card);
+    }
+    return {caption, list};
+  }
+
+  function buildTokenMobileView(table) {
+    const header = newsTableHeader(table);
+    if (!header || header.cells.length !== 7) return null;
+    const labels = [...header.cells].map(cell => cell.innerText.replace(/\s+/g, ' ').trim());
+    if (!/номер выпуска токенов/iu.test(labels[0]) || !/текущая стоимость/iu.test(labels[1])
+      || !/валюте платформы/iu.test(labels[2]) || !/доходность токенов/iu.test(labels[5])
+      || !/дата начала погашения/iu.test(labels[6])) return null;
+
+    const captionRow = [...table.rows].find(row => row !== header && row.cells.length === 1
+      && row.cells[0].colSpan >= 5 && row.cells[0].textContent.trim());
+    const caption = document.createElement('p');
+    caption.className = 'av-news-data-caption';
+    caption.textContent = captionRow?.cells[0].innerText.replace(/\s+/g, ' ').trim() || '';
+
+    const list = document.createElement('div');
+    list.className = 'av-news-coupon-list';
+    const records = [...table.rows].filter(row => row !== header && row.cells.length === 7
+      && [...row.cells].every(cell => cell.colSpan === 1)
+      && [...row.cells].some(cell => cell.textContent.trim()));
+
+    for (const row of records) {
+      const [issueCell, priceCell, platformCell, tokenIncomeCell, investmentIncomeCell, yieldCell, repaymentCell] = row.cells;
+      const issueLink = issueCell.querySelector('a[href*="/tokens/ico"]') || issueCell.querySelector('a[href]');
+      const paperLink = [...issueCell.querySelectorAll('a[href]')].find(link => /\.pdf(?:$|[?#])/iu.test(link.href));
+      const issueName = issueLink?.innerText.replace(/\s+/g, ' ').trim()
+        || issueCell.innerText.replace(/\s+/g, ' ').trim().split(' White Paper')[0];
+      if (!issueName) continue;
+
+      const card = document.createElement('article');
+      card.className = 'av-news-coupon-card av-news-token-card';
+      const heading = document.createElement('header');
+      heading.className = 'av-news-coupon-heading';
+      const number = document.createElement('span');
+      number.className = 'av-news-coupon-number';
+      number.textContent = /^ICO\s+/iu.test(issueName) ? issueName : `Выпуск ${issueName}`;
+      heading.append(number);
+      if (issueLink) {
+        const issue = document.createElement('a');
+        issue.className = 'av-news-coupon-issue';
+        issue.href = issueLink.href;
+        issue.textContent = 'Условия выпуска';
+        heading.append(issue);
+      }
+      card.append(heading);
+
+      const facts = document.createElement('dl');
+      facts.className = 'av-news-coupon-facts';
+      addTokenFact(facts, `Стоимость · ${labels[1].match(/\b\d{2}\.\d{2}\.\d{4}\b/u)?.[0] || 'на дату публикации'}`, priceCell, 'primary');
+      addTokenFact(facts, 'Валюта платформы', platformCell, 'primary');
+      addTokenFact(facts, `Доход на 1 токен · ${labels[3].match(/за\s+.+$/iu)?.[0] || 'за период'}`, tokenIncomeCell, 'primary');
+      addTokenFact(facts, 'Доход с инвестиций на 1 000 USD', investmentIncomeCell, 'secondary');
+      addTokenFact(facts, 'Доходность в год', yieldCell, 'primary');
+      addTokenFact(facts, 'Погашение с', repaymentCell, 'secondary');
+      if (facts.childElementCount) card.append(facts);
+      if (paperLink) {
+        const paper = document.createElement('a');
+        paper.className = 'av-news-paper-link';
+        paper.href = paperLink.href;
+        paper.textContent = 'Белая книга';
+        card.append(paper);
+      }
+      list.append(card);
+    }
+    return {caption, list};
+  }
+
+  function addTokenFact(list, label, sourceCell, variant) {
+    const value = sourceCell?.innerText.replace(/\s+/g, ' ').trim();
+    if (!value || /^[-–—]+$/u.test(value)) return;
+    const row = document.createElement('div');
+    row.className = `av-news-coupon-fact av-news-coupon-fact-${variant}`;
+    const term = document.createElement('dt');
+    term.textContent = label.replace(/\s*\*+\s*$/u, '');
+    const amount = document.createElement('dd');
+    const equivalent = value.match(/^(.+?)\s*\((?:эквивалент\s+)?(.+?)\)$/iu);
+    if (equivalent) {
+      const principal = document.createElement('strong');
+      principal.textContent = equivalent[1].trim();
+      const extra = document.createElement('span');
+      extra.textContent = equivalent[2].trim().replace(/\)$/u, '');
+      amount.append(principal, extra);
+    } else {
+      amount.textContent = value;
+    }
+    row.append(term, amount);
+    list.append(row);
+  }
+
+  function addCouponFact(list, label, context, sourceCell, variant) {
+    const value = sourceCell?.innerText.replace(/\s+/g, ' ').trim();
+    if (!value || /^[-–—]+$/u.test(value)) return;
+    const row = document.createElement('div');
+    row.className = `av-news-coupon-fact av-news-coupon-fact-${variant}`;
+    const term = document.createElement('dt');
+    term.textContent = context ? `${label} · ${context}` : label;
+    const amount = document.createElement('dd');
+    const coupon = label === 'Купонный доход' && value.match(/^(.+?)\s+(\([^()]+\))$/u);
+    if (coupon) {
+      const principal = document.createElement('strong');
+      principal.textContent = coupon[1];
+      const equivalent = document.createElement('span');
+      equivalent.textContent = coupon[2];
+      amount.append(principal, equivalent);
+    } else {
+      amount.textContent = value;
+    }
+    row.append(term, amount);
+    list.append(row);
   }
 
   function mapColumns(rows, visit) {
@@ -303,10 +481,72 @@
     }
   }
 
+  function presentSchedule(table) {
+    if (!matchMedia('(max-width: 767px)').matches) return;
+    const head = table.tHead;
+    if (!head || head.rows.length !== 2 || head.rows[0].cells.length !== 5
+      || head.rows[1].cells.length !== 6) return;
+    const rows = [...table.tBodies, table.tFoot].filter(Boolean).flatMap(group => [...group.rows]);
+    const prior = table.nextElementSibling;
+    const validPayment = cells => cells.length === 8 && cells.every(cell => cell.colSpan === 1);
+    const validTotal = cells => cells.length === 7 && cells[0].colSpan === 2
+      && cells.slice(1).every(cell => cell.colSpan === 1);
+    const values = rows.map(row => {
+      const cells = [...row.cells];
+      const columns = cells.map(cell => cell.textContent.trim());
+      if (validPayment(cells)) return columns;
+      if (validTotal(cells)) {
+        columns.splice(1, 0, '');
+        return columns;
+      }
+      return null;
+    });
+    if (!values.length || values.includes(null)) {
+      if (prior?.classList.contains('av-schedule-records')) prior.remove();
+      table.classList.remove('av-schedule-table-source');
+      return;
+    }
+    const key = JSON.stringify(values);
+    if (prior?.classList.contains('av-schedule-records') && prior.dataset.values === key) return;
+    if (prior?.classList.contains('av-schedule-records')) prior.remove();
+    const list = document.createElement('div');
+    list.className = 'av-schedule-records';
+    list.dataset.values = key;
+    const labels = ['В том числе НДС', 'Стоимость имущества без НДС', 'НДС на стоимость имущества',
+      'Вознаграждение без НДС', 'НДС на вознаграждение'];
+    for (const [name, date, total, ...extra] of values) {
+      const item = document.createElement('details');
+      const summary = document.createElement('summary');
+      const payment = document.createElement('span');
+      payment.append(name);
+      if (date) {
+        const due = document.createElement('small');
+        due.textContent = date;
+        payment.append(due);
+      }
+      const amount = document.createElement('strong');
+      amount.textContent = total;
+      summary.append(payment, amount);
+      const breakdown = document.createElement('dl');
+      extra.forEach((value, index) => {
+        const term = document.createElement('dt');
+        const amount = document.createElement('dd');
+        term.textContent = labels[index];
+        amount.textContent = value;
+        breakdown.append(term, amount);
+      });
+      item.append(summary, breakdown);
+      list.append(item);
+    }
+    table.classList.add('av-schedule-table-source');
+    table.after(list);
+  }
+
   function updateTables() {
     for (const table of content.querySelectorAll('table')) addLabels(table);
     for (const table of document.querySelectorAll('.lf-schedule-modal table')) {
       if (!content.contains(table)) addLabels(table);
+      if (table.matches('.lf-schedule-table-xl')) presentSchedule(table);
     }
   }
 
@@ -326,6 +566,7 @@
   compactCalculator();
   prepareFormFields();
   updateTables();
+  matchMedia('(max-width: 767px)').addEventListener('change', updateTables);
   prepareNews();
   observer.observe(content, {childList:true, subtree:true, characterData:true});
   for (const modal of document.querySelectorAll('.lf-schedule-modal')) {

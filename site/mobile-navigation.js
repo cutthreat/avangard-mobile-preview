@@ -57,6 +57,8 @@
     search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
     close: '<path d="m6 6 12 12M18 6 6 18"/>',
     mail: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+    map: '<path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   };
   function icon(name) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -552,6 +554,38 @@
     const rows = new Set(pageMethods.map(method => method.original.closest('tr')));
     if (rows.has(null)) return;
 
+    const tableRows = [...offices.querySelectorAll('table tr')];
+    const cellFor = label => tableRows.find(row => label.test(row.cells[0]?.textContent.trim() ?? ''))?.cells[1];
+    const address = cellFor(/адрес/i)?.textContent.trim();
+    const hours = cellFor(/время работы/i)?.innerText.trim().split(/\s*\n\s*/).filter(Boolean);
+    const fax = cellFor(/факс/i)?.textContent.trim();
+    const coordinates = tableRows.map(row => row.textContent.match(/широта\s*([\d.]+)\s*долгота\s*([\d.]+)/i)).find(Boolean);
+    const office = el('section','av-office-card');
+    if (address && hours?.length) {
+      const officeTitle = el('h2','','Офис в Минске');
+      const addressRow = el('div','av-office-line');
+      addressRow.append(icon('map'), el('p','av-office-address',address));
+      const hoursRow = el('div','av-office-line');
+      const schedule = el('div','av-office-hours');
+      schedule.append(...hours.map(line => el('span','',line)));
+      hoursRow.append(icon('clock'), schedule);
+      const directions = el('a','av-contact-page-write','Построить маршрут');
+      const map = new URL('https://yandex.by/maps/');
+      if (coordinates) map.searchParams.set('rtext', '~' + coordinates[1] + ',' + coordinates[2]);
+      else map.searchParams.set('text',address);
+      directions.href = map.href;
+      directions.target = '_blank';
+      directions.rel = 'noopener';
+      office.append(officeTitle, addressRow, hoursRow, directions);
+      if (fax || coordinates) {
+        const extra = el('details','av-office-extra');
+        extra.append(el('summary','','Дополнительные сведения'));
+        if (fax) extra.append(el('p','','Факс: ' + fax));
+        if (coordinates) extra.append(el('p','','Координаты: ' + coordinates[1] + ', ' + coordinates[2]));
+        office.append(extra);
+      }
+    }
+
     const list = el('div','av-contact-page-quick');
     list.append(...pageMethods.map(method => contactRow(method,'av-contact-row')));
     const write = el('a','av-contact-page-write','Написать нам');
@@ -562,8 +596,14 @@
     return () => {
       section.closest('#mainContainer').classList.toggle('av-native-contacts',mobile.matches);
       for (const row of rows) row.classList.toggle('av-contact-page-duplicate',mobile.matches);
-      if (mobile.matches) title.after(list);
-      else list.remove();
+      offices.classList.toggle('av-contact-page-duplicate', mobile.matches && office.hasChildNodes());
+      if (mobile.matches) {
+        title.after(list);
+        if (office.hasChildNodes()) offices.before(office);
+      } else {
+        list.remove();
+        office.remove();
+      }
     };
   }
   function studioPhoto(image, key) {

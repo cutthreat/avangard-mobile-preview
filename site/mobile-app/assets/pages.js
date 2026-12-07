@@ -4,6 +4,31 @@
   const active = [...document.querySelectorAll('.av-destination')].find(link => link.pathname === location.pathname);
   if (active) active.setAttribute('aria-current', 'page');
 
+  const copyRequisites = document.querySelector('[data-copy-requisites]');
+  if (copyRequisites) {
+    const source = document.getElementById('company-requisites');
+    const status = document.querySelector('.page-copy-status');
+    const manual = document.querySelector('.page-copy-manual');
+    copyRequisites.hidden = false;
+    copyRequisites.addEventListener('click', async () => {
+      manual.hidden = true;
+      status.textContent = '';
+      const value = [...source.children].filter(block => block.innerText.trim()).map(block =>
+        block.innerText.trim().replace(/[\t\u00a0]+/g, ' ').replace(/\n{2,}/g, '\n')
+      ).join('\n\n');
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = 'Реквизиты скопированы';
+      } catch {
+        manual.value = value;
+        manual.hidden = false;
+        manual.focus();
+        manual.select();
+        status.textContent = 'Скопируйте выделенный текст';
+      }
+    });
+  }
+
   function openReadingAnchor() {
     if (!location.hash) return;
     let id;
