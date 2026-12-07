@@ -88,6 +88,11 @@
 .page-reading-choices .route-action-row > .route-icon { color: var(--av-red); }
 .page-reading-choices + .route-details { margin-top: 10px; }
 .page-reading-choices + .page-section-index { margin-top: 8px; }
+.route-content .page-personal-products img {
+  aspect-ratio: 3/2;
+  object-fit: contain;
+  border-radius: 0;
+}
 .route-content .page-landing-reading > h2 { margin-bottom: 9px; }
 .route-content .page-landing-reading + .page-landing-reading { margin-top: 22px; }
 .page-landing-reading > [data-mobile-reading] {
