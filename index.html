@@ -16,9 +16,13 @@ iframe{display:block;width:min(100%,390px);height:max(510px,calc(100dvh - 160px)
 const page=document.querySelector('#page'), width=document.querySelector('#width'), frame=document.querySelector('iframe'), standalone=document.querySelector('#standalone');
 document.querySelector("#all-pages").addEventListener("click",event=>{event.preventDefault(); frame.src=event.currentTarget.href; standalone.href=event.currentTarget.href;});
 const root=new URL('site/', location.href);
+const currencyPreviews = new Set([
+  'home/lessees/','home/lessees/ca/','home/fizlitsa/zhilaya-nedvizhimost/',
+  'home/lessees/leasing_objects/zhilaya-nedvizhimost/',
+]);
 function selectPage(){
   const url=new URL(page.value||'./',root);
-  url.searchParams.set('v',page.value==='home/lessees/'?'mini-columns-66':'unified-mobile-20261207');
+  url.searchParams.set('v',currencyPreviews.has(page.value)?'byn-sign-67':'unified-mobile-20261207');
   if(page.value==='home/lessees/ca/')url.hash='calculator-section';
   standalone.href=url; frame.src=url;
 }

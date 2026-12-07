@@ -965,14 +965,24 @@
   [data-calculator=mini] .page-field-grid > .page-field:has(> #page-advance) { grid-column: span 2; }
   [data-calculator=mini] .page-calc-amount { grid-template-columns: minmax(0,1fr) 3.5rem; }
   .route-content .page-calc-parameters .page-field :is(select#page-currency,select#page-term) {
+    --page-calc-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     -webkit-appearance: none;
     appearance: none;
     padding-inline-end: 24px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23555' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-image: var(--page-calc-select-arrow);
     background-position: right 7px center;
     background-repeat: no-repeat;
     background-size: 14px;
   }
+}
+@media (min-width: 320px) and (max-width: 430px) and (forced-colors: none) {
+  .route-content .page-calc-parameters .page-field select#page-currency:has(option[value=BYN]:checked) {
+    color: transparent;
+    background-image: url("../../theme/belarusian-ruble.svg"), var(--page-calc-select-arrow);
+    background-position: left 9px center, right 7px center;
+    background-size: .875rem, 14px;
+  }
+  .route-content .page-calc-parameters select#page-currency option { color: var(--av-ink); }
 }
 @media (min-width: 320px) and (max-width: 430px) {
   [data-calculator=mini] .page-field-grid > .page-field:has(> #page-term) { grid-column: span 4; }
