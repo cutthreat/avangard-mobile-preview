@@ -751,6 +751,11 @@
 }
 .page-car-options .route-action-row small { margin-top: 2px; }
 .page-car-options .route-row-copy { min-width: 0; }
+.page-car-step-number {
+  background: var(--av-yellow-tint, #fdf9e8);
+  font: 700 var(--av-type-body, .9375rem)/1 var(--av-font, Montserrat, sans-serif);
+  font-variant-numeric: tabular-nums;
+}
 
 .page-car-questions > .route-details {
   border-radius: 9px; background: var(--av-soft);
@@ -777,9 +782,8 @@
 .page-car-consultation { padding: 14px; border-radius: 12px; background: var(--av-soft); }
 .page-car-consultation > h2 { margin-bottom: 6px; }
 .route-content .page-car-consultation .route-button {
-  display: flex; margin-top: 12px; background: white;
+  display: flex; margin-top: 12px;
 }
-.route-content .page-car-consultation .route-button:hover { background: #f8f5e9; }
 
 .page-calc-parameters {
   padding: 12px;
