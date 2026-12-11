@@ -26,6 +26,14 @@
   }
   .route-content :is(.av-reading-table, .av-reading-contents, .av-reading-video) { margin-block: 1rem; }
   .route-content .av-reading-video > p { margin: .75rem 0 0; }
+  .route-content .page-reading h2.av-reading-source-meta {
+    margin: 0 0 .75rem;
+    color: var(--av-muted, #555);
+    font: 400 .8125rem/1.45 var(--av-font, sans-serif);
+  }
+  .route-content .page-reading h2.av-reading-source-meta a { color: inherit; }
+  .route-content .page-reading h2.av-reading-source-meta :is(strong,b) { font-weight: inherit; }
+  .route-content .page-reading .av-reading-jump { scroll-margin-top: 5rem; }
   .route-content .table-frame > table.av-reading-interview,
   .route-content .table-frame > table.av-reading-interview > :is(tbody,thead,tfoot),
   .route-content .table-frame > table.av-reading-interview tr {
