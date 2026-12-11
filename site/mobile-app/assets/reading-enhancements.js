@@ -181,6 +181,75 @@
     }
   }
 
+  // Some older interviews use a table solely to position text and photographs.
+  // Restrict this treatment to genuine question-and-answer layouts, never data tables.
+  function prepareInterviewTables(article) {
+    for (const table of article.querySelectorAll('.table-frame > table')) {
+      const rows = [...table.rows];
+      if (rows.length < 2 || table.querySelector('th, caption, form, input, textarea, select, table') ||
+          table.textContent.trim().length < 1200 || table.querySelectorAll('p').length < 4) continue;
+      if (rows.some(row => [...row.cells].filter(cell => cell.textContent.trim().length >= 80).length > 1)) continue;
+      const questions = [...table.querySelectorAll('strong,b')].filter(node => {
+        const text = node.textContent.replace(/\s+/g, ' ').trim();
+        return !node.parentElement.closest('strong,b') && text.length >= 15 && text.length <= 300 && text.endsWith('?');
+      });
+      if (questions.length < 3) continue;
+
+      table.classList.add('av-reading-interview');
+      const hidden = [...table.querySelectorAll('td')].filter(cell =>
+        !cell.textContent.trim() && !cell.querySelector('a, img, picture, video, iframe, svg, [id]'));
+      hidden.forEach(cell => cell.classList.add('av-reading-interview-empty'));
+      const semanticNodes = [table.closest('.table-frame'), table, ...table.querySelectorAll('thead,tbody,tfoot,tr,th,td')];
+      const roles = semanticNodes.map(node => [node, node.getAttribute('role')]);
+      const present = () => {
+        if (!mobile.matches || !table.classList.contains('av-reading-interview')) return;
+        semanticNodes.forEach(node => node.setAttribute('role', 'presentation'));
+      };
+      present();
+      // The general table script also adds roles; reapply after deferred scripts run.
+      if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', present, {once: true});
+
+      const details = document.createElement('details');
+      details.className = 'route-details page-reading-index av-reading-contents';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Вопросы интервью';
+      const nav = document.createElement('nav');
+      nav.setAttribute('aria-label', 'Вопросы интервью');
+      const list = document.createElement('ul');
+      const generated = [];
+      questions.forEach((question, index) => {
+        question.classList.add('av-reading-interview-question');
+        if (!question.id) {
+          let id = 'av-interview-question-' + (index + 1);
+          while (document.getElementById(id)) id += '-a';
+          question.id = id;
+          generated.push([question, id]);
+        }
+        const link = document.createElement('a');
+        const target = new URL(location.href);
+        target.hash = question.id;
+        link.href = target.href;
+        link.textContent = question.textContent.replace(/\s+/g, ' ').trim();
+        const item = document.createElement('li');
+        item.append(link);
+        list.append(item);
+      });
+      nav.append(list);
+      details.append(summary, nav);
+      const frame = table.closest('.table-frame');
+      const hint = frame.previousElementSibling?.classList.contains('page-scroll-hint') ? frame.previousElementSibling : null;
+      (hint || frame).before(details);
+      cleanups.push(() => {
+        details.remove();
+        table.classList.remove('av-reading-interview');
+        hidden.forEach(cell => cell.classList.remove('av-reading-interview-empty'));
+        questions.forEach(question => question.classList.remove('av-reading-interview-question'));
+        roles.forEach(([node, role]) => role === null ? node.removeAttribute('role') : node.setAttribute('role', role));
+        generated.forEach(([node, id]) => { if (node.id === id) node.removeAttribute('id'); });
+      });
+    }
+  }
+
   function prepareNewsContents(article) {
     if (article.textContent.trim().length < 1800 || article.querySelector('.page-reading-index')) return;
     const headings = [...article.querySelectorAll('h2,h3')].filter(heading => {
@@ -233,6 +302,7 @@
       for (const article of document.querySelectorAll('article.page-reading')) {
         prepareNewsTables(article);
         prepareVideoContents(article);
+        prepareInterviewTables(article);
         prepareNewsContents(article);
       }
     }

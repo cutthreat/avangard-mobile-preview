@@ -26,6 +26,36 @@
   }
   .route-content :is(.av-reading-table, .av-reading-contents, .av-reading-video) { margin-block: 1rem; }
   .route-content .av-reading-video > p { margin: .75rem 0 0; }
+  .route-content .table-frame > table.av-reading-interview,
+  .route-content .table-frame > table.av-reading-interview > :is(tbody,thead,tfoot),
+  .route-content .table-frame > table.av-reading-interview tr {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-weight: 400;
+  }
+  .route-content .table-frame > table.av-reading-interview colgroup { display: none; }
+  .route-content .table-frame > table.av-reading-interview :is(td,th):nth-child(n) {
+    display: block;
+    width: 100%;
+    max-width: none !important;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    text-align: start;
+  }
+  .route-content .table-frame > table.av-reading-interview td.av-reading-interview-empty { display: none; }
+  .route-content .av-reading-interview .av-reading-interview-question {
+    display: block;
+    margin-block: 1.1rem .35rem;
+    scroll-margin-top: 5rem;
+    font-weight: 700;
+  }
+  .route-content .av-reading-interview .av-reading-interview-question + br { display: none; }
   .route-content :is(.av-reading-table, .av-reading-contents, .av-reading-video) > summary::after {
     content: '';
     width: .45rem;
