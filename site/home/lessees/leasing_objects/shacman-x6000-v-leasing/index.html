@@ -11,16 +11,16 @@
   <link rel="stylesheet" href="site.css?v=24">
   <link rel="stylesheet" href="mobile-navigation.css?v=35">
   <link rel="stylesheet" href="route/route.css?v=25">
-  <link rel="stylesheet" href="mobile-app/assets/pages.css?v=59">
+  <link rel="stylesheet" href="mobile-app/assets/pages.css?v=mobile-audit-20261211i">
   <script src="theme/mobile-menu.js" defer></script>
   <script src="mobile-navigation.js?v=38" defer></script>
-  <script src="mobile-app/assets/pages.js?v=59" defer></script>
-  
+  <script src="mobile-app/assets/pages.js?v=mobile-audit-20261211i" defer></script>
+  <script type="module" src="mobile-app/assets/feedback.js?v=39"></script>
   <link rel="stylesheet" href="mobile-app/assets/mobile-type.css?v=56">
-  <link rel="stylesheet" href="mobile-app/assets/mobile-tables.css?v=4">
-  <script src="mobile-app/assets/mobile-tables.js?v=4" defer></script>
+  <link rel="stylesheet" href="mobile-app/assets/mobile-tables.css?v=6">
+  <script src="mobile-app/assets/mobile-tables.js?v=5" defer></script>
 </head>
-<body class="route-page" data-page="landing" id="top">
+<body class="route-page" data-page="catalog-category" id="top">
 <header class="al-header" role="banner">
 <div class="al-header-full">
 <div class="container">
@@ -360,14 +360,84 @@
     <nav class="route-crumb" aria-label="Родительский раздел"><a href="home/lessees/leasing_objects/"><svg class="route-chevron" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"></path></svg>Предметы лизинга</a></nav>
     
     <h1 class="route-title">Shacman x6000 в лизинг</h1>
-    <div class="page-product-intro">
-        <p class="route-muted">Лизинг тягача Shacman X6000 для юрлиц и ИП — рассчитаем аванс, срок и график платежей под ваш бизнес</p>
-        <img src="mobile-app/assets/media/1c8284b1c6599e1930420741d4ca388bf8095fa3982480c019c8306308c4f68f.webp" alt="Shacman x6000 в лизинг" width="960" height="540" decoding="async">
-        <div class="route-actions">
-          <a class="route-button route-button--primary" href="home/lessees/ca/#calculator-section">Рассчитать платёж</a>
-          <a class="route-button" href="home/aboutleasing/important_info/required_documents/">Документы</a>
-        </div>
+
+    <div class="page-category-intro">
+      <p class="route-muted">Лизинг тягача Shacman X6000 для юрлиц и ИП — рассчитаем аванс, срок и график платежей под ваш бизнес</p>
+      <div class="page-category-actions">
+        <a class="route-button route-button--primary" href="home/lessees/ca/#calculator-section">Рассчитать платёж</a>
+        <a class="route-button" href="home/lessees/leasing_objects/shacman-x6000-v-leasing/#lfHeroForm">Оставить заявку</a>
       </div>
+      <img class="page-category-hero" src="mobile-app/assets/media/1c8284b1c6599e1930420741d4ca388bf8095fa3982480c019c8306308c4f68f.webp" alt="Shacman x6000 в лизинг" decoding="async">
+    </div>
+    <section class="route-section" aria-labelledby="category-terms-title">
+      <h2 id="category-terms-title">Условия и документы</h2>
+      <dl class="page-terms"><div><dt>Аванс</dt><dd>0%</dd></div><div><dt>Срок</dt><dd>до 10 лет</dd></div></dl>
+      <p class="route-muted">Аванс и срок зависят от параметров сделки.</p>
+      <nav class="page-car-options" aria-labelledby="category-terms-title">
+        <a class="route-action-row" href="home/lessees/lease_standards/"><svg class="route-icon" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2.3"></rect><path d="M8.5 7.5h7M8.5 12h1M14.5 12h1M8.5 16.5h1M14.5 16.5h1"></path></svg><span class="route-row-copy"><span>Условия сделки</span></span><svg class="route-chevron" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"></path></svg></a>
+        <a class="route-action-row" href="home/aboutleasing/important_info/required_documents/"><svg class="route-icon" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 12h6M9 16h6"></path></svg><span class="route-row-copy"><span>Документы для лизинга</span></span><svg class="route-chevron" viewbox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"></path></svg></a>
+      </nav>
+    </section>
+    <section id="lfHeroForm" class="route-section page-feedback"><h2>Заявка на лизинг Shacman X6000</h2>
+      <div class="page-quote" data-quote hidden>
+      <div class="page-quote__heading"><h3>Ваш расчёт</h3><a data-quote-edit href="home/lessees/ca/#calculator-section">Изменить расчёт</a></div>
+      <strong data-quote-payment></strong>
+      <p data-quote-facts></p>
+    </div>
+      <form class="page-feedback-form" data-feedback="contact" novalidate>
+        <label class="page-field" for="feedback-topic">Тема обращения
+          <select id="feedback-topic" name="topic">
+            <option value="general">Общие вопросы</option><option value="consultation">Консультация</option>
+            <option value="partnership">Сотрудничество</option><option value="product">Лизинг товара</option>
+          </select>
+        </label>
+        <div class="page-feedback-fields" data-offer hidden>
+          <label class="page-field" for="feedback-offer">Магазин или предмет лизинга
+            <select id="feedback-offer" name="offer">
+              <option value="general">Любой продавец</option><option value="7745">Каталог 7745.by</option>
+              <option value="housing">Жилая недвижимость</option>
+            </select>
+          </label>
+          <div class="page-feedback-fields" data-product-fields hidden>
+            <label class="page-field" for="feedback-item">Ссылка на товар
+              <input type="url" id="feedback-item" name="item" inputmode="url" placeholder="https://example.com/tovar">
+            </label>
+            <div class="page-feedback-pair">
+              <label class="page-field" for="feedback-budget">Желаемый платёж в месяц
+                <input id="feedback-budget" name="budget" inputmode="decimal" placeholder="150,00">
+              </label>
+              <label class="page-field" for="feedback-currency">Валюта
+                <select id="feedback-currency" name="currency">
+                  <option>BYN</option><option>USD</option><option>EUR</option><option>RUB</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </div>
+        <label class="page-field" for="feedback-phone">Телефон
+        <input type="tel" id="feedback-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+375 (29) 123-45-67" required>
+      </label>
+        <div class="page-name-field"><label class="page-field" for="feedback-name">Имя<input id="feedback-name" name="name" autocomplete="given-name" autocapitalize="words" spellcheck="false" placeholder="Например, Мария" data-name-suggestions></label></div><label class="page-field" for="feedback-email">Электронная почта<input id="feedback-email" name="email" type="email" autocomplete="email" placeholder="name@example.com"></label><label class="page-field" for="feedback-message">Комментарий<textarea id="feedback-message" name="message" rows="3" placeholder="Например, хочу уточнить условия лизинга"></textarea></label>
+        <label class="page-field" for="feedback-company">Компания <span class="page-field-optional">необязательно</span>
+          <input id="feedback-company" name="company" autocomplete="organization" placeholder="Например, ООО «Пример»">
+        </label>
+        <div class="page-feedback-consent">
+          <label class="page-check" for="feedback-consent">
+            <input type="checkbox" id="feedback-consent" name="consent" required data-demo-consent>
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+          <a class="page-feedback-policy" href="https://avangard.by/home/company/yslovia-polzovania/personalnye-dannie/" target="_blank" rel="noopener noreferrer">Условия обработки данных</a>
+        </div>
+        <button class="route-button route-button--primary" type="submit">Отправить тестовую заявку</button>
+        <p class="page-feedback-demo">Демонстрационная отправка в макете</p>
+      </form>
+      <div class="page-feedback-complete" data-feedback-complete hidden tabindex="-1">
+        <span class="page-feedback-check" aria-hidden="true">✓</span>
+        <h3>Тестовая заявка оформлена</h3>
+        <p class="route-muted">Расчёт и контакты проверены в макете.</p>
+        <a class="route-button" data-feedback-return href="home/lessees/ca/#calculator-section">К расчёту</a>
+        <button class="route-button" type="button" data-feedback-reset>Новая заявка</button>
+      </div></section>
   </div>
 </main>
 <a href="home/lessees/ca/#calculator-section" data-mobile-calculator hidden>Калькулятор</a>

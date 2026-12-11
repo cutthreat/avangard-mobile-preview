@@ -1,6 +1,6 @@
 .table-cell-label, .schedule-cell-label { display: none; }
 
-@media (max-width: 767px) {
+@media (min-width: 320px) and (max-width: 430px) {
   .table-frame, .page-table-scroll.table-frame {
     max-width: 100%;
     overflow: visible;
@@ -74,6 +74,20 @@
 
   .table-frame .table-records .table-full-row > *,
   .table-frame .table-records[data-column-labels] tr > * { grid-column: 1/-1; }
+  .route-content .table-frame .table-records .table-full-row > :first-child {
+    max-width: none !important;
+  }
+  .route-content .table-frame .table-records.table-rich-row tr > :nth-child(n) {
+    grid-column: 1/-1;
+    max-width: none !important;
+  }
+  .route-content .table-frame .table-records.table-rich-row tr > :has(img, picture) { order: -1; }
+  .route-content .table-frame .table-records.table-rich-row img {
+    max-width: 100%;
+    max-height: 180px;
+    width: auto;
+    object-fit: contain;
+  }
   .table-frame .table-records .table-full-row,
   .table-frame .table-records .table-record-title { font-weight: 700; }
   .table-frame .table-records .table-record-title { font-size: .9375rem; }

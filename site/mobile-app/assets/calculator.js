@@ -19,6 +19,7 @@ const quoteCard = document.querySelector('[data-quote]');
 const attachedForm = apply.hash === '#contact';
 const destination = new URL(apply.href);
 const today = new Date();
+const mobileTerm = matchMedia('(min-width: 320px) and (max-width: 430px)');
 let quote = null;
 let mode = 'annuity';
 let attached = false;
@@ -159,7 +160,10 @@ function recalculate() {
     if (onlyBYN) fields.currency.value = 'BYN';
   }
   const currency = fields.currency?.value || 'BYN';
-  const longTerm = kind === 'general' || !!fields['long-term']?.checked;
+  if (kind === 'housing' && mobileTerm.matches && fields['long-term'] && integer(fields.term) > 60) {
+    fields['long-term'].checked = true;
+  }
+  const longTerm = kind === 'general' || (kind === 'housing' && mobileTerm.matches) || !!fields['long-term']?.checked;
   const limits = calculatorLimits(kind, currency, longTerm);
   if (fields.term?.type === 'number') fields.term.max = limits.term[1];
   if (presets) {
@@ -352,4 +356,5 @@ if (Object.values(initial).some(value => value !== undefined)) {
   resetPreset();
   setInputs(initial);
 }
+mobileTerm.addEventListener('change', recalculate);
 recalculate();

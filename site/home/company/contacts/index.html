@@ -54,7 +54,7 @@
 <meta content="Контакты Авангард Лизинг в Минске: телефоны, электронная почта, адрес офиса, схема проезда и форма для вопросов о лизинге." name="twitter:description">
 <meta content="https://avangard.by/assets/images/AL-logo-noline.png" name="twitter:image">
 <meta content="Авангард Лизинг" name="twitter:image:alt">
-<style>@media(max-width:767px){html.av-gallery-fixture{scrollbar-width:none}}</style><link href="assets/avangard-mobile/r01/mobile-navigation.css?v=05240d9c9b00" media="screen" rel="stylesheet"><link href="assets/avangard-mobile/r01/native-mobile.css?v=05240d9c9b00" media="screen" rel="stylesheet"><script defer src="demo.js?v=05240d9c9b00"></script></head>
+<style>@media(max-width:767px){html.av-gallery-fixture{scrollbar-width:none}}</style><link href="assets/avangard-mobile/r01/mobile-navigation.css?v=mobile-audit-20261211i" media="screen" rel="stylesheet"><link href="assets/avangard-mobile/r01/native-mobile.css?v=mobile-audit-20261211i" media="screen" rel="stylesheet"><script defer src="demo.js?v=05240d9c9b00"></script></head>
 <!-- WAVE660_ENGLISH_HEADER_BRANCH_MATERIALIZED -->
 <!-- WAVE373_RUSSIAN_HEADER_MENU_MATERIALIZED -->
 <!-- WAVE372_HEADER_RUSSIAN_BRANCH_MATERIALIZED -->
@@ -70,53 +70,99 @@
     }
 </style>
 
-<style>
-@media (max-width: 920px) {
-    .alfr-cookie-controls {
-        padding: 0 15px 12px;
-        text-align: center;
-    }
-    .alfr-cookie-controls #avConsentManageButton {
-        position: static;
-        display: inline-flex;
-        opacity: 1;
-        min-height: 44px;
-        transform: none;
-    }
-    body:has(#avConsentBanner.av-consent--visible) .alfr-cookie-controls {
-        display: none;
-    }
-}
+<style>
+
+@media (max-width: 920px) {
+
+    .alfr-cookie-controls {
+
+        padding: 0 15px 12px;
+
+        text-align: center;
+
+    }
+
+    .alfr-cookie-controls #avConsentManageButton {
+
+        position: static;
+
+        display: inline-flex;
+
+        opacity: 1;
+
+        min-height: 44px;
+
+        transform: none;
+
+    }
+
+    body:has(#avConsentBanner.av-consent--visible) .alfr-cookie-controls {
+
+        display: none;
+
+    }
+
+}
+
 </style>
-<script>
-(() => {
-    function placeCookieSettings() {
-        const button = document.getElementById('avConsentManageButton');
-        const footer = document.querySelector('.al-footer-ref > .container');
-        if (!button || !footer) return;
-        const origin = button.parentElement;
-        const next = button.nextSibling;
-        const compact = window.matchMedia('(max-width: 920px)');
-        const controls = document.createElement('div');
-        controls.className = 'alfr-cookie-controls';
-        function move() {
-            if (compact.matches) {
-                controls.append(button);
-                footer.append(controls);
-            } else if (controls.contains(button)) {
-                origin.insertBefore(button, next);
-                controls.remove();
-            }
-        }
-        compact.addEventListener('change', move);
-        move();
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', placeCookieSettings, {once:true});
-    } else {
-        placeCookieSettings();
-    }
-})();
+<script>
+
+(() => {
+
+    function placeCookieSettings() {
+
+        const button = document.getElementById('avConsentManageButton');
+
+        const footer = document.querySelector('.al-footer-ref > .container');
+
+        if (!button || !footer) return;
+
+        const origin = button.parentElement;
+
+        const next = button.nextSibling;
+
+        const compact = window.matchMedia('(max-width: 920px)');
+
+        const controls = document.createElement('div');
+
+        controls.className = 'alfr-cookie-controls';
+
+        function move() {
+
+            if (compact.matches) {
+
+                controls.append(button);
+
+                footer.append(controls);
+
+            } else if (controls.contains(button)) {
+
+                origin.insertBefore(button, next);
+
+                controls.remove();
+
+            }
+
+        }
+
+        compact.addEventListener('change', move);
+
+        move();
+
+    }
+
+    if (document.readyState === 'loading') {
+
+        document.addEventListener('DOMContentLoaded', placeCookieSettings, {once:true});
+
+    } else {
+
+        placeCookieSettings();
+
+    }
+
+})();
+
 </script>
 
 <div aria-hidden="true" class="av-consent-modal" id="avConsentModal">
@@ -1018,7 +1064,8 @@
 <td width="75px"><strong>Наш адрес:</strong></td>
 <td width="200px">220028, Республика Беларусь, Минск, ул. Полтавская, 10</td>
 </tr>
-<tr><td width="200px"></td><td width="200px">Широта	53.860412   
+<tr><td width="200px"></td><td width="200px">Широта	53.860412
+
                                                        <p>Долгота	27.563457</p></td>
 </tr>
 <tr valign="top">
@@ -1043,162 +1090,316 @@
 <div class="feedback">
 <h2>ОБРАТНАЯ СВЯЗЬ</h2>
 <p>Кратко опишите Ваше предложение, замечание или вопрос, и сотрудники компании свяжутся с Вами в ближайшее время.</p>
-<style>
-  #FeedBackForm {
-    margin-top: 10px;
-  }
-
-  #FeedBackForm table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-  }
-
-  #FeedBackForm td {
-    vertical-align: top;
-  }
-
-  #FeedBackForm td.td_mess {
-    padding-left: 14px;
-  }
-
-  #FeedBackForm .inp,
-  #FeedBackForm .ta,
-  #FeedBackForm select {
-    width: 100%;
-    border: 1px solid #e5d9b9;
-    border-radius: 8px;
-    background: #fff;
-    color: #333;
-    font-size: 14px;
-    line-height: 1.35;
-    padding: 10px 12px;
-    margin: 0 0 10px;
-    box-sizing: border-box;
-    outline: none;
-    transition: border-color .15s ease, box-shadow .15s ease;
-  }
-
-  #FeedBackForm .ta {
-    min-height: 112px;
-    resize: vertical;
-  }
-
-  #FeedBackForm .inp:focus,
-  #FeedBackForm .ta:focus,
-  #FeedBackForm select:focus {
-    border-color: #f0ad5a;
-    box-shadow: 0 0 0 3px rgba(236, 68, 36, 0.12);
-  }
-
-  #FeedBackForm .td_butt {
-    padding-top: 4px;
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  #FeedBackForm .butt {
-    border: 1px solid #d8d8d8;
-    border-radius: 8px;
-    background: #fff;
-    color: #555;
-    min-height: 38px;
-    padding: 8px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all .15s ease;
-  }
-
-  #FeedBackForm .butt:hover {
-    transform: translateY(-1px);
-  }
-
-  #FeedBackForm .send_form {
-    margin-left: 8px;
-    border-color: transparent;
-    background: linear-gradient(135deg, #ec4424, #f47662);
-    color: #fff;
-    box-shadow: 0 6px 16px rgba(236, 68, 36, 0.22);
-  }
-
-  #FeedBackForm .butt[disabled] {
-    opacity: .7;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  #FeedBackStatus {
-    display: block;
-    min-height: 18px;
-    margin: 0 0 10px;
-    color: #900;
-    font-size: 13px;
-  }
-
-  #FeedBackNotice {
-    display: none;
-    margin: 10px 0 0;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.4;
-    border: 1px solid transparent;
-  }
-
-  #FeedBackNotice.show {
-    display: block;
-  }
-
-  #FeedBackNotice.ok {
-    background: #eefbf1;
-    border-color: #9ed8ad;
-    color: #1d7f3b;
-  }
-
-  #FeedBackNotice.err {
-    background: #fff2f2;
-    border-color: #f0b4b4;
-    color: #9b1f1f;
-  }
-
-  @media (max-width: 767px) {
-    #FeedBackForm table,
-    #FeedBackForm tbody,
-    #FeedBackForm tr,
-    #FeedBackForm td {
-      display: block;
-      width: 100%;
-    }
-
-    #FeedBackForm td.td_mess {
-      padding-left: 0;
-    }
-
-    #FeedBackForm .td_butt {
-      text-align: left;
-      white-space: normal;
-    }
-
-    #FeedBackForm .butt {
-      width: 100%;
-      margin-bottom: 8px;
-    }
-
-    #FeedBackForm .send_form {
-      margin-left: 0;
-    }
-  }
+<style>
+
+  #FeedBackForm {
+
+    margin-top: 10px;
+
+  }
+
+
+
+  #FeedBackForm table {
+
+    width: 100%;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+  }
+
+
+
+  #FeedBackForm td {
+
+    vertical-align: top;
+
+  }
+
+
+
+  #FeedBackForm td.td_mess {
+
+    padding-left: 14px;
+
+  }
+
+
+
+  #FeedBackForm .inp,
+
+  #FeedBackForm .ta,
+
+  #FeedBackForm select {
+
+    width: 100%;
+
+    border: 1px solid #e5d9b9;
+
+    border-radius: 8px;
+
+    background: #fff;
+
+    color: #333;
+
+    font-size: 14px;
+
+    line-height: 1.35;
+
+    padding: 10px 12px;
+
+    margin: 0 0 10px;
+
+    box-sizing: border-box;
+
+    outline: none;
+
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+  }
+
+
+
+  #FeedBackForm .ta {
+
+    min-height: 112px;
+
+    resize: vertical;
+
+  }
+
+
+
+  #FeedBackForm .inp:focus,
+
+  #FeedBackForm .ta:focus,
+
+  #FeedBackForm select:focus {
+
+    border-color: #f0ad5a;
+
+    box-shadow: 0 0 0 3px rgba(236, 68, 36, 0.12);
+
+  }
+
+
+
+  #FeedBackForm .td_butt {
+
+    padding-top: 4px;
+
+    text-align: right;
+
+    white-space: nowrap;
+
+  }
+
+
+
+  #FeedBackForm .butt {
+
+    border: 1px solid #d8d8d8;
+
+    border-radius: 8px;
+
+    background: #fff;
+
+    color: #555;
+
+    min-height: 38px;
+
+    padding: 8px 14px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    transition: all .15s ease;
+
+  }
+
+
+
+  #FeedBackForm .butt:hover {
+
+    transform: translateY(-1px);
+
+  }
+
+
+
+  #FeedBackForm .send_form {
+
+    margin-left: 8px;
+
+    border-color: transparent;
+
+    background: linear-gradient(135deg, #ec4424, #f47662);
+
+    color: #fff;
+
+    box-shadow: 0 6px 16px rgba(236, 68, 36, 0.22);
+
+  }
+
+
+
+  #FeedBackForm .butt[disabled] {
+
+    opacity: .7;
+
+    cursor: not-allowed;
+
+    transform: none;
+
+  }
+
+
+
+  #FeedBackStatus {
+
+    display: block;
+
+    min-height: 18px;
+
+    margin: 0 0 10px;
+
+    color: #900;
+
+    font-size: 13px;
+
+  }
+
+
+
+  #FeedBackNotice {
+
+    display: none;
+
+    margin: 10px 0 0;
+
+    padding: 10px 12px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    border: 1px solid transparent;
+
+  }
+
+
+
+  #FeedBackNotice.show {
+
+    display: block;
+
+  }
+
+
+
+  #FeedBackNotice.ok {
+
+    background: #eefbf1;
+
+    border-color: #9ed8ad;
+
+    color: #1d7f3b;
+
+  }
+
+
+
+  #FeedBackNotice.err {
+
+    background: #fff2f2;
+
+    border-color: #f0b4b4;
+
+    color: #9b1f1f;
+
+  }
+
+
+
+  @media (max-width: 767px) {
+
+    #FeedBackForm table,
+
+    #FeedBackForm tbody,
+
+    #FeedBackForm tr,
+
+    #FeedBackForm td {
+
+      display: block;
+
+      width: 100%;
+
+    }
+
+
+
+    #FeedBackForm td.td_mess {
+
+      padding-left: 0;
+
+    }
+
+
+
+    #FeedBackForm .td_butt {
+
+      text-align: left;
+
+      white-space: normal;
+
+    }
+
+
+
+    #FeedBackForm .butt {
+
+      width: 100%;
+
+      margin-bottom: 8px;
+
+    }
+
+
+
+    #FeedBackForm .send_form {
+
+      margin-left: 0;
+
+    }
+
+  }
+
 </style>
 <p><span id="FeedBackStatus"></span></p>
-<style>
-/* WAVE1693_CONTACTS_FORM_COLUMN_PARITY */
-@media (min-width: 768px) {
-  #FeedBackForm table { table-layout: fixed; }
-  #FeedBackForm tr:first-child > td:first-child { width: 36%; }
-  #FeedBackForm tr:first-child > td.td_mess { width: 64%; }
-}
+<style>
+
+/* WAVE1693_CONTACTS_FORM_COLUMN_PARITY */
+
+@media (min-width: 768px) {
+
+  #FeedBackForm table { table-layout: fixed; }
+
+  #FeedBackForm tr:first-child > td:first-child { width: 36%; }
+
+  #FeedBackForm tr:first-child > td.td_mess { width: 64%; }
+
+}
+
 </style>
 <form id="FeedBackForm">
 <table border="0" cellpadding="0" cellspacing="0" width="100%">
@@ -1241,18 +1442,30 @@
 </div>
 <style>@media(max-width:767px){.b24-widget-button-pulse{pointer-events:none!important}}#FeedBackForm #fbOfferRow[hidden]{display:none!important}#FeedBackForm #fbOfferFields{min-inline-size:0;margin:14px 0;padding:14px;border:1px solid #e5d9b9;border-radius:8px}#FeedBackForm .av-offer-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#FeedBackForm .av-offer-fields label{display:block;font-size:14px}#FeedBackForm .av-offer-fields input,#FeedBackForm .av-offer-fields select{box-sizing:border-box;margin-top:5px;float:none}#FeedBackForm #fbOfferFields p{font-size:13px;margin-bottom:0}@media(max-width:640px){#FeedBackForm .av-offer-fields{grid-template-columns:1fr}}</style>
 <style>/* C1_SAFE_FORM_WELCOME_20261025: this resource only; launcher and conversation remain available. */.b24-widget-button-popup[data-b24-crm-hello-cont]{display:none!important}</style>
-<style>/* C1_COMPACT_FORM_20261025: align with the site's narrow content columns. */
-@media (min-width: 768px) and (max-width: 1199px){
- #FeedBackForm table,#FeedBackForm tbody,#FeedBackForm tr,#FeedBackForm td{display:block;width:100%;box-sizing:border-box}
- #FeedBackForm tr:first-child>td:first-child,#FeedBackForm tr:first-child>td.td_mess{width:100%}
- #FeedBackForm td.td_mess{padding-left:0}
- #FeedBackForm .td_butt{text-align:left;white-space:normal}
- #FeedBackForm .av-contacts-consent{white-space:normal;overflow-wrap:anywhere}
- #FeedBackForm .butt{width:100%;margin-bottom:8px}
- #FeedBackForm .send_form{margin-left:0}
- #FeedBackForm #fbOfferFields legend{max-width:100%;white-space:normal}
-}
-@media (min-width: 992px) and (max-width: 1199px){#FeedBackForm .av-offer-fields{grid-template-columns:1fr}}
+<style>/* C1_COMPACT_FORM_20261025: align with the site's narrow content columns. */
+
+@media (min-width: 768px) and (max-width: 1199px){
+
+ #FeedBackForm table,#FeedBackForm tbody,#FeedBackForm tr,#FeedBackForm td{display:block;width:100%;box-sizing:border-box}
+
+ #FeedBackForm tr:first-child>td:first-child,#FeedBackForm tr:first-child>td.td_mess{width:100%}
+
+ #FeedBackForm td.td_mess{padding-left:0}
+
+ #FeedBackForm .td_butt{text-align:left;white-space:normal}
+
+ #FeedBackForm .av-contacts-consent{white-space:normal;overflow-wrap:anywhere}
+
+ #FeedBackForm .butt{width:100%;margin-bottom:8px}
+
+ #FeedBackForm .send_form{margin-left:0}
+
+ #FeedBackForm #fbOfferFields legend{max-width:100%;white-space:normal}
+
+}
+
+@media (min-width: 992px) and (max-width: 1199px){#FeedBackForm .av-offer-fields{grid-template-columns:1fr}}
+
 </style>
 </div>
 </div>
@@ -1467,8 +1680,9 @@
     } else {
         fillMissingImageAlt();
     }
-}());
+}());
+
 </script>
 
-<script data-av-modx-mobile="" defer src="assets/avangard-mobile/r01/mobile-navigation.js?v=05240d9c9b00"></script><script defer src="assets/avangard-mobile/r01/native-mobile.js?v=05240d9c9b00"></script></body>
+<script data-av-modx-mobile="" defer src="assets/avangard-mobile/r01/mobile-navigation.js?v=mobile-audit-20261211i"></script><script defer src="assets/avangard-mobile/r01/native-mobile.js?v=mobile-audit-20261211i"></script></body>
 </html>

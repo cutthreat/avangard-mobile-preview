@@ -58,7 +58,9 @@
     if (!rows.length) return;
     const mapped = gridPositions(rows);
     const columns = mapped.reduce((max, parts) => Math.max(max, parts.at(-1).last), 0);
-    if (columns <= 3 && !table.querySelector('[rowspan], [colspan]')) return;
+    const richRow = rows.length === 1 && columns > 1 && [...rows[0].cells].some(cell =>
+      cell.querySelectorAll('p').length > 1 || cell.querySelector('img, picture'));
+    if (columns <= 3 && !table.querySelector('[rowspan], [colspan]') && !richRow) return;
 
     const headings = new Set(headerRows(table, rows));
     const headers = mapped.flatMap((parts, row) => headings.has(rows[row]) ? parts : []);
@@ -68,6 +70,7 @@
     }
 
     table.classList.add('table-records');
+    if (richRow) table.classList.add('table-rich-row');
     table.setAttribute('role', 'table');
     if (headers.length) table.dataset.columnLabels = '';
     for (const group of [table.tHead, ...table.tBodies, table.tFoot]) {

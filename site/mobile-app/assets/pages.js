@@ -108,6 +108,31 @@
     });
   }
 
+  const dealerDirectory = document.querySelector('[data-dealer-directory]');
+  if (dealerDirectory) {
+    const input = dealerDirectory.querySelector('[data-dealer-search]');
+    const count = dealerDirectory.querySelector('[data-dealer-count]');
+    const noResults = dealerDirectory.querySelector('[data-dealer-empty]');
+    const normalize = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const rows = [...dealerDirectory.querySelectorAll('[data-dealer-search-text]')].map(row =>
+      [row, normalize(row.dataset.dealerSearchText)]
+    );
+    function filterDealers() {
+      const tokens = normalize(input.value).split(' ').filter(Boolean);
+      let visible = 0;
+      for (const [row, searchText] of rows) {
+        row.hidden = !tokens.every(token => searchText.includes(token));
+        if (!row.hidden) visible++;
+      }
+      count.textContent = tokens.length ? `Найдено: ${visible} из ${rows.length}` : `Дилеров: ${rows.length}`;
+      noResults.hidden = visible !== 0;
+    }
+    dealerDirectory.querySelector('[data-dealer-search-wrap]').hidden = false;
+    input.addEventListener('input', filterDealers);
+    window.addEventListener('pageshow', filterDealers);
+    filterDealers();
+  }
+
   const observer = new ResizeObserver(entries => {
     for (const {target} of entries) {
       const hint = target.previousElementSibling;

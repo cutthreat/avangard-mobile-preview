@@ -60,6 +60,10 @@ export function matchingNames(value) {
 
 export function bindNameSuggestions(input) {
   const wrapper = input.closest('.page-name-field');
+  const controller = new AbortController();
+  const {signal} = controller;
+  const attributes = ['role', 'aria-autocomplete', 'aria-controls', 'aria-expanded', 'aria-activedescendant'];
+  const previous = attributes.map(name => [name, input.getAttribute(name)]);
   const list = document.createElement('div');
   list.className = 'page-name-options';
   list.id = input.id + '-options';
@@ -117,10 +121,10 @@ export function bindNameSuggestions(input) {
     close();
   }
 
-  input.addEventListener('focus', render);
-  input.addEventListener('blur', close);
-  input.addEventListener('compositionend', render);
-  input.addEventListener('input', event => { if (!event.isComposing) render(); });
+  input.addEventListener('focus', render, {signal});
+  input.addEventListener('blur', close, {signal});
+  input.addEventListener('compositionend', render, {signal});
+  input.addEventListener('input', event => { if (!event.isComposing) render(); }, {signal});
   input.addEventListener('keydown', event => {
     if (event.isComposing) return;
     if (event.key === 'Escape' && !list.hidden) {
@@ -143,15 +147,23 @@ export function bindNameSuggestions(input) {
       input.setAttribute('aria-activedescendant', selected.id);
       selected.scrollIntoView({block: 'nearest'});
     }
-  });
+  }, {signal});
   list.addEventListener('pointerdown', event => {
     if (event.target.closest('[role="option"]')) event.preventDefault();
-  });
+  }, {signal});
   list.addEventListener('click', event => {
     const option = event.target.closest('[role="option"]');
     if (option) choose(option);
-  });
-  window.addEventListener('scroll', place, {passive: true});
-  window.visualViewport?.addEventListener('resize', place);
-  window.visualViewport?.addEventListener('scroll', place);
+  }, {signal});
+  window.addEventListener('scroll', place, {passive: true, signal});
+  window.visualViewport?.addEventListener('resize', place, {signal});
+  window.visualViewport?.addEventListener('scroll', place, {signal});
+  return () => {
+    controller.abort();
+    list.remove();
+    for (const [name, value] of previous) {
+      if (value === null) input.removeAttribute(name);
+      else input.setAttribute(name, value);
+    }
+  };
 }

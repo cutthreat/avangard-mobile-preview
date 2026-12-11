@@ -81,6 +81,17 @@
     color: var(--av-ink);
     font: 600 var(--av-type-label)/1.4 var(--av-font);
   }
+  .av-modx-ready #FeedBackForm .td_mess { text-align: start !important; }
+  .av-modx-ready #FeedBackForm .av-contacts-consent input[type=checkbox] {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0 .45rem 0 0;
+    accent-color: var(--av-red);
+    vertical-align: middle;
+  }
+  .av-modx-ready #FeedBackForm :is(input[type=button], input[type=submit]) {
+    text-transform: none !important;
+  }
   .av-modx-ready #FeedBackForm .page-name-field { display: block; }
 
   .av-modx-ready :is(#FeedBackForm, .lf-schedule-modal)
@@ -843,6 +854,86 @@
   #leasing-fl-page[data-lf-page="ca"] .av-calc-compact .av-calc-extra > :is(.lf-lease-type-panel, .lf-calc-scenarios-wrap, .lf-vat-note) {
     margin-block: 0 .65rem;
   }
+  /* Keep the calculator's optional choices consistent with the mobile UI. */
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra > :is(.lf-lease-type-panel, .lf-calc-scenarios-wrap) {
+    min-width: 0;
+    padding: .25rem 0 .5rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra :is(.lf-lease-type-title, .lf-calc-scenarios-title) {
+    margin: 0 0 .6rem;
+    padding: 0;
+    color: var(--av-ink);
+    font: 700 .9375rem/1.3 var(--av-font);
+    text-transform: none;
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra :is(.lf-lease-type-copy, .lf-calc-scenarios-copy, .lf-lease-type-note) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra :is(.lf-lease-type-grid, .lf-calc-scenarios) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .4rem;
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra :is(button.lf-lease-type-card, button.lf-calc-scenario) {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: .6rem .65rem;
+    border: 1px solid transparent;
+    border-radius: var(--av-control-radius);
+    background: var(--av-soft);
+    color: var(--av-ink);
+    text-align: start;
+    box-shadow: none;
+    transform: none;
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra :is(button.lf-lease-type-card, button.lf-calc-scenario)[aria-pressed="true"] {
+    border-color: var(--av-gray);
+    background: var(--av-surface);
+    box-shadow: inset 0 -2px var(--av-yellow);
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra .lf-lease-type-icon { display: none; }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra :is(.lf-lease-type-name, .lf-calc-scenario-name) {
+    display: block;
+    color: var(--av-ink);
+    font: 650 .8125rem/1.3 var(--av-font);
+    overflow-wrap: anywhere;
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra .lf-calc-scenario {
+    display: block !important;
+    min-height: 68px !important;
+    padding: .6rem .65rem !important;
+    border-radius: var(--av-control-radius) !important;
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra .lf-calc-scenario-meta {
+    display: block;
+    margin-top: .25rem;
+    color: var(--av-muted);
+    font: .75rem/1.35 var(--av-font);
+  }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra .lf-term-option { display: none; }
+  #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-calc-extra .lf-vat-note {
+    padding: .7rem .75rem;
+    border: 0;
+    border-radius: var(--av-control-radius);
+    background: var(--av-soft);
+    color: var(--av-muted);
+    font: .75rem/1.45 var(--av-font);
+  }
   #leasing-fl-page[data-lf-page="ca"] .av-calc-compact .lf-calc-columns {
     display: block;
     margin: 0;
@@ -934,182 +1025,6 @@
     color: var(--av-ink);
     font: 750 1.5rem/1.15 var(--av-font);
   }
-  .av-modx-ready :is(.lf-schedule-pop, .lf-schedule-pop-content, .lf-schedule-table-wrap) {
-    min-width: 0;
-    max-width: 100%;
-  }
-  .av-modx-ready table[data-av-native-records],
-  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100%;
-    white-space: normal;
-  }
-  .av-modx-ready table[data-av-native-records] > thead,
-  .av-modx-ready table[data-av-native-records] [data-av-record-header] {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .av-modx-ready #content-wrap table[data-av-native-records] [data-av-record-header] :is(th, td) {
-    white-space: normal;
-  }
-  .av-modx-ready table[data-av-native-records] :is(colgroup, col) { display: none; }
-  .av-modx-ready table[data-av-native-records] > :is(tbody, tfoot),
-  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] > :is(tbody, tfoot) {
-    display: grid !important;
-    gap: .5rem;
-  }
-  .av-modx-ready table[data-av-native-records] > :is(tbody, tfoot) > tr:not([data-av-record-header]),
-  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] > :is(tbody, tfoot) > tr {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .5rem .65rem;
-    min-width: 0;
-    padding: .65rem;
-    border-radius: .5rem;
-    background: var(--av-soft);
-  }
-  .av-modx-ready table[data-av-native-records] > :is(tbody, tfoot) > tr > :is(th, td),
-  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] > :is(tbody, tfoot) > tr > :is(th, td) {
-    display: block !important;
-    position: static;
-    width: auto !important;
-    min-width: 0 !important;
-    padding: 0 !important;
-    border: 0;
-    background: transparent;
-    white-space: normal;
-    text-align: start !important;
-    overflow-wrap: anywhere;
-    line-height: 1.4;
-  }
-  .av-modx-ready table[data-av-native-records] [colspan]:not([colspan="1"]) { grid-column: 1 / -1; }
-  .av-modx-ready table[data-av-native-records] [data-av-column]:not([data-av-column=""])::before,
-  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] [data-av-column]:not([data-av-column=""])::before {
-    content: attr(data-av-column) !important;
-    display: block;
-    color: var(--av-muted);
-    font-size: .75rem;
-    font-weight: 400;
-  }
-  .av-modx-ready #content-wrap table.avgl-bonds-labelled[data-av-native-records] > caption {
-    display: block !important;
-    position: static !important;
-    width: auto !important;
-    height: auto !important;
-    padding: 0 0 .5rem;
-    overflow: visible;
-    clip-path: none;
-    text-align: start;
-    white-space: normal;
-    word-break: normal;
-  }
-  .av-modx-ready #content-wrap table[data-av-native-records] .avgl-bond-value-label { display: none; }
-  .av-modx-ready #content-wrap.av-news-article table[hidden] {
-    display: none !important;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-data-caption {
-    margin: 0 0 .75rem;
-    color: var(--av-muted);
-    font: 500 .8125rem/1.45 var(--av-font);
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-data-caption:empty { display: none; }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-list {
-    display: grid;
-    gap: .625rem;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-card {
-    min-width: 0;
-    padding: .75rem;
-    border: 1px solid var(--av-rule);
-    border-radius: .75rem;
-    background: var(--av-surface);
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-heading {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: .625rem;
-    margin: 0 0 .45rem;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-number {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.625rem;
-    padding: .15rem .45rem;
-    border-radius: .375rem;
-    background: var(--av-yellow-tint);
-    color: var(--av-ink);
-    font: 700 .75rem/1.2 var(--av-font);
-    white-space: nowrap;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-issue {
-    min-width: 0;
-    color: var(--av-ink);
-    font: 700 .875rem/1.35 var(--av-font);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-paper-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    margin-top: .625rem;
-    padding: 0 .625rem;
-    border: 1px solid var(--av-rule);
-    border-radius: .5rem;
-    color: var(--av-ink);
-    font: 650 .8125rem/1.2 var(--av-font);
-    text-decoration: none;
-  }
-  .av-modx-ready #content-wrap.av-news-article a.av-news-coupon-issue:focus-visible {
-    outline: 2px solid var(--av-red);
-    outline-offset: 2px;
-    border-radius: .125rem;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-facts {
-    display: grid;
-    gap: .4rem;
-    margin: 0;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(6.5rem, .9fr);
-    align-items: baseline;
-    gap: .5rem;
-    min-width: 0;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dt {
-    margin: 0;
-    color: var(--av-muted);
-    font: 500 .75rem/1.35 var(--av-font);
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dd {
-    min-width: 0;
-    margin: 0;
-    color: var(--av-ink);
-    font: 650 .8125rem/1.35 var(--av-font);
-    text-align: right;
-    overflow-wrap: anywhere;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dd > span {
-    display: block;
-    margin-top: .05rem;
-    color: var(--av-muted);
-    font-size: .75rem;
-    font-weight: 500;
-  }
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact-secondary dt,
-  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact-secondary dd {
-    font-size: .75rem;
-  }
-}
-
-@media (min-width: 320px) and (max-width: 430px) {
   #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact .av-ca-results {
     display: grid;
     gap: .55rem;
@@ -1331,5 +1246,316 @@
   #leasing-fl-page[data-lf-page="ca"] #calculator-section.av-calc-compact :is(button,input,select,textarea,a):focus-visible {
     outline: 2px solid var(--av-red);
     outline-offset: 2px;
+  }
+  .av-modx-ready :is(.lf-schedule-pop, .lf-schedule-pop-content, .lf-schedule-table-wrap) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .av-modx-ready table[data-av-native-records],
+  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .av-modx-ready table[data-av-native-records] > thead,
+  .av-modx-ready table[data-av-native-records] [data-av-record-header] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .av-modx-ready #content-wrap table[data-av-native-records] [data-av-record-header] :is(th, td) {
+    white-space: normal;
+  }
+  .av-modx-ready table[data-av-native-records] :is(colgroup, col) { display: none; }
+  .av-modx-ready table[data-av-native-records] > :is(tbody, tfoot),
+  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] > :is(tbody, tfoot) {
+    display: grid !important;
+    gap: .5rem;
+  }
+  .av-modx-ready table[data-av-native-records] > :is(tbody, tfoot) > tr:not([data-av-record-header]),
+  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] > :is(tbody, tfoot) > tr {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .5rem .65rem;
+    min-width: 0;
+    padding: .65rem;
+    border-radius: .5rem;
+    background: var(--av-soft);
+  }
+  .av-modx-ready table[data-av-native-records] > :is(tbody, tfoot) > tr > :is(th, td),
+  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] > :is(tbody, tfoot) > tr > :is(th, td) {
+    display: block !important;
+    position: static;
+    width: auto !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border: 0;
+    background: transparent;
+    white-space: normal;
+    text-align: start !important;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+  }
+  .av-modx-ready table[data-av-native-records] [colspan]:not([colspan="1"]) { grid-column: 1 / -1; }
+  .av-modx-ready table[data-av-native-records] [data-av-column]:not([data-av-column=""])::before,
+  .av-modx-ready #leasing-fl-page[data-lf-page] .lf-schedule-modal table[data-av-native-records] [data-av-column]:not([data-av-column=""])::before {
+    content: attr(data-av-column) !important;
+    display: block;
+    color: var(--av-muted);
+    font-size: .75rem;
+    font-weight: 400;
+  }
+  .av-modx-ready #content-wrap table.avgl-bonds-labelled[data-av-native-records] > caption {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 0 .5rem;
+    overflow: visible;
+    clip-path: none;
+    text-align: start;
+    white-space: normal;
+    word-break: normal;
+  }
+  .av-modx-ready #content-wrap table[data-av-native-records] .avgl-bond-value-label { display: none; }
+  .av-modx-ready #content-wrap.av-news-article table[hidden] {
+    display: none !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-data-caption {
+    margin: 0 0 .75rem;
+    color: var(--av-muted);
+    font: 500 .8125rem/1.45 var(--av-font);
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-data-caption:empty { display: none; }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-list {
+    display: grid;
+    gap: .625rem;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-card {
+    min-width: 0;
+    padding: .75rem;
+    border: 1px solid var(--av-rule);
+    border-radius: .75rem;
+    background: var(--av-surface);
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: .625rem;
+    margin: 0 0 .45rem;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-number {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.625rem;
+    padding: .15rem .45rem;
+    border-radius: .375rem;
+    background: var(--av-yellow-tint);
+    color: var(--av-ink);
+    font: 700 .75rem/1.2 var(--av-font);
+    white-space: nowrap;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-issue {
+    min-width: 0;
+    color: var(--av-ink);
+    font: 700 .875rem/1.35 var(--av-font);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-paper-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: .625rem;
+    padding: 0 .625rem;
+    border: 1px solid var(--av-rule);
+    border-radius: .5rem;
+    color: var(--av-ink);
+    font: 650 .8125rem/1.2 var(--av-font);
+    text-decoration: none;
+  }
+  .av-modx-ready #content-wrap.av-news-article a.av-news-coupon-issue:focus-visible {
+    outline: 2px solid var(--av-red);
+    outline-offset: 2px;
+    border-radius: .125rem;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-facts {
+    display: grid;
+    gap: .4rem;
+    margin: 0;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(6.5rem, .9fr);
+    align-items: baseline;
+    gap: .5rem;
+    min-width: 0;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dt {
+    margin: 0;
+    color: var(--av-muted);
+    font: 500 .75rem/1.35 var(--av-font);
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--av-ink);
+    font: 650 .8125rem/1.35 var(--av-font);
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact dd > span {
+    display: block;
+    margin-top: .05rem;
+    color: var(--av-muted);
+    font-size: .75rem;
+    font-weight: 500;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact-secondary dt,
+  .av-modx-ready #content-wrap.av-news-article .av-news-coupon-fact-secondary dd {
+    font-size: .75rem;
+  }
+
+  /* The native calculator already supplies its own mobile heading. */
+  .av-modx-ready #content-wrap:has(#calculator-section.av-calc-compact) > .center_c > h1 {
+    display: none !important;
+  }
+
+  /* Keep printing available without treating it as a separate section. */
+  .av-modx-ready #content-wrap.av-news-archive > .center_c { position: relative; }
+  .av-modx-ready #content-wrap.av-news-archive > .center_c > h1 { padding-right: 5rem; }
+  .av-modx-ready #content-wrap.av-news-archive > .center_c > a.iframe {
+    position: absolute;
+    top: .25rem;
+    right: 0;
+    margin: 0 !important;
+  }
+
+  /* Some CMS articles carry their own inline style sheet. Match their public
+     information card to the mobile news typography without editing its text. */
+  .av-modx-ready #content-wrap.av-news-article .av-public-info {
+    color: var(--av-ink) !important;
+    font: .9375rem/1.55 var(--av-font) !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info p {
+    margin: 0 0 1rem !important;
+    padding: 0 !important;
+    color: inherit !important;
+    font: inherit !important;
+    text-align: start !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__resource {
+    padding: 1rem !important;
+    border: 0 !important;
+    border-radius: .65rem;
+    background: var(--av-soft) !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__label {
+    margin-bottom: .5rem !important;
+    color: var(--av-muted) !important;
+    font: 650 .75rem/1.35 var(--av-font) !important;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__title {
+    margin: 0 0 .5rem !important;
+    padding: 0 !important;
+    color: var(--av-ink) !important;
+    font: 700 1rem/1.35 var(--av-font) !important;
+    text-transform: none !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__publisher,
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__caption,
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__note {
+    color: var(--av-muted) !important;
+    font: .8125rem/1.45 var(--av-font) !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__caption {
+    margin: .65rem 0 0 !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info .av-public-info__note {
+    margin-top: 1rem !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info a.av-public-info__link,
+  .av-modx-ready #content-wrap.av-news-article .av-public-info a.av-public-info__link:visited {
+    display: flex;
+    min-height: 46px;
+    padding: .625rem .875rem !important;
+    border: 0 !important;
+    border-radius: var(--av-control-radius) !important;
+    background: var(--av-red) !important;
+    color: #fff !important;
+    font: 700 .875rem/1.35 var(--av-font) !important;
+    text-decoration: none !important;
+  }
+  .av-modx-ready #content-wrap.av-news-article .av-public-info a.av-public-info__link span {
+    color: inherit !important;
+    font: inherit !important;
+  }
+
+  /* An unavailable legacy sharing widget must not leave an empty grey table. */
+  .av-modx-ready #content-wrap.av-news-article .center_c > table:has(.yashare-auto-init:empty):not(:has(a, button)) {
+    display: none;
+  }
+
+  .av-modx-ready footer.al-footer-ref .al-footer-callback-btn { width: 100%; }
+  .av-modx-ready footer.al-footer-ref #avConsentManageButton {
+    position: static !important;
+    min-height: 44px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: var(--av-muted) !important;
+    box-shadow: none !important;
+    font: 600 .8125rem/1.35 var(--av-font) !important;
+    letter-spacing: 0 !important;
+    text-align: left;
+    text-transform: none !important;
+  }
+
+  /* The existing callback is created with inline desktop styles. */
+  .av-modx-ready #avCallback72Modal > div:first-child {
+    border-radius: var(--av-panel-radius) !important;
+    box-shadow: none !important;
+    padding: 1rem !important;
+  }
+  .av-modx-ready #avCallback72Modal #avCallback72Title {
+    margin: 0 3rem 1rem 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: var(--av-ink) !important;
+    font: 700 var(--av-type-section)/1.3 var(--av-font) !important;
+    text-align: start !important;
+    text-transform: none !important;
+  }
+  .av-modx-ready #avCallback72Modal #avCallback72Close {
+    border-radius: var(--av-control-radius) !important;
+    background: var(--av-soft) !important;
+    color: var(--av-ink) !important;
+    font: 400 1.5rem/1 var(--av-font) !important;
+  }
+  .av-modx-ready #avCallback72Modal #avCallback72Status {
+    color: var(--av-muted);
+    font: .9375rem/1.5 var(--av-font);
+  }
+  .av-modx-ready #avCallback72Modal .av-callback-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 1rem;
+    padding: .625rem 1rem;
+    border-radius: var(--av-control-radius);
+    background: var(--av-red);
+    color: #fff;
+    font: 700 .875rem/1.3 var(--av-font);
+    text-decoration: none;
   }
 }

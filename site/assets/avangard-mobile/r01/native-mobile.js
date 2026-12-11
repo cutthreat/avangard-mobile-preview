@@ -4,39 +4,72 @@
   if (!document.documentElement.classList.contains('av-modx-ready')) return;
   const content = document.getElementById('content-wrap');
   if (!content) return;
-  const assets = new URL('.',document.currentScript.src);
+  const script = document.currentScript;
+  const assets = new URL('.',script.src);
+  const mobile = matchMedia(script.dataset.avModxMobile || 'screen and (min-width: 320px) and (max-width: 430px)');
 
+  function restoreAttribute(node, name, value) {
+    if (value === null) node.removeAttribute(name);
+    else node.setAttribute(name, value);
+  }
+
+  let activeFields = null;
   function prepareFormFields() {
+    if (!mobile.matches) {
+      activeFields?.forEach(restore => restore());
+      activeFields = null;
+      return;
+    }
+    if (activeFields) return;
+    const restore = [];
+    activeFields = restore;
     for (const paragraph of content.querySelectorAll('.feedback > p')) {
       if (!paragraph.textContent.trim() && !paragraph.querySelector('img, video, iframe')) {
         paragraph.classList.add('av-native-empty-copy');
+        restore.push(() => paragraph.classList.remove('av-native-empty-copy'));
       }
     }
     const examples = {
       fbName: ['Александр','given-name'],
       calcLeadName: ['Александр','given-name'],
-      calcLeadPhone: ['+375 (29) 123-45-67','tel'],
-      calcLeadEmail: ['name@example.by','email'],
-      calcLeadComment: ['Например, хочу уточнить условия выкупа'],
       lfScheduleName: ['Александр','given-name'],
       fbCompany: ['ООО «Пример»','organization'],
       fbEmail: ['name@example.by','email'],
       fbPhone: ['+375 (29) 123-45-67','tel'],
       fbText: ['Например, хочу узнать условия лизинга автомобиля'],
+      calcLeadPhone: ['+375 (29) 123-45-67','tel'],
+      calcLeadEmail: ['name@example.by','email'],
+      calcLeadComment: ['Например, хочу уточнить условия выкупа'],
     };
     const names = [];
     for (const [id,[placeholder,autocomplete]] of Object.entries(examples)) {
       const field = content.querySelector('#' + id);
       if (!field) continue;
+      const original = ['placeholder','autocomplete'].map(name => [name,field.getAttribute(name)]);
+      restore.push(() => original.forEach(([name,value]) => restoreAttribute(field,name,value)));
       field.placeholder = placeholder;
       if (autocomplete) field.autocomplete = autocomplete;
       if (autocomplete === 'given-name') names.push(field);
     }
+    for (const [id,label] of [['fbResetBtn','Очистить'],['fbSubmit','Отправить']]) {
+      const button = content.querySelector('#' + id);
+      if (!button) continue;
+      const original = button.value;
+      button.value = label;
+      restore.push(() => { button.value = original; });
+    }
     if (!names.length) return;
-    import(new URL('name-suggestions.js?v=56',assets).href).then(({bindNameSuggestions}) => {
+    import(new URL('name-suggestions.js?v=58',assets).href).then(({bindNameSuggestions}) => {
+      if (activeFields !== restore) return;
       for (const field of names) {
-        field.parentElement.classList.add('page-name-field');
-        bindNameSuggestions(field);
+        const wrapper = field.parentElement;
+        const hadClass = wrapper.classList.contains('page-name-field');
+        wrapper.classList.add('page-name-field');
+        const removeSuggestions = bindNameSuggestions(field);
+        restore.push(() => {
+          removeSuggestions();
+          if (!hadClass) wrapper.classList.remove('page-name-field');
+        });
       }
     }).catch(() => {
       // The original fields remain usable if the suggestion list fails to load.
@@ -54,11 +87,7 @@
     const scenarios = section.querySelector('#lfCalcScenarioWrap');
     const vat = section.querySelector('#lfVatLegalNote');
     if (!price || !term || !currency || !parameters || !type || !scenarios || !vat) return;
-    const resultsMedia = matchMedia('(min-width: 320px) and (max-width: 430px)');
-    const adaptResults = compactCalculatorResults(section, resultsMedia);
-    adaptResults();
-    resultsMedia.addEventListener('change', adaptResults);
-
+    const adaptResults = compactCalculatorResults(section);
 
     const extra = document.createElement('details');
     extra.className = 'av-calc-extra';
@@ -87,7 +116,6 @@
       node.before(marker);
       return {node, marker};
     });
-    const mobile = matchMedia('(max-width: 767px)');
     function update() {
       if (mobile.matches) {
         parameters.before(extra);
@@ -101,6 +129,7 @@
         extra.remove();
         section.classList.remove('av-calc-compact');
       }
+      adaptResults();
     }
     update();
     if (mobile.matches && location.hash === '#calculator-section') {
@@ -109,12 +138,7 @@
     mobile.addEventListener('change', update);
   }
 
-  function restoreAttribute(node, name, value) {
-    if (value === null) node.removeAttribute(name);
-    else node.setAttribute(name, value);
-  }
-
-  function compactCalculatorResults(section, mobile) {
+  function compactCalculatorResults(section) {
     const modes = section.querySelector('.lf-calc-mode-switch');
     const results = section.querySelector('.lf-calc-results-grid');
     const totals = section.querySelector('.lf-calc-totals');
@@ -170,7 +194,11 @@
   }
 
   const newsPath = '/home/company/news/';
-  const sitePath = '/' + location.pathname.slice(new URL(document.baseURI).pathname.length);
+  const baseElement = document.querySelector('base[href]');
+  const baseUrl = baseElement ? new URL(baseElement.getAttribute('href'), location.href) : new URL('/', location.origin);
+  const siteBasePath = baseUrl.origin === location.origin && location.pathname.startsWith(baseUrl.pathname)
+    ? baseUrl.pathname : '/';
+  const sitePath = siteBasePath === '/' ? location.pathname : '/' + location.pathname.slice(siteBasePath.length);
   const inNews = sitePath.startsWith(newsPath);
   const article = inNews && content.matches('.content-news')
     ? content.querySelector(':scope > .center_c') : null;
@@ -183,7 +211,7 @@
     if (archive) return;
 
     const back = document.createElement('a');
-    back.href = new URL(newsPath.slice(1), document.baseURI).href;
+    back.href = siteBasePath + newsPath.slice(1);
     back.className = 'av-news-back';
     back.textContent = 'Все новости';
 
@@ -193,7 +221,6 @@
     const date = firstBlock?.matches('p, time, .news-date, [itemprop="datePublished"]')
       && datePattern.test(firstBlock.textContent.replace(/\s+/g,' ').trim()) ? firstBlock : null;
     const lead = article.querySelector(':scope > .center_c p:not(:empty)');
-    lead?.classList.add('av-news-lead');
     const position = document.createComment('News date position');
     date?.before(position);
     const print = article.querySelector(':scope > a.iframe');
@@ -232,7 +259,8 @@
       const mobileView = buildCouponMobileView(table) || buildTokenMobileView(table);
       panel.append(summary);
       if (mobileView) panel.append(mobileView.caption, mobileView.list);
-      return {table, marker, panel, mobileView: Boolean(mobileView)};
+      return {table, marker, panel, mobileView: Boolean(mobileView),
+        hidden: table.getAttribute('hidden'), ariaHidden: table.getAttribute('aria-hidden')};
     });
 
     const headings = tables.length ? [] : [...article.querySelectorAll('h2')]
@@ -253,6 +281,7 @@
       ? headings.map(node => [node, node.textContent.trim()]) : []);
     const contents = document.createElement('details');
     contents.className = 'av-news-contents';
+    const headingIds = [];
     if (tocEntries.length) {
       const summary = document.createElement('summary');
       summary.textContent = 'Содержание';
@@ -262,7 +291,7 @@
       tocEntries.forEach(([node, title], index) => {
         let id = node.id || `av-news-section-${index + 1}`;
         while (document.getElementById(id) && document.getElementById(id) !== node) id += '-section';
-        node.id = id;
+        headingIds.push({node, id, original: node.getAttribute('id')});
         const link = document.createElement('a');
         const destination = new URL(location.href);
         destination.hash = id;
@@ -276,8 +305,8 @@
       contents.append(summary, nav);
     }
 
-    const mobile = matchMedia('(max-width: 767px)');
     function update() {
+      lead?.classList.toggle('av-news-lead',mobile.matches);
       if (mobile.matches) {
         for (const [original,next] of covers) original.replaceWith(next);
         heading.before(back);
@@ -286,6 +315,7 @@
           heading.before(date);
         }
         if (tocEntries.length) {
+          for (const {node, id} of headingIds) node.id = id;
           const target = sourceToc?.container ?? headings[0];
           target.before(contents);
           sourceToc?.container.classList.add('av-news-desktop-contents');
@@ -304,16 +334,17 @@
         for (const [original,next] of covers) next.replaceWith(original);
         back.remove();
         contents.remove();
+        for (const {node, original} of headingIds) restoreAttribute(node,'id',original);
         sourceToc?.container.classList.remove('av-news-desktop-contents');
         if (print) printPosition.after(print);
         if (date) {
           date.classList.remove('av-news-date');
           position.after(date);
         }
-        for (const {table, marker, panel} of tables) {
+        for (const {table, marker, panel, hidden, ariaHidden} of tables) {
           marker.after(table);
-          table.hidden = false;
-          table.removeAttribute('aria-hidden');
+          restoreAttribute(table,'hidden',hidden);
+          restoreAttribute(table,'aria-hidden',ariaHidden);
           panel.remove();
         }
       }
@@ -513,6 +544,14 @@
     });
   }
 
+  const tableAttributes = new Map();
+  function setTableAttribute(node, name, value) {
+    if (!tableAttributes.has(node)) tableAttributes.set(node,new Map());
+    const attributes = tableAttributes.get(node);
+    if (!attributes.has(name)) attributes.set(name,node.getAttribute(name));
+    node.setAttribute(name,value);
+  }
+
   function addLabels(table) {
     const hasTableHead = Boolean(table.tHead?.rows.length);
     const legacyHeading = !hasTableHead && (table.matches('.avgl-bonds-labelled') ? table.rows[0] : newsTableHeader(table));
@@ -524,18 +563,18 @@
       if (label) headings.push({start, end, label});
     });
     if (headings.reduce((count, item) => Math.max(count, item.end), 0) < 5) return;
-    table.dataset.avNativeRecords = '';
-    if (legacyHeading) legacyHeading.dataset.avRecordHeader = '';
-    if (!table.hasAttribute('role')) table.setAttribute('role', 'table');
+    setTableAttribute(table,'data-av-native-records','');
+    if (legacyHeading) setTableAttribute(legacyHeading,'data-av-record-header','');
+    if (!table.hasAttribute('role')) setTableAttribute(table,'role','table');
     for (const group of [table.tHead, ...table.tBodies, table.tFoot].filter(Boolean)) {
-      if (!group.hasAttribute('role')) group.setAttribute('role', 'rowgroup');
+      if (!group.hasAttribute('role')) setTableAttribute(group,'role','rowgroup');
       for (const row of group.rows) {
-        if (!row.hasAttribute('role')) row.setAttribute('role', 'row');
+        if (!row.hasAttribute('role')) setTableAttribute(row,'role','row');
         for (const cell of row.cells) {
           if (!cell.hasAttribute('role')) {
             const role = headRows.includes(row) ? 'columnheader'
               : cell.tagName === 'TH' ? 'rowheader' : 'cell';
-            cell.setAttribute('role', role);
+            setTableAttribute(cell,'role',role);
           }
         }
       }
@@ -544,13 +583,12 @@
       mapColumns([...body.rows], (cell, start, end) => {
         if (cell.colSpan > 1 || headRows.includes(cell.parentElement)) return;
         const parts = headings.filter(item => item.start < end && item.end > start);
-        cell.dataset.avColumn = [...new Set(parts.map(item => item.label))].join(' / ');
+        setTableAttribute(cell,'data-av-column',[...new Set(parts.map(item => item.label))].join(' / '));
       });
     }
   }
 
   function presentSchedule(table) {
-    if (!matchMedia('(max-width: 767px)').matches) return;
     const head = table.tHead;
     if (!head || head.rows.length !== 2 || head.rows[0].cells.length !== 5
       || head.rows[1].cells.length !== 6) return;
@@ -611,11 +649,50 @@
   }
 
   function updateTables() {
+    if (!mobile.matches) {
+      for (const [node, attributes] of tableAttributes) {
+        for (const [name, value] of attributes) restoreAttribute(node,name,value);
+      }
+      tableAttributes.clear();
+      for (const records of document.querySelectorAll('.av-schedule-records')) {
+        records.previousElementSibling?.classList.remove('av-schedule-table-source');
+        records.remove();
+      }
+      return;
+    }
+    for (const node of tableAttributes.keys()) if (!node.isConnected) tableAttributes.delete(node);
     for (const table of content.querySelectorAll('table')) addLabels(table);
     for (const table of document.querySelectorAll('.lf-schedule-modal table')) {
       if (!content.contains(table)) addLabels(table);
       if (table.matches('.lf-schedule-table-xl')) presentSchedule(table);
     }
+  }
+
+  function prepareCallbackFallback() {
+    function attach() {
+      const dialog = document.getElementById('avCallback72Modal');
+      const status = dialog?.querySelector('#avCallback72Status');
+      if (!status || dialog.dataset.avCallbackFallbackBound) return;
+      dialog.dataset.avCallbackFallbackBound = 'true';
+      const link = document.createElement('a');
+      link.className = 'av-callback-fallback';
+      link.href = siteBasePath + 'home/company/contacts/#FeedBackForm';
+      link.textContent = 'Написать нам';
+      function update() {
+        if (mobile.matches && !status.hidden && /не удалось загрузить форму/iu.test(status.textContent)) {
+          if (!link.isConnected) status.after(link);
+        } else {
+          link.remove();
+        }
+      }
+      const statusObserver = new MutationObserver(update);
+      statusObserver.observe(status, {childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:['hidden']});
+      mobile.addEventListener('change', update);
+      update();
+    }
+    const dialogObserver = new MutationObserver(attach);
+    dialogObserver.observe(document.body, {childList:true});
+    attach();
   }
 
   let queued = false;
@@ -633,9 +710,13 @@
   });
   compactCalculator();
   prepareFormFields();
+  prepareCallbackFallback();
   updateTables();
-  matchMedia('(max-width: 767px)').addEventListener('change', updateTables);
   prepareNews();
+  mobile.addEventListener('change', () => {
+    prepareFormFields();
+    updateTables();
+  });
   observer.observe(content, {childList:true, subtree:true, characterData:true});
   for (const modal of document.querySelectorAll('.lf-schedule-modal')) {
     if (!content.contains(modal)) observer.observe(modal, {childList:true, subtree:true, characterData:true});

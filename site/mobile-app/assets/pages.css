@@ -690,6 +690,9 @@
   margin-top: 10px; color: var(--av-muted); font-size: .8125rem; line-height: 1.42;
 }
 [data-calculator=housing] .page-check { margin-top: 6px; }
+@media (min-width: 320px) and (max-width: 430px) {
+  [data-calculator=housing] .page-check:has(#page-long-term) { display: none; }
+}
 [data-calculator=housing] .page-calc-result { padding: 14px 12px 8px; }
 [data-calculator=housing] .page-calc-result .page-buttons { margin-top: 14px; }
 [data-calculator=housing] .page-payment-modes { margin-block: 10px 12px; }
@@ -761,6 +764,63 @@
   font: 700 var(--av-type-body, .9375rem)/1 var(--av-font, Montserrat, sans-serif);
   font-variant-numeric: tabular-nums;
 }
+
+.page-dealer-directory > p:first-child { margin-top: 8px; }
+.page-dealer-directory .page-search { margin-top: 14px; }
+.route-content .page-dealer-directory .page-search input:focus-visible { outline: none; }
+.route-content .page-dealer-count { margin-block: 12px 8px; font-size: var(--av-type-label, .8125rem); }
+.route-content .page-dealer-empty { padding: 12px; border-radius: 9px; background: var(--av-soft); }
+.page-dealer-list { display: grid; gap: 6px; }
+.page-dealer-list .route-action-row {
+  min-height: 52px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--av-soft);
+}
+.page-dealer-list .route-action-row > .route-icon { width: 18px; height: 18px; }
+.page-dealer-list .route-action-row:hover { background: var(--av-gray-tint, #ebebeb); }
+.page-dealer-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+[data-page="auto-dealer"] #dealer-details { margin-top: 22px; }
+
+.page-category-intro > p { margin-top: 8px; }
+.page-category-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 8px;
+  max-width: 28rem;
+  margin-top: 14px;
+}
+.route-content .page-category-actions .route-button {
+  justify-content: center;
+  min-height: 48px;
+  padding: 7px 6px;
+  line-height: 1.23;
+  text-align: center;
+}
+.page-category-hero {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  aspect-ratio: 2/1;
+  object-fit: contain;
+  margin-top: 14px;
+  border-radius: var(--av-panel-radius, 12px);
+  background: var(--av-soft);
+}
+.page-category-hero--truck { object-fit: cover; }
+.route-content .page-category-objects ul {
+  display: grid;
+  gap: 5px;
+  padding: 10px 14px 10px 30px;
+  border-radius: var(--av-panel-radius, 12px);
+  background: var(--av-soft);
+  font-size: var(--av-type-body, .9375rem);
+  line-height: 1.45;
+}
+.page-category-objects .route-bullets li + li { margin-top: 0; }
+[data-page="catalog-category"] #category-details { margin-top: 16px; }
+[data-page="catalog-category"] #category-details > .route-copy > .route-section { margin-top: 8px; }
 
 .page-car-questions > .route-details {
   border-radius: 9px; background: var(--av-soft);
