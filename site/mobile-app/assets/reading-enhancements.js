@@ -142,7 +142,10 @@
       disclosure.className = 'route-details av-reading-table';
       disclosure.dataset.mobileReading = '';
       const summary = document.createElement('summary');
-      summary.textContent = 'Данные по выпускам';
+      const caption = table.querySelector(':scope > caption')?.textContent.replace(/\s+/g, ' ').trim();
+      summary.textContent = caption
+        ? (caption.length > 80 ? caption.slice(0, 77).replace(/\s+\S*$/, '') + '…' : caption)
+        : 'Данные по выпускам';
       const content = document.createElement('div');
       content.className = 'route-copy';
       const hint = frame.previousElementSibling?.classList.contains('page-scroll-hint') ? frame.previousElementSibling : null;
