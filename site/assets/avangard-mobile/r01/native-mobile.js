@@ -14,6 +14,40 @@
   }
 
   let activeFields = null;
+  let usedCalculation = false;
+  async function fillCalculation(form) {
+    if (!form || usedCalculation) return;
+    const query = new URLSearchParams(location.search);
+    const kind = query.get('calculation');
+    if (!['mini','general','housing','first'].includes(kind)) return;
+    const field = form.querySelector('#fbText');
+    const topic = form.querySelector('select[name="val"]');
+    if (!field || field.value) return;
+    const {parametersFromQuery, calculatorLimits, money} = await import(new URL('lease.js?v=30', assets).href);
+    const data = parametersFromQuery(query);
+    const {currency, audience, mode, term, price, advance, buyoutPercent} = data;
+    if (!mobile.matches || usedCalculation || field.value || !currency || !audience || !mode) return;
+    const limits = calculatorLimits(kind, currency, term > 60);
+    const fields = {price, term, advance};
+    if (buyoutPercent !== undefined || kind === 'mini') fields.buyout = buyoutPercent;
+    for (const [name, value] of Object.entries(fields)) {
+      const [min, max] = limits[name];
+      if (!Number.isInteger(value) || value < min || value > max) return;
+    }
+    usedCalculation = true;
+    if (topic && topic.selectedIndex === 0 &&
+        [...topic.options].some(option => option.value === 'Консультация')) {
+      topic.value = 'Консультация';
+      topic.dispatchEvent(new Event('change', {bubbles:true}));
+    }
+    const lines = ['Расчёт лизинга ' + (audience === 'legal' ? 'для юрлица или ИП' : 'для физлица'),
+      'Стоимость имущества: ' + money(price, currency), 'Аванс: ' + advance + '%', 'Срок: ' + term + ' мес.'];
+    if (buyoutPercent !== undefined) lines.push('Выкуп: ' + buyoutPercent + '%');
+    lines.push(mode === 'diff' ? 'Убывающие платежи' : 'Равные платежи');
+    field.value = lines.join('\n');
+    field.classList.add('av-calculation-message');
+    field.dispatchEvent(new Event('input', {bubbles:true}));
+  }
   function prepareFormFields() {
     if (!mobile.matches) {
       activeFields?.forEach(restore => restore());
@@ -23,6 +57,7 @@
     if (activeFields) return;
     const restore = [];
     activeFields = restore;
+    fillCalculation(content.querySelector('#FeedBackForm')).catch(() => {});
     for (const paragraph of content.querySelectorAll('.feedback > p')) {
       if (!paragraph.textContent.trim() && !paragraph.querySelector('img, video, iframe')) {
         paragraph.classList.add('av-native-empty-copy');
@@ -648,6 +683,31 @@
     table.after(list);
   }
 
+  function presentScheduleTotals(body) {
+    const source = body.querySelector('.lf-schedule-summary');
+    const payments = body.querySelector('.lf-schedule-scroll');
+    if (!source || !payments || body.querySelector('.av-schedule-totals')) return;
+    const fields = source.textContent.trim().split(/\s*[•·]\s*/u)
+      .map(part => /^([^:]+):\s*(.+)$/u.exec(part));
+    if (fields.length < 2 || fields.some(field => !field)) return;
+
+    const totals = document.createElement('details');
+    totals.className = 'av-schedule-totals';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Итоги расчёта';
+    const list = document.createElement('dl');
+    for (const [, label, value] of fields) {
+      const term = document.createElement('dt');
+      const amount = document.createElement('dd');
+      term.textContent = label;
+      amount.textContent = value;
+      list.append(term, amount);
+    }
+    totals.append(summary, list);
+    payments.before(totals);
+    source.classList.add('av-schedule-summary-source');
+  }
+
   function updateTables() {
     if (!mobile.matches) {
       for (const [node, attributes] of tableAttributes) {
@@ -658,6 +718,8 @@
         records.previousElementSibling?.classList.remove('av-schedule-table-source');
         records.remove();
       }
+      for (const totals of document.querySelectorAll('.av-schedule-totals')) totals.remove();
+      for (const source of document.querySelectorAll('.av-schedule-summary-source')) source.classList.remove('av-schedule-summary-source');
       return;
     }
     for (const node of tableAttributes.keys()) if (!node.isConnected) tableAttributes.delete(node);
@@ -666,6 +728,8 @@
       if (!content.contains(table)) addLabels(table);
       if (table.matches('.lf-schedule-table-xl')) presentSchedule(table);
     }
+    const body = document.querySelector('#lfScheduleModalBody');
+    if (body) presentScheduleTotals(body);
   }
 
   function prepareCallbackFallback() {
@@ -720,5 +784,20 @@
   observer.observe(content, {childList:true, subtree:true, characterData:true});
   for (const modal of document.querySelectorAll('.lf-schedule-modal')) {
     if (!content.contains(modal)) observer.observe(modal, {childList:true, subtree:true, characterData:true});
+    modal.addEventListener('keydown', event => {
+      if (!mobile.matches || event.key !== 'Tab' || !modal.classList.contains('open')) return;
+      const controls = [...modal.querySelectorAll('button, summary, select, input, textarea, a[href], [tabindex]')]
+        .filter(node => !node.matches(':disabled,[tabindex="-1"]') && node.getClientRects().length);
+      const first = controls[0];
+      const last = controls[controls.length - 1];
+      if (!first) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
   }
 })();

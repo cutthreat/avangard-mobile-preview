@@ -33,7 +33,17 @@
   }
   .route-content .page-reading h2.av-reading-source-meta a { color: inherit; }
   .route-content .page-reading h2.av-reading-source-meta :is(strong,b) { font-weight: inherit; }
-  .route-content .page-reading .av-reading-jump { scroll-margin-top: 5rem; }
+  .route-content .av-reading-jump { scroll-margin-top: 5rem; }
+  .route-content .page-reading [role="heading"].av-reading-jump {
+    display: block;
+    margin-block: 1.25rem .5rem;
+    font-weight: 700;
+  }
+  .route-content .page-reading [role="heading"].av-reading-jump > p { font-weight: inherit; }
+  .route-content .page-reading .av-reading-jump + hr { display: none; }
+  .route-content :is(.av-reading-directory, .av-reading-continuation) { margin-block: .5rem 1.25rem; }
+  .route-content .av-reading-continuation > summary { min-height: 44px; }
+  .route-content .av-reading-directory > ul { margin-top: .75rem; }
   .route-content .table-frame > table.av-reading-interview,
   .route-content .table-frame > table.av-reading-interview > :is(tbody,thead,tfoot),
   .route-content .table-frame > table.av-reading-interview tr {
@@ -64,7 +74,10 @@
     font-weight: 700;
   }
   .route-content .av-reading-interview .av-reading-interview-question + br { display: none; }
-  .route-content :is(.av-reading-table, .av-reading-contents, .av-reading-video) > summary::after {
+  .route-content .table-frame .av-reading-interview h4.av-reading-interview-question:first-of-type {
+    margin-block: 1.25rem .45rem;
+  }
+  .route-content :is(.av-reading-table, .av-reading-contents, .av-reading-video, .av-reading-directory, .av-reading-continuation) > summary::after {
     content: '';
     width: .45rem;
     height: .45rem;
@@ -73,7 +86,7 @@
     border-width: 0 1px 1px 0;
     transform: translateY(-2px) rotate(45deg);
   }
-  .route-content :is(.av-reading-table, .av-reading-contents, .av-reading-video)[open] > summary::after {
+  .route-content :is(.av-reading-table, .av-reading-contents, .av-reading-video, .av-reading-directory, .av-reading-continuation)[open] > summary::after {
     transform: translateY(2px) rotate(225deg);
   }
   .route-content .av-pos-intro { margin-top: .85rem; }

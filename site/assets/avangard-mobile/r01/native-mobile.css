@@ -1,6 +1,17 @@
 @import url("mobile-type.css?v=56");
 
 @media (min-width: 320px) and (max-width: 430px) and (forced-colors: none) {
+  .av-modx-ready .alfr-social-links a[href*="instagram.com/"] { --av-social-image: url("theme/social-instagram.png"); }
+  .av-modx-ready .alfr-social-links a[href*="facebook.com/"] { --av-social-image: url("theme/social-facebook.png"); }
+  .av-modx-ready .alfr-social-links a[href*="youtube.com/"] { --av-social-image: url("theme/social-youtube.png"); }
+  .av-modx-ready .alfr-social-links a[href*="//t.me/"] { --av-social-image: url("theme/social-telegram.png"); }
+  .av-modx-ready footer.al-footer-ref .alfr-social-links a[aria-label]:is([href*="instagram.com/"],[href*="facebook.com/"],[href*="youtube.com/"],[href*="//t.me/"]):not(:has(img)) {
+    font-size: 0;
+    background-image: var(--av-social-image);
+    background-size: 20px 20px;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
   #leasing-fl-page[data-lf-page="ca"] .av-calc-compact .av-calc-currencies:has(option[value=BYN]:checked),
   .av-modx-ready #miniCalcPanel select#val:has(option[value="2"]:checked) {
     -webkit-appearance: none;
@@ -14,7 +25,11 @@
   .av-modx-ready :is(.av-calc-currencies,#miniCalcPanel select#val) option { color: var(--av-ink); }
 }
 
-@media (max-width: 767px) {
+@media screen and (min-width: 320px) and (max-width: 430px) {
+  .av-modx-ready #FeedBackForm textarea.av-calculation-message {
+    min-height: 9.5em;
+    line-height: 1.45;
+  }
   html.av-modx-ready {
     font-size: 100%;
     --av-yellow: #EDC226;
@@ -204,8 +219,70 @@
   .av-modx-ready #lfScheduleModal .av-schedule-records {
     display: grid;
     gap: 6px;
-    padding: 6px;
+    padding: 0 0 8px;
   }
+  .av-modx-ready #lfScheduleModal #lfScheduleModalBody {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto !important;
+    overscroll-behavior-y: contain;
+    scrollbar-gutter: stable;
+  }
+  .av-modx-ready #lfScheduleModal #lfScheduleModalBody .lf-schedule-scroll {
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0;
+    box-shadow: none;
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-summary-source { display: none !important; }
+  .av-modx-ready #lfScheduleModal .av-schedule-totals {
+    margin: 0 0 12px;
+    border-bottom: 1px solid var(--av-rule);
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-totals summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 4px 10px 4px 0;
+    color: var(--av-ink);
+    font: 650 var(--av-type-body)/1.35 var(--av-font);
+    cursor: pointer;
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-totals summary::-webkit-details-marker { display: none; }
+  .av-modx-ready #lfScheduleModal .av-schedule-totals summary::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border: solid var(--av-muted);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-totals[open] summary::after { transform: rotate(225deg); }
+  .av-modx-ready #lfScheduleModal .av-schedule-totals dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) fit-content(48%);
+    gap: 8px 12px;
+    margin: 0;
+    padding: 4px 0 14px;
+    font: 500 var(--av-type-label)/1.45 var(--av-font);
+    color: var(--av-muted);
+  }
+  .av-modx-ready #lfScheduleModal .av-schedule-totals dd {
+    margin: 0;
+    text-align: end;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    color: var(--av-ink);
+  }
+  .av-modx-ready #lfScheduleModal #lfScheduleSharePanel.is-open {
+    flex: 0 0 auto;
+    max-height: 55dvh;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .av-modx-ready #lfScheduleModal :is(.lf-schedule-modal-head, #lfScheduleSharePanel) { flex-shrink: 0; }
   .av-modx-ready #lfScheduleModal .av-schedule-records details {
     min-width: 0;
     border-radius: var(--av-control-radius);

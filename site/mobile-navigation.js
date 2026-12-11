@@ -1,12 +1,12 @@
 (() => {
   'use strict';
 
-  const mobile = matchMedia('(max-width: 767px)');
   const script = document.currentScript;
   const assetBase = new URL('.', script.src);
   const previewRoot = new URL(document.baseURI).pathname;
   const appPath = path => path?.startsWith(previewRoot) ? '/' + path.slice(previewRoot.length) : path;
   const native = script.hasAttribute('data-av-modx-mobile');
+  const mobile = matchMedia(script.dataset.avModxMobile || 'screen and (min-width: 320px) and (max-width: 430px)');
   const source = document.querySelector('header.al-header');
   const originalMenu = source?.querySelector('#navbar-main');
   const tree = originalMenu?.querySelector('nav');
@@ -201,7 +201,8 @@
   document.body.append(bottom);
 
   // Use the original menu tree so any parent links and their children stay together.
-  menuList.id ||= 'av-menu-items';
+  const originalMenuId = menuList.getAttribute('id');
+  if (!native) menuList.id ||= 'av-menu-items';
   const menuItems = [...menuList.querySelectorAll(':scope > .top-mob')].map(row => {
     const link = row.querySelector(':scope > .top-mob-head > a');
     const group = appPath(link?.pathname)?.match(/^(?:\/mobile)?\/home\/([^/]+)(?:\/|$)/)?.[1];
@@ -219,7 +220,7 @@
   const filterButtons = audiences.map(([label],index) => {
     const filter = el('button','av-menu-filter',label);
     filter.type = 'button';
-    filter.setAttribute('aria-controls',menuList.id);
+    filter.setAttribute('aria-controls',originalMenuId || 'av-menu-items');
     filter.addEventListener('click',() => setMenuFilter(index));
     menuFilters.append(filter);
     return filter;
@@ -255,16 +256,11 @@
   const nativeSearchAction = nativeSearchSubmit?.closest('label');
   const nativeSearchIcon = icon('search');
   const searchRemote = Boolean(nativeSearchPanel && nativeSearchInput);
-  if (searchRemote && nativeSearchRow && nativeSearchAction) {
-    nativeSearchRow.classList.add('av-site-search-field');
-    nativeSearchEntry?.classList.add('av-native-search-entry');
-    nativeSearchAction.classList.add('av-site-search-run','av-native-search-action');
-    nativeSearch.setAttribute('role','search');
-  }
   const nativeSearchAttributes = searchRemote ? [
     [nativeSearchInput,'placeholder'],
     [nativeSearchInput,'enterkeyhint'],
     [nativeSearchSubmit,'aria-label'],
+    [nativeSearch,'role'],
   ].filter(([node]) => node).map(([node,name]) => [node,name,node.getAttribute(name)]) : [];
   const searchMarker = document.createComment('Original site search placement');
   if (searchRemote) nativeSearchPanel.before(searchMarker);
@@ -321,6 +317,10 @@
     if (searchRemote) {
       siteSearch.replaceChildren(nativeSearchPanel);
       if (nativeSearchRow && nativeSearchAction) {
+        nativeSearchRow.classList.add('av-site-search-field');
+        nativeSearchEntry?.classList.add('av-native-search-entry');
+        nativeSearchAction.classList.add('av-site-search-run','av-native-search-action');
+        nativeSearch.setAttribute('role','search');
         nativeSearchAction.append(nativeSearchIcon);
         nativeSearchSubmit.setAttribute('aria-label','Найти');
       }
@@ -342,6 +342,9 @@
   function restoreNativeSearch() {
     if (!searchRemote || !siteSearch.contains(nativeSearchPanel)) return;
     nativeSearchIcon.remove();
+    nativeSearchRow?.classList.remove('av-site-search-field');
+    nativeSearchEntry?.classList.remove('av-native-search-entry');
+    nativeSearchAction?.classList.remove('av-site-search-run','av-native-search-action');
     for (const [node,name,value] of nativeSearchAttributes) {
       if (value === null) node.removeAttribute(name);
       else node.setAttribute(name,value);
@@ -419,13 +422,16 @@
   ].filter(([node]) => node).map(([node,label]) => ({node,label,original:node.textContent}));
   const contactMarker = document.createComment('Original footer contact placement');
   footerContact.before(contactMarker);
+  const callbackMarker = document.createComment('Original footer callback placement');
+  footerCallback.before(callbackMarker);
   const footerContactList = el('div','av-footer-contacts');
   footerContactList.append(...contactMethods.map(method => contactRow(method,'av-footer-contact')));
   const originalContactRows = footerContact.querySelectorAll(':scope > p');
-  originalContactRows.forEach(row => row.classList.add('av-original-contact'));
+  const originalFooterHeading = footerHeading.textContent;
   footerHeading.after(footerContactList);
   function adaptFooter() {
     const callback = footerCallback;
+    originalContactRows.forEach(row => row.classList.toggle('av-original-contact',mobile.matches));
     if (mobile.matches) {
       footerContact.parentElement.prepend(footerContact);
       socialLinks.before(callback);
@@ -433,9 +439,9 @@
       footerHeading.textContent = footerContact.getAttribute('aria-label');
     } else {
       contactMarker.after(footerContact);
-      socialLinks.after(callback);
+      callbackMarker.after(callback);
       if (backToTop) backToTopMarker.after(backToTop);
-      footerHeading.textContent = footerContact.getAttribute('aria-label').toUpperCase();
+      footerHeading.textContent = originalFooterHeading;
     }
     for (const {node,label,original} of footerLabels) node.textContent = mobile.matches ? label : original;
     for (const {heading,links,details} of footerGroups) {
@@ -458,6 +464,8 @@
       searchField.value = '';
       searchField.dispatchEvent(new Event('input'));
       originalMenu.append(tree);
+      if (native && !originalMenuId) menuList.removeAttribute('id');
+      if (native) for (const {row} of menuItems) row.removeAttribute('data-av-menu-filtered');
     }
     document.documentElement.classList.remove('av-sheet-open');
     sheetContent.replaceChildren();
@@ -473,6 +481,7 @@
     lastControl = isMenu ? menuButton : contactsButton;
     lastControl.setAttribute('aria-expanded','true');
     if (isMenu) {
+      menuList.id ||= 'av-menu-items';
       setMenuFilter(0);
       setSearchMode(false);
       menuContent.append(menuFilters,tree,menuSlogan);
@@ -509,7 +518,6 @@
     const textMeasure = el('span','av-text-measure');
     textMeasure.setAttribute('aria-hidden','true');
     document.body.append(textMeasure);
-    root.classList.add('av-mobile-ready');
     if (native) root.classList.add('av-modx-ready');
     function measureBars() {
       if (mobile.matches) {
@@ -519,6 +527,15 @@
       }
     }
     function adjustLayout() {
+      for (const element of [top,bottom,footerContactList,textMeasure]) {
+        element.style.display = mobile.matches ? '' : 'none';
+      }
+      root.classList.toggle('av-mobile-ready', mobile.matches);
+      if (!mobile.matches) {
+        root.classList.remove('av-large-type');
+        root.style.removeProperty('--av-top-height');
+        root.style.removeProperty('--av-bottom-height');
+      }
       adaptPage();
       adaptFooter();
       measureBars();

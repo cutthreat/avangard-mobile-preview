@@ -9,7 +9,7 @@
 .av-phone-top, .av-phone-bottom, .av-sheet, .av-mobile-home, .av-footer-contacts { display: none; }
 .av-icon { display: block; width: 22px; height: 22px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .av-text-measure { position: absolute; width: 1rem; height: 1px; overflow: hidden; visibility: hidden; pointer-events: none; }
-@media (max-width: 767px) {
+@media screen and (min-width: 320px) and (max-width: 430px) {
   .av-framed-preview { scrollbar-width: none; }
   html.av-mobile-ready {
     --av-gutter: clamp(14px,4.1vw,22px);
@@ -362,23 +362,16 @@
   .av-mobile-ready #mainContainer #mycarousel.av-list-view a.wrapper u { padding: 0; color: var(--av-ink); text-decoration: none; font: 600 .9rem/1.32 var(--av-font); overflow-wrap: anywhere; }
   .av-mobile-ready #mainContainer #mycarousel.av-list-view a.wrapper::after { content: '›'; color: var(--av-muted); font: 21px/1 var(--av-font); }
 }
-@media (max-width: 430px) {
+@media screen and (min-width: 320px) and (max-width: 430px) {
   .av-brand-text small { display: none; }
 }
-@media (max-width: 350px) {
+@media screen and (min-width: 320px) and (max-width: 350px) {
   .av-wordmark { gap: 4px; }
   .av-phone-bottom { grid-template-columns: .88fr .78fr 1.18fr 1.16fr; }
   .av-featured-caption { padding-inline: 7px; }
 
 }
-@media (max-width: 319px) {
-  .av-brand-text strong { font-size: clamp(.75rem,4.35vw,.875rem); }
-  .av-home-intro h1 { font-size: clamp(1.3125rem,calc(9vw - .3rem),1.5rem); }
-  .av-featured-caption { grid-template-columns: minmax(0,1fr) 12px; column-gap: 4px; font-size: .8125rem; }
-  .av-featured-caption .av-icon { width: 12px; height: 12px; }
-  .av-destination { font-size: clamp(.65rem,3.95vw,.73rem); }
-}
-@media (max-width: 767px) {
+@media screen and (min-width: 320px) and (max-width: 430px) {
   .av-large-type .av-brand-text small { display: none; }
   .av-large-type .av-brand-text strong { font-size: clamp(.68rem,6.8vw,.84rem); line-height: 1.12; overflow-wrap: anywhere; }
   .av-large-type .av-phone-bottom { grid-template-columns: 1.06fr .94fr; gap: 0; }

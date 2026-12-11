@@ -1,52 +1,134 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>АВАНГАРД ЛИЗИНГ · Мобильные макеты</title><style>
+<title>АВАНГАРД ЛИЗИНГ · Мобильные макеты</title><link rel="icon" href="site/theme/logo-footer.webp" type="image/webp" sizes="320x320"><style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,sans-serif;background:#f5f4f2;color:#242120}
 header{max-width:1160px;margin:auto;padding:20px 16px 12px}h1{margin:0;font-size:clamp(22px,4vw,31px)}
 p{margin:5px 0 16px;color:#57534e}.controls{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 label{display:flex;align-items:center;gap:8px}select,a{font:inherit}select{max-width:100%;min-height:44px;border:1px solid #c9c3bc;border-radius:8px;background:#fff;padding:6px 9px;color:inherit}a{color:#912b1c;text-underline-offset:.18em}
 iframe{display:block;width:min(100%,390px);height:max(510px,calc(100dvh - 160px));margin:0 auto 14px;border:0;outline:1px solid #d8d2cb;border-radius:13px;background:#fff;box-shadow:0 10px 28px #180f0920}
-</style></head><body><header><h1>АВАНГАРД ЛИЗИНГ · Мобильные макеты</h1>
+@media (max-width: 600px) {
+  header { padding: 14px 12px 12px; }
+  .controls { gap: 6px 12px; }
+  .controls label { min-width: 0; max-width: 100%; }
+  .controls label:first-child { flex: 1 0 100%; }
+  #page { flex: 1; min-width: 0; }
+}
+#review-toggle{display:none}
+@media(max-width:600px){
+  body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);background:#fff}
+  header{width:100%;padding:0;max-height:65dvh;overflow-y:auto;background:#fff;border-bottom:1px solid #e3e1df}
+  #review-toggle{font:inherit;color:inherit;width:100%;display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:46px;background:#fff;border:0;cursor:pointer;text-align:left}
+  #review-toggle span:first-child{font-size:13px;color:#625e5a}
+  #review-current{font-size:15px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;flex:1}
+  #review-toggle::after{content:"";width:7px;height:7px;border:solid #625e5a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 4px 0}
+  #review-toggle[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-4px}
+  #review-toggle:focus-visible{outline:2px solid #b73524;outline-offset:-3px}
+  #review-settings{padding:4px 16px 14px}
+  #review-settings h1{font-size:18px}
+  #review-settings p{font-size:13px;margin:4px 0 10px}
+  .controls{gap:6px 12px}
+  .controls label{max-width:100%;min-width:0}
+  .controls label:first-child{flex:1 0 100%}
+  .controls a{display:inline-flex;align-items:center;min-height:44px}
+  #page{flex:1;min-width:0}
+  iframe{height:100%;min-height:0;margin:0 auto;border:0;border-radius:0;box-shadow:none;outline:0}
+}
+</style></head><body><header><button id="review-toggle" type="button" aria-controls="review-settings" aria-expanded="false"><span>Макет</span><strong id="review-current">Главная</strong></button><div id="review-settings"><h1>АВАНГАРД ЛИЗИНГ · Мобильные макеты</h1>
 <p>4 255 страниц из карты сайта · Отправка заявок отключена.</p>
 <div class="controls"><label>Страница <select id="page"><option value="">Главная</option><option value="home/fizlitsa/">Физическим лицам</option><optgroup label="Лизинг"><option value="home/lessees/leasing_objects/">Каталог</option><option value="home/lessees/leasing_objects/car/">Легковые авто</option><option value="home/company/partners_dealers/auto_dealers/">Автодилеры</option><option value="home/fizlitsa/zhilaya-nedvizhimost/">Лизинг жилья</option><option value="home/lessees/ca/">Калькулятор</option><option value="home/lessees/">Юридическим лицам</option><option value="home/lessees/first_deal/">Первая сделка</option><option value="home/aboutleasing/important_info/required_documents/">Документы</option><option value="home/lessees/lease_standards/">Условия лизинга</option><option value="home/aboutleasing/leasing_products/">Виды лизинга</option></optgroup><optgroup label="Предметы лизинга"><option value="home/lessees/leasing_objects/truck/">Грузовые автомобили и полуприцепы</option><option value="home/lessees/leasing_objects/commercial_car/">Коммерческие автомобили</option><option value="home/lessees/leasing_objects/real_estate/">Недвижимость – здания и сооружения</option><option value="home/lessees/leasing_objects/real_commercial_estate/">Лизинг недвижимости для юридических лиц</option><option value="home/lessees/leasing_objects/office_equipment/">Лизинг оборудования для офисов</option><option value="home/lessees/leasing_objects/energy_equipment/">Энергетическое оборудование</option><option value="home/lessees/leasing_objects/290/">Кондиционеры и системы вентиляции</option><option value="home/lessees/leasing_objects/shacman-x6000-v-leasing/">Shacman x6000 в лизинг</option></optgroup><optgroup label="Инвесторам"><option value="home/investors/">Инвесторам</option><option value="home/investors/bonds/">Облигации</option><option value="home/investors/avangard_financials/financials_2026/">Отчётность 2026</option></optgroup><optgroup label="Компания"><option value="home/company/contacts/">Контакты</option><option value="home/company/requisits/">Реквизиты</option><option value="home/company/news/">Архив новостей</option><option value="home/company/news/03-12-2026-cupon.html">Купонный доход за ноябрь</option><option value="home/company/news/03-11-2026-cupon.html">Купонный доход за октябрь</option><option value="home/company/news/10_10_2026_tokens/">Новости о токенах</option><option value="home/company/news/dengi-est-stavki-padayut-kuda-biznesu-vlozhit-svobodnye-sredstva-v-2026-godu/">Статья в свободной форме</option><option value="home/company/news/profilaktika-ekstremizma/">Короткое сообщение</option></optgroup></select></label>
 <label>Ширина <select id="width"><option>319</option><option>320</option><option>375</option><option selected>390</option><option>430</option><option>431</option><option>768</option><option>1080</option></select></label>
-<a id="standalone" href="site/" target="_blank" rel="noopener">Открыть отдельно</a><a id="all-pages" href="site/sitemap/">Все страницы</a></div></header>
-<iframe title="Предпросмотр сайта" allow="clipboard-write 'self'" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" src="site/?v=mobile-audit-20261211k"></iframe>
+<a id="standalone" href="site/" target="_blank" rel="noopener">Открыть отдельно</a><a id="all-pages" href="site/sitemap/">Все страницы</a></div></div></header>
+<iframe title="Предпросмотр сайта" allow="clipboard-write 'self'" sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" data-version="final-mobile-1212"></iframe>
 <script>
-const page=document.querySelector('#page'), width=document.querySelector('#width'), frame=document.querySelector('iframe'), standalone=document.querySelector('#standalone');
-document.querySelector("#all-pages").addEventListener("click",event=>{event.preventDefault(); frame.src=event.currentTarget.href; standalone.href=event.currentTarget.href;});
-const root=new URL('site/', location.href);
-const currencyPreviews = new Set([
-  'home/lessees/','home/lessees/ca/','home/fizlitsa/zhilaya-nedvizhimost/',
-  'home/lessees/leasing_objects/zhilaya-nedvizhimost/',
-]);
-function selectPage(){
-  const url=new URL(page.value||'./',root);
-  url.searchParams.set('v',page.value==='home/lessees/ca/'?'mobile-audit-20261211k':currencyPreviews.has(page.value)?'mobile-audit-20261211k':'mobile-audit-20261211k');
-  if(page.value==='home/lessees/ca/')url.hash='calculator-section';
-  standalone.href=url; frame.src=url;
+const page = document.getElementById('page');
+const width = document.getElementById('width');
+const frame = document.querySelector('iframe');
+const standalone = document.getElementById('standalone');
+const toggle = document.getElementById('review-toggle');
+const settings = document.getElementById('review-settings');
+const current = document.getElementById('review-current');
+const compact = matchMedia('(max-width: 600px)');
+const root = new URL('site/', location.href);
+const address = new URL(location.href);
+const version = frame.dataset.version;
+const automatic = new Option('По экрану', 'auto');
+width.add(automatic, 0);
+const measured = document.createElement('small');
+width.parentElement.after(measured);
+let explicitWidth = address.searchParams.get('width');
+if (!explicitWidth || explicitWidth === 'auto' || ![...width.options].some(option => option.value === explicitWidth)) explicitWidth = null;
+let open = false;
+
+function updateToolbar() {
+  settings.hidden = compact.matches && !open;
+  toggle.setAttribute('aria-expanded', String(!settings.hidden));
 }
-page.addEventListener('change',selectPage);
-width.addEventListener('change',()=>{frame.style.width='min(100%, '+width.value+'px)';});
-frame.addEventListener('load',()=>{
-  const url=new URL(frame.contentWindow.location.href);
-  const path=url.pathname.slice(root.pathname.length);
-  let option=[...page.options].find(o=>o.value===path);
-  const title=frame.contentDocument?.querySelector('h1')?.textContent.trim()||path;
-  if(!option){ option=new Option(title,path); page.add(option); }
-  else if(option.dataset.pendingTitle){ option.textContent=title; delete option.dataset.pendingTitle; }
-  page.value=path; standalone.href=url;
+function updateWidth() {
+  automatic.hidden = !compact.matches;
+  const value = explicitWidth || (compact.matches ? '430' : '390');
+  width.value = explicitWidth || (compact.matches ? 'auto' : '390');
+  frame.style.width = 'min(100%, '+value+'px)';
+}
+function measuredWidth() {
+  const actual = frame.clientWidth;
+  automatic.text = 'По экрану (' + Math.min(430, document.documentElement.clientWidth) + ' px)';
+  measured.hidden = !explicitWidth || actual >= Number(explicitWidth);
+  measured.textContent = measured.hidden ? '' : 'На экране ' + actual + ' px';
+}
+function titleAndAddress() {
+  let url, doc;
+  try { url = new URL(frame.contentWindow.location.href); doc = frame.contentDocument; }
+  catch { return; }
+  if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) return;
+  const path = url.pathname.slice(root.pathname.length);
+  let option = [...page.options].find(item => item.value === path);
+  if (!option) { option = new Option(doc.querySelector('h1')?.textContent.trim() || path, path); page.add(option); }
+  page.value = path;
+  current.textContent = option.text;
+  standalone.href = url.href;
+  const link = new URL(location.href);
+  const params = new URLSearchParams(url.search);
+  params.delete('v');
+  const search = params.toString();
+  if (path || search) link.searchParams.set('page', path + (search ? '?'+search : ''));
+  else link.searchParams.delete('page');
+  if (explicitWidth) link.searchParams.set('width',explicitWidth);
+  else link.searchParams.delete('width');
+  link.hash = url.hash;
+  if (link.href !== location.href) history.replaceState(null,'',link);
+}
+function show(target, anchor) {
+  let url;
+  try { url = new URL(target || './',root); } catch { url = new URL(root); }
+  if (url.origin !== root.origin || !url.pathname.startsWith(root.pathname)) url = new URL(root);
+  const option = [...page.options].find(item => item.value === url.pathname.slice(root.pathname.length));
+  current.textContent = option ? option.text : 'Открываем страницу…';
+  if (url.pathname.endsWith('/home/lessees/ca/') && !anchor) anchor = '#calculator-section';
+  url.hash = anchor;
+  url.searchParams.set('v',version);
+  standalone.href = url;
+  frame.src = url;
+}
+toggle.addEventListener('click',()=>{ open = !open; updateToolbar(); });
+document.querySelector('header').addEventListener('keydown',event=>{
+  if (event.key==='Escape' && compact.matches && open) {open=false; updateToolbar();toggle.focus();}
 });
-const initialPage=new URL(location.href).searchParams.get('page');
-if(initialPage){
-  const target=new URL(initialPage,root);
-  if(target.origin===root.origin && target.pathname.startsWith(root.pathname) && !target.search && !target.hash){
-    const path=target.pathname.slice(root.pathname.length);
-    if(![...page.options].some(option=>option.value===path)){
-      const option=new Option('Открытая страница',path); option.dataset.pendingTitle='true'; page.add(option);
-    }
-    page.value=path;
-    selectPage();
-  }
-}
+page.addEventListener('change',()=>{
+  current.textContent = page.selectedOptions[0].text;
+  show(page.value,'');
+  if (compact.matches) {open=false;updateToolbar();toggle.focus();}
+});
+width.addEventListener('change',()=>{explicitWidth=width.value==='auto'?null:width.value;updateWidth();measuredWidth();titleAndAddress();});
+document.getElementById('all-pages')?.addEventListener('click',event=>{
+  if (event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+  event.preventDefault();show('sitemap/','');
+  if (compact.matches) {open=false;updateToolbar();toggle.focus();}
+});
+frame.addEventListener('load',()=>{
+  titleAndAddress();
+  try { if (frame.contentWindow.location.origin===root.origin) frame.contentWindow.addEventListener('hashchange', titleAndAddress); } catch {}
+});
+compact.addEventListener('change',()=>{updateWidth();updateToolbar();});
+new ResizeObserver(measuredWidth).observe(frame);
+updateWidth();updateToolbar();show(address.searchParams.get('page'),address.hash);
 </script></body></html>

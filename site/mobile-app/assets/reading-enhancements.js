@@ -198,8 +198,14 @@
       const rows = [...table.rows];
       if (rows.length < 2 || table.querySelector('th, caption, form, input, textarea, select, table') ||
           table.textContent.trim().length < 1200 || table.querySelectorAll('p').length < 4) continue;
-      if (rows.some(row => [...row.cells].filter(cell => cell.textContent.trim().length >= 80).length > 1)) continue;
-      const questions = [...table.querySelectorAll('strong,b')].filter(node => {
+      // This specific magazine spread pairs running text with photo credits
+      // in a second cell. Its section headings and photographs distinguish it
+      // from the financial tables in other news items.
+      const magazine = location.pathname.endsWith('/home/company/news/kak_sohranit_privychnyj_uroven-zhizni_na_pensii/') &&
+        table.querySelectorAll('h4').length >= 5 && !!table.querySelector('img');
+      if (!magazine && rows.some(row => [...row.cells].filter(cell => cell.textContent.trim().length >= 80).length > 1)) continue;
+      const questions = magazine ? [...table.querySelectorAll('h4')].filter(node => labelOf(node).length >= 4) :
+        [...table.querySelectorAll('strong,b')].filter(node => {
         const text = node.textContent.replace(/\s+/g, ' ').trim();
         return !node.parentElement.closest('strong,b') && text.length >= 15 && text.length <= 300 && text.endsWith('?');
       });
@@ -222,9 +228,9 @@
       const details = document.createElement('details');
       details.className = 'route-details page-reading-index av-reading-contents';
       const summary = document.createElement('summary');
-      summary.textContent = 'Вопросы интервью';
+      summary.textContent = magazine ? 'Содержание статьи' : 'Вопросы интервью';
       const nav = document.createElement('nav');
-      nav.setAttribute('aria-label', 'Вопросы интервью');
+      nav.setAttribute('aria-label', summary.textContent);
       const list = document.createElement('ul');
       const generated = [];
       questions.forEach((question, index) => {
@@ -260,14 +266,49 @@
     }
   }
 
-  function prepareNewsContents(article) {
+  function labelOf(node) {
+    return node.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function prepareArticleContents(article) {
     if (article.textContent.trim().length < 1800 || article.querySelector('.page-reading-index')) return;
-    let headings = [...article.querySelectorAll('h2,h3')].filter(heading => {
-      const text = heading.textContent.replace(/\s+/g, ' ').trim();
+    const bond = location.pathname.includes('/home/investors/bonds/issue');
+    const suitable = heading => {
+      const text = labelOf(heading);
+      if (bond) return text.length >= 7 && text.length <= 150 && !heading.classList.contains('av-reading-bond-original');
       return text.length >= 10 && text.length <= 150 && !heading.classList.contains('av-reading-source-meta') && !heading.closest('table, nav, details');
-    });
+    };
+    let headings = [...article.querySelectorAll(bond ? 'h2' : 'h2,h3')].filter(suitable);
+    if (!bond && headings.length < 2) headings = [...article.querySelectorAll('h2,h3,h4')].filter(suitable);
+    let title = bond ? 'Разделы выпуска' : 'Содержание';
+    const pointLabels = new Map();
+    if (location.pathname.endsWith('/home/aboutleasing/250/ukaz-465/')) {
+      for (const item of article.querySelectorAll(':scope > p')) {
+        const number = /^(\d+(?:\.\d+)?)\.\s+/u.exec(labelOf(item))?.[1];
+        if (number) pointLabels.set(item, (number.includes('.') ? 'Подпункт ' : 'Пункт ') + number);
+      }
+      if (pointLabels.size >= 3) {
+        headings = [...pointLabels.keys()];
+        title = 'Пункты указа';
+      }
+    }
+    if (!bond && headings.length < 2) {
+      const blocks = [...article.children].filter(node => node.matches('p, div') && !node.querySelector('a, li, table, details'));
+      const questions = blocks.filter(node => /^[–—-]\s*[^?]{8,220}\?$/u.test(labelOf(node)) ||
+        (node.nextElementSibling?.tagName === 'HR' && /^[–—-]\s*.{8,220}$/u.test(labelOf(node))));
+      const upper = blocks.filter(node => {
+        const text = labelOf(node);
+        return text.length >= 12 && text.length <= 110 && /[А-ЯЁ]{3}/u.test(text) && text === text.toUpperCase();
+      });
+      if (questions.length >= 3) {
+        headings = questions;
+        title = 'Вопросы интервью';
+      } else if (upper.length >= 3) {
+        headings = upper;
+      }
+    }
     // Older articles sometimes use standalone bold text instead of section headings.
-    if (headings.length < 2 && article.textContent.trim().length >= 4000) {
+    if (!bond && headings.length < 2 && article.textContent.trim().length >= 4000) {
       headings = [...article.querySelectorAll('strong,b')].filter(node => {
         const text = node.textContent.replace(/\s+/g, ' ').trim();
         const block = node.closest('p,div,section');
@@ -283,13 +324,19 @@
     details.className = 'route-details page-reading-index av-reading-contents';
     details.dataset.mobileReading = '';
     const summary = document.createElement('summary');
-    summary.textContent = 'Содержание';
+    summary.textContent = title;
     const nav = document.createElement('nav');
-    nav.setAttribute('aria-label', 'Содержание статьи');
+    nav.setAttribute('aria-label', title === 'Содержание' ? 'Содержание статьи' : title);
     const list = document.createElement('ul');
     const generated = [];
+    const promoted = [];
     headings.forEach((heading, index) => {
       heading.classList.add('av-reading-jump');
+      if (!pointLabels.has(heading) && !/^H[1-6]$/.test(heading.tagName) && !heading.hasAttribute('role') && !heading.hasAttribute('aria-level')) {
+        heading.setAttribute('role', 'heading');
+        heading.setAttribute('aria-level', '2');
+        promoted.push(heading);
+      }
       if (!heading.id) {
         let id = 'av-reading-section-' + (index + 1);
         while (document.getElementById(id)) id += '-a';
@@ -300,18 +347,130 @@
       const target = new URL(location.href);
       target.hash = heading.id;
       link.href = target.href;
-      link.textContent = heading.textContent.replace(/\s+/g, ' ').trim();
+      link.textContent = pointLabels.get(heading) || labelOf(heading);
       const item = document.createElement('li');
       item.append(link);
       list.append(item);
     });
     nav.append(list);
     details.append(summary, nav);
-    article.insertBefore(details, article.children[1] || null);
+    // A contents control must precede its first destination, including a section
+    // which starts at the first paragraph of a policy or a table of terms.
+    const first = article.firstElementChild;
+    if (!bond && first && !headings.some(heading => first.contains(heading)) && labelOf(first).length < 550) {
+      first.after(details);
+    } else {
+      article.prepend(details);
+    }
     cleanups.push(() => {
       details.remove();
       headings.forEach(heading => heading.classList.remove('av-reading-jump'));
+      promoted.forEach(heading => {
+        heading.removeAttribute('role');
+        heading.removeAttribute('aria-level');
+      });
       generated.forEach(([heading, id]) => { if (heading.id === id) heading.removeAttribute('id'); });
+    });
+  }
+
+  function prepareClientDirectory(article) {
+    if (!location.pathname.endsWith('/home/company/clients/')) return;
+    const list = article.querySelector(':scope > ul');
+    if (!list || list.children.length < 12 || [...list.children].some(item => item.tagName !== 'LI')) return;
+    const remainder = [...list.children].slice(5);
+    const details = document.createElement('details');
+    details.className = 'route-details av-reading-directory';
+    const summary = document.createElement('summary');
+    const caption = () => { summary.textContent = details.open ? 'Свернуть список' : 'Ещё клиентов: ' + remainder.length; };
+    caption();
+    details.addEventListener('toggle', caption);
+    const rest = document.createElement('ul');
+    rest.append(...remainder);
+    details.append(summary, rest);
+    list.after(details);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && rest.contains(target)) details.open = true;
+    cleanups.push(() => {
+      list.append(...rest.children);
+      details.remove();
+    });
+  }
+
+  function prepareEditorialParagraphs(article) {
+    // Break dense archive prose at whole sentences. Keep quotations, links,
+    // definitions, figures in tables and other rich markup in their original nodes.
+    if (!globalThis.Intl?.Segmenter || !/\/home\/(?:company\/news|aboutleasing\/important_info)\//.test(location.pathname)) return;
+    let segmenter;
+    for (const paragraph of article.querySelectorAll('p')) {
+      if (paragraph.textContent.length < 720 || paragraph.closest('table, details, li, blockquote') ||
+          paragraph.hasAttributes() || paragraph.children.length || paragraph.childNodes.length !== 1) continue;
+      segmenter ||= new Intl.Segmenter('ru', { granularity: 'sentence' });
+      const chunks = [];
+      let chunk = '';
+      for (const {segment} of segmenter.segment(paragraph.textContent)) {
+        if (chunk.length >= 260 && chunk.length + segment.length > 480) {
+          chunks.push(chunk);
+          chunk = '';
+        }
+        chunk += segment;
+      }
+      if (chunk) chunks.push(chunk);
+      if (chunks.length < 2) continue;
+      const parts = chunks.map(text => {
+        const part = document.createElement('p');
+        part.textContent = text;
+        return part;
+      });
+      paragraph.replaceWith(...parts);
+      cleanups.push(() => {
+        parts[0].replaceWith(paragraph);
+        parts.slice(1).forEach(part => part.remove());
+      });
+    }
+  }
+
+  function prepareArchiveContinuation(article) {
+    if (!/\/home\/(?:company\/news|aboutleasing\/important_info)\//.test(location.pathname) ||
+        article.textContent.trim().length < 4000 || article.querySelector(
+          'details, .page-reading-index, table, form, input, button, iframe, video, .route-button'
+        ) || /предупреждение о рисках|будьте внимательны|могут привести к полной потере/iu.test(article.textContent)) return;
+    // Older CMS entries can wrap the entire story in one or two unstyled divs.
+    // Choose the prose container only if it owns the bulk of the article.
+    const size = labelOf(article).length;
+    const body = [article, ...article.querySelectorAll('div:not([class])')].find(node =>
+      node.children.length >= 5 && node.querySelectorAll(':scope > p').length >= 3 && labelOf(node).length >= .65 * size);
+    if (!body) return;
+    const blocks = [...body.children];
+    let length = 0;
+    const end = blocks.findIndex(block => {
+      length += labelOf(block).length;
+      return length >= 380;
+    });
+    if (end < 0 || end >= blocks.length - 3 || length > 1100) return;
+    const details = document.createElement('details');
+    details.className = 'route-details av-reading-continuation';
+    const summary = document.createElement('summary');
+    const caption = () => { summary.textContent = details.open ? 'Свернуть полный текст' : 'Читать статью полностью'; };
+    caption();
+    details.append(summary);
+    while (blocks[end].nextSibling) details.append(blocks[end].nextSibling);
+    body.append(details);
+    details.addEventListener('toggle', caption);
+    const revealFragment = () => {
+      let id;
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+      const target = id && document.getElementById(id);
+      if (target && details.contains(target)) {
+        details.open = true;
+        target.scrollIntoView();
+      }
+    };
+    revealFragment();
+    window.addEventListener('hashchange', revealFragment);
+    cleanups.push(() => {
+      window.removeEventListener('hashchange', revealFragment);
+      summary.remove();
+      details.replaceWith(...details.childNodes);
     });
   }
 
@@ -322,14 +481,17 @@
     hideEmptyTableParagraphs();
     compactOfferDetails();
     preparePosPage();
-    if (location.pathname.includes('/home/company/news/')) {
-      for (const article of document.querySelectorAll('article.page-reading')) {
+    for (const article of document.querySelectorAll('article.page-reading, body[data-page="issue"] .route-content > .page-copy')) {
+      if (location.pathname.includes('/home/company/news/')) {
         prepareNewsMetadata(article);
         prepareNewsTables(article);
         prepareVideoContents(article);
         prepareInterviewTables(article);
-        prepareNewsContents(article);
       }
+      prepareClientDirectory(article);
+      prepareEditorialParagraphs(article);
+      prepareArticleContents(article);
+      prepareArchiveContinuation(article);
     }
   }
 

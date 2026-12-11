@@ -6,9 +6,7 @@
   const previewRoot = new URL(document.baseURI).pathname;
   const appPath = path => path?.startsWith(previewRoot) ? '/' + path.slice(previewRoot.length) : path;
   const native = script.hasAttribute('data-av-modx-mobile');
-  const mobile = matchMedia(script.dataset.avModxMobile || (native
-    ? 'screen and (min-width: 320px) and (max-width: 430px)'
-    : '(max-width: 767px)'));
+  const mobile = matchMedia(script.dataset.avModxMobile || 'screen and (min-width: 320px) and (max-width: 430px)');
   const source = document.querySelector('header.al-header');
   const originalMenu = source?.querySelector('#navbar-main');
   const tree = originalMenu?.querySelector('nav');
@@ -520,7 +518,6 @@
     const textMeasure = el('span','av-text-measure');
     textMeasure.setAttribute('aria-hidden','true');
     document.body.append(textMeasure);
-    root.classList.add('av-mobile-ready');
     if (native) root.classList.add('av-modx-ready');
     function measureBars() {
       if (mobile.matches) {
@@ -530,16 +527,14 @@
       }
     }
     function adjustLayout() {
-      if (native) {
-        for (const element of [top,bottom,footerContactList,textMeasure]) {
-          element.style.display = mobile.matches ? '' : 'none';
-        }
-        root.classList.toggle('av-mobile-ready', mobile.matches);
-        if (!mobile.matches) {
-          root.classList.remove('av-large-type');
-          root.style.removeProperty('--av-top-height');
-          root.style.removeProperty('--av-bottom-height');
-        }
+      for (const element of [top,bottom,footerContactList,textMeasure]) {
+        element.style.display = mobile.matches ? '' : 'none';
+      }
+      root.classList.toggle('av-mobile-ready', mobile.matches);
+      if (!mobile.matches) {
+        root.classList.remove('av-large-type');
+        root.style.removeProperty('--av-top-height');
+        root.style.removeProperty('--av-bottom-height');
       }
       adaptPage();
       adaptFooter();
