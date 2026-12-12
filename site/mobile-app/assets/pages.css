@@ -1178,3 +1178,9 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Preserve the original paragraph flow outside the mobile reading range. */
+.av-reading-break { display: none; }
+@media screen and (min-width: 320px) and (max-width: 430px) {
+  .av-reading-break { display: initial; }
+}
