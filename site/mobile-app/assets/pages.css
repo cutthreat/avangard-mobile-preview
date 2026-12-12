@@ -1228,3 +1228,31 @@
     scroll-margin-block-start: 76px;
   }
 }
+
+@media screen and (min-width: 320px) and (max-width: 430px) {
+  main .av-partner-brand {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 0 12px;
+    align-items: center;
+    margin-block: 16px;
+  }
+
+  main .av-partner-brand > img {
+    inline-size: 64px;
+    block-size: 44px;
+    object-fit: contain;
+    margin: 0;
+  }
+
+  main .av-partner-brand > .av-partner-brand-title {
+    font: 700 1rem/1.4 var(--av-font,inherit);
+    margin: 0;
+    scroll-margin-block-start: 76px;
+  }
+
+  main .av-partner-brand > :not(img,.av-partner-brand-title) {
+    grid-column: 1 / -1;
+    margin-block-start: 6px;
+  }
+}
