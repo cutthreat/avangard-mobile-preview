@@ -1184,3 +1184,47 @@
 @media screen and (min-width: 320px) and (max-width: 430px) {
   .av-reading-break { display: initial; }
 }
+.av-media-fallback { display: none; }
+@media screen and (min-width: 320px) and (max-width: 430px) {
+  img.av-media-failed { display: none !important; }
+  .av-media-fallback {
+    display: grid;
+    place-items: center;
+    inline-size: min(100%, var(--av-media-width, 100%));
+    min-block-size: 44px;
+    aspect-ratio: var(--av-media-ratio, auto);
+    padding: 8px;
+    border-radius: 8px;
+    background: #f4f4f4;
+    color: #555;
+    font-size: .8125rem;
+    line-height: 1.35;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .page-forum-speakers > li > .av-media-fallback {
+    inline-size: 100%;
+    min-block-size: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    font-size: 0;
+  }
+}
+
+@media screen and (min-width: 320px) and (max-width: 430px) {
+  main .page-legal-reading > p {
+    line-height: 1.6;
+    margin-block: 0 1em;
+    text-wrap: pretty;
+  }
+
+  main .page-legal-clause {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  main .page-legal-reading > :is(h2, h3) {
+    margin-block-start: 1.75em;
+    scroll-margin-block-start: 76px;
+  }
+}

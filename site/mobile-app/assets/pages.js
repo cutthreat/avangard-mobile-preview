@@ -1,6 +1,31 @@
 (() => {
   'use strict';
 
+  for (const image of document.querySelectorAll('main img, #content-wrap img')) {
+    if (!/^https?:\/\//.test(image.src) || image.src.startsWith(location.origin + '/')) continue;
+
+    function showMediaFallback() {
+      if (image.classList.contains('av-media-failed')) return;
+      const fallback = document.createElement('span');
+      fallback.className = 'av-media-fallback';
+      fallback.textContent = image.alt.trim() || 'Изображение недоступно';
+      if (!image.alt && image.closest('.page-forum-speakers')) {
+        fallback.setAttribute('aria-hidden', 'true');
+      }
+      const width = Number(image.getAttribute('width'));
+      const height = Number(image.getAttribute('height'));
+      if (width > 0 && height > 0) {
+        fallback.style.setProperty('--av-media-width', width + 'px');
+        fallback.style.setProperty('--av-media-ratio', width + ' / ' + height);
+      }
+      image.classList.add('av-media-failed');
+      (image.closest('picture') || image).after(fallback);
+    }
+
+    image.addEventListener('error', showMediaFallback);
+    if (image.complete && !image.naturalWidth) showMediaFallback();
+  }
+
   const active = [...document.querySelectorAll('.av-destination')].find(link => link.pathname === location.pathname);
   if (active) active.setAttribute('aria-current', 'page');
 
