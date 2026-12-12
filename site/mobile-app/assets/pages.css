@@ -1144,3 +1144,37 @@
 .page-payment-record-key small { display: block; margin-top: 2px; color: var(--av-muted); font-size: .75rem; }
 .page-payment-record .page-small-facts { margin: 1px 8px 10px !important; }
 [data-calculator=first] .page-lease-schedule th:nth-child(n+2) { font-size: .72rem; }
+
+@media screen and (min-width: 320px) and (max-width: 430px) {
+  main .page-forum-speakers {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    margin: 12px 0 24px;
+    padding: 0;
+  }
+
+  main .page-forum-speakers > li {
+    display: grid;
+    grid-template-columns: 3.25rem minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    margin: 0;
+    padding: 12px;
+    background: #f5f5f5;
+    border-radius: 10px;
+  }
+
+  main .page-forum-speakers > li > img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    margin: 0;
+    border-radius: 6px;
+  }
+
+  main .page-forum-speakers > li > :only-child {
+    grid-column: 1 / -1;
+  }
+}
