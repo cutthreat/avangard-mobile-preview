@@ -20,15 +20,52 @@ const attachedForm = apply.hash === '#contact';
 const destination = new URL(apply.href);
 const today = new Date();
 const mobileTerm = matchMedia('(min-width: 320px) and (max-width: 430px)');
+const currencySigns = {BYN:'Бр', USD:'$', EUR:'€', RUB:'₽'};
+const currencyNames = {BYN:'Белорусский рубль', USD:'Доллар США', EUR:'Евро', RUB:'Российский рубль'};
+const currencyOptions = [...fields.currency?.options || []].map(option =>
+  [option,option.textContent,option.getAttribute('aria-label')]);
 let quote = null;
 let mode = 'annuity';
 let attached = false;
 let exampleRate;
 
 const select = selector => calculator.querySelector(selector);
+function showAmount(node, value) {
+  if (!mobileTerm.matches) {
+    node.textContent = value;
+    return;
+  }
+  const tokens = value.split(/\b(BYN|USD|EUR|RUB)\b/u);
+  const parts = tokens.map((part,index) => {
+    if (index % 2 === 0) return part;
+    if (part !== 'BYN') return currencySigns[part];
+    const sign = document.createElement('img');
+    sign.src = new URL('../../theme/belarusian-ruble.svg',import.meta.url).href;
+    sign.alt = currencyNames.BYN;
+    sign.className = 'page-currency-glyph';
+    return sign;
+  });
+  node.replaceChildren(...parts);
+}
 function put(selector, content) {
   const node = select(selector);
-  if (node) node.textContent = content;
+  if (node) showAmount(node, content);
+}
+
+function refreshCurrencyOptions() {
+  for (const [option,label,aria] of currencyOptions) {
+    option.textContent = mobileTerm.matches ? currencySigns[option.value] || label : label;
+    if (mobileTerm.matches && currencyNames[option.value]) option.setAttribute('aria-label',currencyNames[option.value]);
+    else if (aria === null) option.removeAttribute('aria-label');
+    else option.setAttribute('aria-label',aria);
+  }
+}
+
+function showQuote(data) {
+  renderQuote(quoteCard,data,'#calculator-section');
+  for (const node of quoteCard?.querySelectorAll('[data-quote-payment], [data-quote-facts]') || []) {
+    showAmount(node,node.textContent);
+  }
 }
 function integer(input) {
   const digits = (input?.value || '').replace(/\s/g, '');
@@ -85,8 +122,8 @@ function writeSchedule(target, data) {
   }
   target.querySelector('[data-schedule]').replaceChildren(rows);
   target.querySelector('[data-schedule-buyout]').textContent = number(data.buyout, 2);
-  target.querySelector('[data-schedule-total]').textContent =
-    'Всего с авансом и выкупом · ' + number(data.total, 2) + ' ' + data.currency;
+  showAmount(target.querySelector('[data-schedule-total]'),
+    'Всего с авансом и выкупом · ' + number(data.total, 2) + ' ' + data.currency);
 }
 
 function scheduleRows() {
@@ -108,7 +145,7 @@ function detailedRecord(title, date, total, amounts, currency) {
     copy.append(time);
   }
   const value = document.createElement('strong');
-  value.textContent = number(total, 2) + ' ' + currency;
+  showAmount(value,number(total, 2) + ' ' + currency);
   summary.append(copy,value);
 
   const details = document.createElement('dl');
@@ -125,7 +162,7 @@ function detailedRecord(title, date, total, amounts, currency) {
     const term = document.createElement('dt');
     const description = document.createElement('dd');
     term.textContent = name;
-    description.textContent = number(numberValue, 2) + ' ' + currency;
+    showAmount(description,number(numberValue, 2) + ' ' + currency);
     item.append(term,description);
     details.append(item);
   }
@@ -181,9 +218,9 @@ function recalculate() {
   const labels = {price:'стоимость', advance:'аванс', term:'срок', buyoutPercent:'выкуп'};
   const adjusted = quote ? Object.keys(labels).filter(key => quote[key] !== undefined && quote[key] !== raw[key]) : [];
   rounding.hidden = !adjusted.length;
-  rounding.textContent = adjusted.length
+  showAmount(rounding, adjusted.length
     ? 'С учётом диапазона и шага: ' + adjusted.map(key => labels[key] + ' ' + number(quote[key]) + (key === 'price' ? ' ' + currency : key === 'term' ? ' мес.' : '%')).join(', ') + '.'
-    : '';
+    : '');
 
   for (const range of ranges) {
     const name = range.dataset.calcRange;
@@ -193,7 +230,7 @@ function recalculate() {
     range.step = step;
     const value = name === 'buyout' ? quote?.buyoutPercent : quote?.[name];
     if (value !== undefined) range.value = value;
-    const output = name === 'price' ? number(Number(range.value)) + ' ' + currency : range.value;
+    const output = name === 'price' ? number(Number(range.value)) + ' ' + (mobileTerm.matches ? currencyNames[currency] : currency) : range.value;
     range.setAttribute('aria-valuetext', output);
   }
 
@@ -207,7 +244,7 @@ function recalculate() {
   if (!quote) {
     put('[data-payment]', '—');
     put('[data-payment-caption]', 'Заполните параметры расчёта.');
-    if (attached) renderQuote(quoteCard, null);
+    if (attached) showQuote(null);
     return;
   }
   const cents = kind === 'first';
@@ -226,7 +263,7 @@ function recalculate() {
   put('[data-schedule-description]', quote.term + ' ежемесячных платежей · суммы в ' + quote.currency);
 
   if (!attachedForm) apply.href = leaseLink(destination.pathname, quote, destination.hash);
-  if (attached) renderQuote(quoteCard, quote, '#calculator-section');
+  if (attached) showQuote(quote);
   scheduleRows();
 }
 
@@ -278,8 +315,8 @@ for (const link of document.querySelectorAll('[data-housing-example]')) {
     const data = calculateLease({...example, kind:'housing', mode:'annuity', legacyExample:true,
       exampleRate:example.rate, longTerm:Number(example.term) > 60,
       price:Number(example.price), advance:Number(example.advance), term:Number(example.term)});
-    graph.querySelector('[data-schedule-description]').textContent =
-      data.term + ' ежемесячных платежей · суммы в ' + data.currency;
+    showAmount(graph.querySelector('[data-schedule-description]'),
+      data.term + ' ежемесячных платежей · суммы в ' + data.currency);
     writeSchedule(graph,data);
   });
   link.addEventListener('click', () => {
@@ -299,7 +336,7 @@ apply.addEventListener('click', event => {
   }
   if (attachedForm) {
     attached = true;
-    renderQuote(quoteCard, quote, '#calculator-section');
+    showQuote(quote);
     document.dispatchEvent(new Event('lease-apply'));
     requestAnimationFrame(() => document.getElementById('feedback-title').focus({preventScroll:true}));
   }
@@ -356,5 +393,9 @@ if (Object.values(initial).some(value => value !== undefined)) {
   resetPreset();
   setInputs(initial);
 }
-mobileTerm.addEventListener('change', recalculate);
+refreshCurrencyOptions();
+mobileTerm.addEventListener('change', () => {
+  refreshCurrencyOptions();
+  recalculate();
+});
 recalculate();
